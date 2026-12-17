@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .plate{flex:none;width:min(560px,88vw);aspect-ratio:1;scroll-snap-align:center;position:relative;overflow:hidden;padding:36px;display:flex;flex-direction:column;gap:14px}
 .plate .lg{height:76px;width:auto;max-width:62%;object-fit:contain;object-position:left}
 .plate .tg{font-size:22px;font-weight:700;line-height:1.3;max-width:58%}
-.plate .ct{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.plate .kat{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .plate .pk{position:absolute;right:18px;bottom:18px;height:70%;max-width:52%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.2));transition:transform .4s}
 .plate:hover .pk{transform:scale(1.05) rotate(-3deg)}
 .plate .go{margin-top:auto;align-self:flex-start;padding:8px 12px;font-size:13px;line-height:1.15;font-weight:800;border-radius:2px;position:relative;z-index:1;text-align:left}
@@ -52,10 +52,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tabs button,.tabs .tb{aspect-ratio:1;border:0;padding:18%;display:grid;place-items:center;position:relative;transition:filter .2s}
 .tabs img{max-width:100%;max-height:100%;object-fit:contain}
 .tabs button:hover{filter:brightness(.95)}
-.tabs button::after{content:"";position:absolute;left:50%;top:-2px;transform:translate(-50%,-100%);border:10px solid transparent;border-bottom-color:#E4EAF6;border-top:0;opacity:0;transition:opacity .2s}
+.tabs button::after{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);border:8.5px solid transparent;border-top-color:#E4EAF6;border-bottom:0;opacity:0;transition:opacity .2s}
 .tabs button.on::after{opacity:1}
 .tabs button.on{z-index:2}
-.tabs button{overflow:visible}
+.tabs button{overflow:hidden}
 @media(max-width:700px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.plate .tg{font-size:18px}}
 /* product grid */
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:#fff}
@@ -160,13 +160,13 @@ html{scroll-padding-top:72px}
 .plate{width:100vw;padding:22px;gap:10px}
 .plate .lg{height:50px}
 .plate .tg{font-size:16px;max-width:62%}
-.plate .ct{font-size:11px}
+.plate .kat{font-size:11px}
 .plate .pk{height:58%;right:12px;bottom:12px}
 .plate .go{padding:7px 10px;font-size:12px}
 .plate{width:100vw}.arr{width:40px;height:64px}.arr svg{width:26px;height:26px}.arr.l{left:2px}.arr.r{right:2px}
 .tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
 .tabs button,.tabs .tb{padding:14%}
-.tabs button::after{border-width:7px;border-top:0}
+.tabs button::after{border-width:6px;border-bottom:0}
 .card .tx{padding:6px 8px 6px}
 .card .nm{font-size:13px}
 .card .br{font-size:10px}

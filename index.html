@@ -60,7 +60,7 @@
 <script>
 {
 const T = document.getElementById('track'), tabs = document.getElementById('tabs');
-T.innerHTML = NL.brands.map(b => `<div class="plate" style="background:${b.bg};color:${b.fg}"><span class="ct">${b.cat}</span><img class="lg" src="${b.logo}" alt="${b.name}"><span class="tg">${b.tag}</span><img class="pk" src="img/p/${b.pack}.webp" alt=""><a class="go" href="${b.page || 'catalog.html#' + b.id}" style="background:${b.fg};color:${b.bg}">Сторінка<br>бренду</a></div>`).join('');
+T.innerHTML = NL.brands.map(b => `<div class="plate" style="background:${b.bg};color:${b.fg}"><span class="kat">${b.cat}</span><img class="lg" src="${b.logo}" alt="${b.name}"><span class="tg">${b.tag}</span><img class="pk" src="img/p/${b.pack}.webp" alt=""><a class="go" href="${b.page || 'catalog.html#' + b.id}" style="background:${b.fg};color:${b.bg}">Сторінка<br>бренду</a></div>`).join('');
 tabs.innerHTML = NL.brands.map((b, i) => `<button type="button" data-i="${i}" style="background:${b.bg}" aria-label="${b.name}" title="${b.name}"><img src="${b.logo}" alt=""></button>`).join('') + `<span class="tb" style="background:#F1E4C3" title="Торговицький хліб"><img src="img/l/torhlib.webp" alt="Торговицький хліб"></span>`;
 const plates = [...T.children];
 let cur = 0;
