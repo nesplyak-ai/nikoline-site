@@ -1,5 +1,5 @@
 // Налаштування сайту. sheet = ID Google Таблиці з товарами, orders = адреса веб-застосунку Apps Script для заявок.
-window.NL_CFG = { sheet: '', orders: '' };
+window.NL_CFG = { sheet: '1hKTGSTOJPVKN9W2rrJuLQpeLgaE6LnRciZmlDJVWfO8', orders: '' };
 // Товари з Google Таблиці (аркуш «Товари»). Якщо таблиця недоступна, лишається вбудований список із data.js.
 window.NLsheet = res => {
   try {
