@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<title>Хрустик: веселе насіння</title>
+<meta name="claude:search" content="Лендінг бренду Хрустик від NikoLine: яскраво-жовта сторінка з пачками насіння соняшника й гарбуза, акцією «Шукай гроші» та можливістю додати продукцію в оптове замовлення.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css">
+<style>
+body{background:#FFD21F;color:#111}
+.k{font-family:Rubik,Manrope,sans-serif}
+.kh{position:sticky;top:0;z-index:20;background:#111;color:#FFD21F}
+.kh .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.kh nav{display:flex;gap:24px;font-weight:700;margin-left:auto;flex-wrap:wrap}
+.kh nav a:hover{color:#fff}
+.kh .cartbtn{background:#FFD21F;color:#111}.kh .cartbtn b{background:#111;color:#FFD21F}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:center;min-height:640px}
+.hero h1{font-size:clamp(48px,7vw,96px);line-height:.95;font-weight:900;margin:0;text-transform:uppercase}
+.hero .pk{width:100%;max-height:600px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.25));transform:rotate(-8deg)}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.bk>div{padding:48px 40px;min-height:300px;display:flex;flex-direction:column;gap:14px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));background:#111;gap:2px;border:2px solid #111}
+.kgrid .card{border:0}
+.kgrid .card .br{color:#B88A00}
+.kgrid .plus{background:#111;color:#FFD21F}.kgrid .plus.done{background:#2E9B4F;color:#fff}
+@media(max-width:700px){.kh .wrap{gap:12px;height:60px}.kh nav{display:none}.kh .wrap>a:first-child{font-size:12px}.kh .cartbtn{margin-left:auto}.hero{min-height:0;padding:28px 0;grid-template-columns:1fr}.hero .pk{max-height:340px}.bk>div{padding:28px 20px;min-height:0}.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kbtn{display:inline-flex;background:#111;color:#FFD21F;padding:16px 26px;font-weight:800;border-radius:2px;align-self:flex-start}
+</style>
+</head>
+<body>
+<header class="kh"><div class="wrap">
+<a href="index.html" style="font-weight:700;font-size:14px;color:#fff">← NikoLine</a>
+<img src="img/l/khrustyk.svg" alt="Хрустик" style="height:40px">
+<nav><a href="#tastes">Смаки</a><a href="#money">Шукай гроші</a><a href="#buy">Партнерам</a></nav>
+<button class="cartbtn" data-cart aria-label="Замовлення" title="Замовлення"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.6"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><b data-count>0</b></button>
+</div></header>
+<main class="k">
+<section class="wrap hero">
+<div style="display:flex;flex-direction:column;gap:24px;padding:48px 0">
+<h1>Веселе<br>насіння</h1>
+<p style="margin:0;font-size:20px;max-width:440px;font-family:Manrope">Чищене та шліфоване насіння соняшника й гарбуза в яскравій «позитивній» упаковці.</p>
+<a class="kbtn" href="#tastes">Усі смаки →</a>
+</div>
+<img class="pk" src="img/p/khrustyk-nasinnia-85g.webp" alt="Насіння Хрустик 85 г">
+</section>
+
+<section class="bk">
+<div style="background:#111;color:#FFD21F"><span style="font-size:64px;font-weight:900;line-height:1">8</span><b style="font-size:22px">позицій у лінійці</b><span style="color:#ddd;font-family:Manrope">від 40 до 180 г: соняшник, гарбуз, солоне ядро</span></div>
+<div style="background:#F28C1B"><span style="font-size:64px;font-weight:900;line-height:1">2</span><b style="font-size:22px">види насіння</b><span style="font-family:Manrope">соняшник і гарбуз, звичайне та солоне</span></div>
+<div style="background:#fff"><span style="font-size:64px;font-weight:900;line-height:1">12</span><b style="font-size:22px">пачок у блоці</b><span style="font-family:Manrope">для всіх фасувань Хрустика</span></div>
+</section>
+
+<section class="sec" id="tastes"><div class="wrap">
+<div class="row"><h2 class="h2" style="font-size:48px;font-weight:900;text-transform:uppercase">Смаки</h2><a href="catalog.html#hrustyk" style="font-weight:800;border-bottom:2px solid #111">Відкрити в каталозі NikoLine →</a></div>
+<div class="kgrid" id="list"></div>
+</div></section>
+
+<section id="money" class="bk" style="background:#2E9B4F;color:#fff">
+<div style="justify-content:center"><h2 style="margin:0;font-size:clamp(40px,5vw,72px);font-weight:900;line-height:.95;text-transform:uppercase">Шукай<br>гроші</h2><p style="margin:0;font-size:18px;font-family:Manrope;max-width:420px">В акційних пачках Хрустика 85 г ховаються гроші. Умови та строки акції будуть тут.</p></div>
+<div style="align-items:center;justify-content:center"><img src="img/p/khrustyk-nasinnia-85g-groshi.webp" alt="Хрустик «Шукай гроші»" style="height:380px;transform:rotate(6deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.3))"></div>
+</section>
+
+<section id="buy" class="sec" style="background:#111;color:#FFD21F"><div class="wrap row" style="margin:0;align-items:center">
+<h2 style="margin:0;font-size:40px;font-weight:900;text-transform:uppercase;max-width:640px">Хрустик на ваших полицях</h2>
+<a class="kbtn" href="catalog.html#hrustyk" style="background:#FFD21F;color:#111">Зібрати замовлення →</a>
+</div></section>
+</main>
+<footer style="background:#111;color:#aaa;border-top:1px solid #333;padding:24px 0;font-size:14px"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>Хрустик: бренд NikoLine</span><a href="index.html" style="color:#fff">На головну NikoLine →</a></div></footer>
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script>
+{ document.getElementById('list').innerHTML = NL.products.filter(p => p.brand === 'hrustyk').map(NLcard).join(''); }
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<title>NikoLine: сайт, прототип</title>
+<meta name="claude:search" content="Прототип сайту виробника снеків і бакалії NikoLine. Головна зі слайдером квадратних плашок брендів, каталог продукції з кошиком для оптового замовлення та лендінг бренду. Світлий строгий стиль у фірмовому синьому.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="hd"><div class="wrap">
+<a href="index.html" aria-label="NikoLine, головна"><img class="logo big" src="img/l/nikoline-slogan.svg" alt="NikoLine"><img class="logo small" src="img/l/nikoline.svg" alt=""></a>
+<nav class="nav">
+<a href="index.html#brands">Бренди</a><a href="catalog.html">Продукція</a><a href="index.html#about">Про компанію</a><a href="index.html#dist">Дистрибуція</a><a href="index.html#contacts">Контакти</a>
+</nav>
+<div class="tools"><button class="burg" type="button" aria-label="Меню" aria-expanded="false" data-burg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="cartbtn" data-cart aria-label="Замовлення" title="Замовлення"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.6"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><b data-count>0</b></button></div>
+</div></header>
+<main>
+<section class="slider" id="brands">
+<h1 class="sr">Бренди NikoLine</h1>
+<div class="stage"><div class="track" id="track" tabindex="0" aria-label="Бренди"></div>
+<button type="button" class="arr l" id="prev" aria-label="Попередній бренд"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button type="button" class="arr r" id="next" aria-label="Наступний бренд"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<div class="wrap"><div class="tabs" id="tabs"></div></div>
+</section>
+
+<section class="sec"><div class="wrap">
+<div class="row"><h2 class="h2">Продукція</h2><a class="lnk" href="catalog.html">Увесь каталог →</a></div>
+<div class="grid" id="pop"></div>
+</div></section>
+
+<section class="sec blk" id="about"><div class="wrap">
+<div class="bl">
+<div class="bl-t" style="background:var(--soft)"><span class="kick">Про компанію</span><h2 class="h2">NikoLine: насіння, снеки, макарони й борошно</h2><p>Починали з насіння на Калинівському ринку в Чернівцях. Сьогодні це шість брендів власного виробництва, які знають по всій Україні.</p><a class="lnk" href="index.html#about">Детальніше про компанію →</a></div>
+<div class="bl-i" style="background:url(img/ph/zavod.webp) center/cover"></div>
+</div></div></section>
+
+<section class="blk" id="dist"><div class="wrap"><div class="dist">
+<div style="background:var(--blue);color:#fff"><span class="kick" style="color:#C9D5EE">Дистрибуція</span><h2 class="h2">Для дистриб'юторів і мереж</h2><p style="margin:0;color:#E4EAF6">Зберіть замовлення в каталозі або напишіть нам: менеджер підготує прайс і умови поставки.</p><a class="lnk" href="catalog.html" style="color:#fff">Перейти до каталогу →</a></div>
+<div style="background:var(--soft)"><span class="big">6</span><b>брендів в одній поставці</b><span style="color:var(--mute)">Насіння, сухарики, макарони й борошно від одного постачальника.</span></div>
+<div style="background:#E3E9F4"><span class="big">50</span><b>позицій у каталозі</b><span style="color:var(--mute)">Замовлення блоками, кількість у блоці вказана в кожній картці.</span></div>
+</div></div></section>
+
+<section class="sec blk" id="contacts"><div class="wrap">
+<div class="row"><h2 class="h2">Контакти</h2></div>
+<div class="ct">
+<div class="ct-map"><iframe title="NikoLine на карті" src="https://maps.google.com/maps?q=48.5991355,25.4296778&z=16&hl=uk&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="ct-go" href="https://maps.app.goo.gl/aZDpDURMHUCzgU5m6" target="_blank" rel="noopener">Відкрити в Google Maps →</a></div>
+<div class="ct-info"><span class="kick">Телефон</span><span class="phr"><a class="mi vb" href="viber://chat?number=%2B380969457955" aria-label="Viber" title="Viber"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2C6.6 2.2 3 5.3 3 10.3c0 2.8 1.1 4.8 3 6.1v3.9l3.3-2.5c.9.2 1.8.3 2.7.3 5.4 0 9-3.1 9-7.8S17.4 2.2 12 2.2zm3.9 11.3c-.3.8-1.3 1.3-2.1 1.2-2.6-.4-5.6-3.3-6.1-6-.1-.8.4-1.7 1.2-2 .4-.1.8 0 1 .4l.7 1.3c.2.4.1.8-.2 1.1l-.4.4c.4 1.2 1.4 2.2 2.6 2.7l.4-.4c.3-.3.7-.4 1.1-.2l1.3.7c.4.2.6.6.5.8z"/></svg></a><a class="mi tg" href="https://t.me/+380969457955" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6l3.2-15.6c.2-.9-.7-1.7-1.6-1.4zM17.6 7.5l-8 7.2-.3 3.3-1.4-4.6 9.3-5.9c.4-.2.7.1.4.4z"/></svg></a><a class="ph2" href="tel:+380969457955">+38 (096) 945 79 55</a></span>
+<form class="fb" id="fbForm"><b>Зворотний зв'язок</b><input name="n" placeholder="Ім'я" required><input name="p" placeholder="Телефон" inputmode="tel" required><textarea name="m" rows="3" placeholder="Повідомлення"></textarea><button class="btn" type="submit">Надіслати</button><p class="note" id="fbOk" style="margin:0"></p></form></div>
+</div>
+</div></section>
+</main>
+<footer class="ft" id="ft"><div class="wrap fg">
+<div class="col c1"><img src="img/l/nikoline.svg" alt="NikoLine" class="flogo"><p>Насіння, снеки, макарони та борошно. Виробник із Чернівецької області.</p></div>
+<div class="col"><b>Контакти</b><span class="phr"><a class="mi vb" href="viber://chat?number=%2B380969457955" aria-label="Viber" title="Viber"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2C6.6 2.2 3 5.3 3 10.3c0 2.8 1.1 4.8 3 6.1v3.9l3.3-2.5c.9.2 1.8.3 2.7.3 5.4 0 9-3.1 9-7.8S17.4 2.2 12 2.2zm3.9 11.3c-.3.8-1.3 1.3-2.1 1.2-2.6-.4-5.6-3.3-6.1-6-.1-.8.4-1.7 1.2-2 .4-.1.8 0 1 .4l.7 1.3c.2.4.1.8-.2 1.1l-.4.4c.4 1.2 1.4 2.2 2.6 2.7l.4-.4c.3-.3.7-.4 1.1-.2l1.3.7c.4.2.6.6.5.8z"/></svg></a><a class="mi tg" href="https://t.me/+380969457955" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6l3.2-15.6c.2-.9-.7-1.7-1.6-1.4zM17.6 7.5l-8 7.2-.3 3.3-1.4-4.6 9.3-5.9c.4-.2.7.1.4.4z"/></svg></a><a class="ph" href="tel:+380969457955">+38 (096) 945 79 55</a></span><a data-addr href="https://maps.app.goo.gl/aZDpDURMHUCzgU5m6" target="_blank" rel="noopener">Чернівецька обл. · на карті →</a></div>
+<div class="col"><b>Сайт</b><a href="index.html#brands">Бренди</a><a href="catalog.html">Продукція</a><a href="index.html#about">Про компанію</a><a href="index.html#dist">Дистрибуція</a><a href="index.html#contacts">Контакти</a></div>
+<div class="col"><b>Соцмережі</b><span>Facebook</span><span>Instagram</span></div>
+</div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script>
+{
+const T = document.getElementById('track'), tabs = document.getElementById('tabs');
+T.innerHTML = NL.brands.map(b => `<div class="plate" style="background:${b.bg};color:${b.fg}"><span class="ct">${b.cat}</span><img class="lg" src="${b.logo}" alt="${b.name}"><span class="tg">${b.tag}</span><img class="pk" src="img/p/${b.pack}.webp" alt=""><a class="go" href="${b.page || 'catalog.html#' + b.id}" style="background:${b.fg};color:${b.bg}">Сторінка<br>бренду</a></div>`).join('');
+tabs.innerHTML = NL.brands.map((b, i) => `<button type="button" data-i="${i}" style="background:${b.bg}" aria-label="${b.name}" title="${b.name}"><img src="${b.logo}" alt=""></button>`).join('') + `<span class="tb" style="background:#F1E4C3" title="Торговицький хліб"><img src="img/l/torhlib.webp" alt="Торговицький хліб"></span>`;
+const plates = [...T.children];
+let cur = 0;
+const go = i => { cur = (i + plates.length) % plates.length; const p = plates[cur]; T.scrollTo({ left: p.offsetLeft - (T.clientWidth - p.offsetWidth) / 2, behavior: 'smooth' }); };
+const mark = () => { const mid = T.scrollLeft + T.clientWidth / 2; let best = 0, d = 1e9; plates.forEach((p, i) => { const c = p.offsetLeft + p.offsetWidth / 2, x = Math.abs(c - mid); if (x < d) { d = x; best = i; } }); cur = best; [...tabs.children].forEach((t, i) => t.classList.toggle('on', i === cur)); };
+T.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+tabs.onclick = e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); };
+T.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+mark();
+// autoplay: next slide every 1.5 s, stops for good once the visitor interacts
+let auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : setInterval(() => go(cur + 1), 1500);
+const stop = () => { if (auto) { clearInterval(auto); auto = null; } };
+['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => document.getElementById('brands').addEventListener(ev, stop, { passive: true }));
+const pick = ['p1', 'p9', 'p10', 'p20', 'p21', 'p24', 'p33', 'p44'];
+document.getElementById('pop').innerHTML = pick.map(id => NLcard(NL.products.find(p => p.id === id))).join('');
+document.querySelector('.sec .lnk[href="catalog.html"]').textContent = 'Увесь каталог: ' + NL.products.length + ' позицій →';
+}
+document.getElementById('fbForm').onsubmit = e => { e.preventDefault(); e.target.reset(); document.getElementById('fbOk').textContent = 'Дякуємо! У робочому сайті повідомлення піде менеджеру. Тут це демонстрація.'; };
+</script>
+</body>
+</html>
