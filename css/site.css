@@ -43,7 +43,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .plate .go{margin-top:auto;align-self:flex-start;padding:8px 12px;font-size:13px;line-height:1.15;font-weight:800;border-radius:2px;position:relative;z-index:1;text-align:left}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .slider{padding-top:0}
-.stage{position:relative}
+.stage{position:relative;border-top:2px solid #E4EAF6;border-bottom:2px solid #E4EAF6}
 .arr{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:80px;border:0;background:none;color:#fff;display:grid;place-items:center;z-index:3;opacity:.55;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45));transition:opacity .2s;padding:0}
 .arr:hover{opacity:.95}
 .arr.l{left:12px}.arr.r{right:12px}
@@ -52,9 +52,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tabs button,.tabs .tb{aspect-ratio:1;border:0;padding:18%;display:grid;place-items:center;position:relative;transition:filter .2s}
 .tabs img{max-width:100%;max-height:100%;object-fit:contain}
 .tabs button:hover{filter:brightness(.95)}
-.tabs button::after{content:"";position:absolute;left:50%;bottom:0;transform:translate(-50%,100%);border:9px solid transparent;border-bottom-color:#fff;border-top:0;transition:transform .2s}
-.tabs button.on::after,.tabs button:hover::after{transform:translate(-50%,0)}
-.tabs button{overflow:hidden}
+.tabs button::after{content:"";position:absolute;left:50%;top:-2px;transform:translate(-50%,-100%);border:10px solid transparent;border-bottom-color:#E4EAF6;border-top:0;opacity:0;transition:opacity .2s}
+.tabs button.on::after{opacity:1}
+.tabs button.on{z-index:2}
+.tabs button{overflow:visible}
 @media(max-width:700px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.plate .tg{font-size:18px}}
 /* product grid */
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:#fff}
@@ -165,7 +166,7 @@ html{scroll-padding-top:72px}
 .plate{width:100vw}.arr{width:40px;height:64px}.arr svg{width:26px;height:26px}.arr.l{left:2px}.arr.r{right:2px}
 .tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
 .tabs button,.tabs .tb{padding:14%}
-.tabs button::after{border-width:6px;border-top:0}
+.tabs button::after{border-width:7px;border-top:0}
 .card .tx{padding:6px 8px 6px}
 .card .nm{font-size:13px}
 .card .br{font-size:10px}
