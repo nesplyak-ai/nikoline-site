@@ -1,5 +1,5 @@
 {
-const K = 'nl-cart-v1';
+const K = 'nl-cart-v2';
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) {}
 const save = () => { try { localStorage.setItem(K, JSON.stringify(cart)); } catch (e) {} };
@@ -36,9 +36,15 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') NLcart.close(); });
 document.getElementById('orderForm').addEventListener('submit', e => {
   e.preventDefault();
-  const n = count();
-  cart = {}; save(); e.target.reset(); draw();
-  document.getElementById('orderOk').innerHTML = `<div class="ok"><b>Заявку сформовано: ${n} бл.</b><br>У робочому сайті вона піде менеджеру на пошту або в Telegram. Тут це лише демонстрація.</div>`;
+  const n = count(), g = id => document.getElementById(id).value.trim();
+  const items = Object.keys(cart).map(id => { const p = NL.products.find(x => x.id === id); return p ? { brand: NL.brand(p.brand).name, name: p.name, w: p.w, blocks: cart[id], block: p.block } : null; }).filter(Boolean);
+  const btn = e.target.querySelector('button'); btn.disabled = true;
+  NLsend({ type: 'order', name: g('oName'), company: g('oCompany'), phone: g('oPhone'), city: g('oCity'), note: g('oNote'), items, page: location.href }).then(ok => {
+    btn.disabled = false;
+    if (ok === false) { document.getElementById('orderOk').innerHTML = '<div class="ok"><b>Не вдалося надіслати.</b><br>Перевірте інтернет або зателефонуйте: +38 (096) 945 79 55.</div>'; return; }
+    cart = {}; save(); e.target.reset(); draw();
+    document.getElementById('orderOk').innerHTML = ok ? `<div class="ok"><b>Заявку надіслано: ${n} бл.</b><br>Менеджер зв'яжеться з вами найближчим часом.</div>` : `<div class="ok"><b>Заявку сформовано: ${n} бл.</b><br>Надсилання ще не підключене, це демонстрація.</div>`;
+  });
 });
 badge();
 // header shrink on scroll
@@ -49,7 +55,7 @@ addEventListener('scroll', onS, { passive: true }); onS();
 document.querySelectorAll('[data-burg]').forEach(b => b.onclick = () => { const o = hd.classList.toggle('menu'); b.setAttribute('aria-expanded', o); });
 document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => hd && hd.classList.remove('menu')));
 // product card renderer, shared
-window.NLcard = p => `<article class="card c-${p.cat}${/\/(dm|nikolini)-(?!makarony)/.test(p.img) ? " tall" : ""}"><div class="im"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
+window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
 </div>
 <div class="cf"><dl><dt>Вага</dt><dd>${esc(p.w)}</dd><dt>У блоці</dt><dd>${p.block ? p.block + ' шт.' : 'уточнюється'}</dd></dl>
 <div class="add"><div class="st"><button type="button" data-d="-1" aria-label="Менше">−</button><input aria-label="Кількість блоків" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="Більше">+</button></div><button class="plus" data-add="${p.id}" title="Додати в замовлення">Додати</button></div></div></article>`;

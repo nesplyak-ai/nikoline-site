@@ -55,6 +55,7 @@
 <div class="col"><b>Соцмережі</b><span>Facebook</span><span>Instagram</span></div>
 </div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
 <script src="js/data.js"></script>
+<script src="js/config.js"></script>
 <script src="js/cart.js"></script>
 <script>
 {
@@ -75,11 +76,10 @@ mark();
 let auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : setInterval(() => go(cur + 1), 1500);
 const stop = () => { if (auto) { clearInterval(auto); auto = null; } };
 ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => document.getElementById('brands').addEventListener(ev, stop, { passive: true }));
-const pick = ['p1', 'p9', 'p10', 'p20', 'p21', 'p24', 'p33', 'p44'];
-document.getElementById('pop').innerHTML = pick.map(id => NLcard(NL.products.find(p => p.id === id))).join('');
+document.getElementById('pop').innerHTML = NL.products.filter(p => p.top).slice(0, 8).map(NLcard).join('');
 document.querySelector('.sec .lnk[href="catalog.html"]').textContent = 'Увесь каталог: ' + NL.products.length + ' позицій →';
 }
-document.getElementById('fbForm').onsubmit = e => { e.preventDefault(); e.target.reset(); document.getElementById('fbOk').textContent = 'Дякуємо! У робочому сайті повідомлення піде менеджеру. Тут це демонстрація.'; };
+document.getElementById('fbForm').onsubmit = e => { e.preventDefault(); const f = e.target, o = document.getElementById('fbOk'); NLsend({ type: 'feedback', name: f.n.value.trim(), phone: f.p.value.trim(), note: f.m.value.trim(), page: location.href }).then(ok => { if (ok === false) { o.textContent = 'Не вдалося надіслати. Зателефонуйте нам, будь ласка.'; return; } f.reset(); o.textContent = ok ? 'Дякуємо! Менеджер зв\'яжеться з вами.' : 'Дякуємо! Надсилання ще не підключене, це демонстрація.'; }); };
 </script>
 </body>
 </html>
