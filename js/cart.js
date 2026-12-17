@@ -10,7 +10,7 @@ const draw = () => {
   const ids = Object.keys(cart), box = document.getElementById('cartItems');
   box.innerHTML = ids.length ? ids.map(id => {
     const p = NL.products.find(x => x.id === id); if (!p) return '';
-    return `<div class="ci"><img src="${p.img}" alt=""><div><b>${esc(NL.brand(p.brand).name)}</b> · ${esc(p.name)}, ${esc(p.w)}<br><span class="note">${cart[id]} бл.${p.block ? ' × ' + p.block + ' шт.' : ''}</span></div><button class="rm" data-rm="${id}">Прибрати</button></div>`;
+    return `<div class="ci"><img src="${p.img}" alt=""><div><b>${esc(NL.brand(p.brand).name)}</b> · ${esc(p.name)}, ${esc(p.w)}<br><span class="note">${cart[id]} бл.${p.block ? ' × ' + p.block + ' шт.' : ''}${p.price ? ' · ' + esc(p.price) + ' грн / бл.' : ''}</span></div><button class="rm" data-rm="${id}">Прибрати</button></div>`;
   }).join('') : '<p class="empty">Поки порожньо. Додайте продукцію з каталогу.</p>';
   document.getElementById('orderForm').hidden = !ids.length;
   badge();
@@ -37,7 +37,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') NLcart.close
 document.getElementById('orderForm').addEventListener('submit', e => {
   e.preventDefault();
   const n = count(), g = id => document.getElementById(id).value.trim();
-  const items = Object.keys(cart).map(id => { const p = NL.products.find(x => x.id === id); return p ? { brand: NL.brand(p.brand).name, name: p.name, w: p.w, blocks: cart[id], block: p.block } : null; }).filter(Boolean);
+  const items = Object.keys(cart).map(id => { const p = NL.products.find(x => x.id === id); return p ? { brand: NL.brand(p.brand).name, name: p.name, w: p.w, blocks: cart[id], block: p.block, price: p.price } : null; }).filter(Boolean);
   const btn = e.target.querySelector('button'); btn.disabled = true;
   NLsend({ type: 'order', name: g('oName'), company: g('oCompany'), phone: g('oPhone'), city: g('oCity'), note: g('oNote'), items, page: location.href }).then(ok => {
     btn.disabled = false;
@@ -47,6 +47,29 @@ document.getElementById('orderForm').addEventListener('submit', e => {
   });
 });
 badge();
+// ---- вхід клієнта ----
+{
+  const ic = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  document.querySelectorAll('[data-cart]').forEach(cb => { if (cb.closest('aside')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'cartbtn userbtn' + (NL.client ? ' in' : ''); b.dataset.user = ''; b.title = NL.client ? (NL.client.name || NL.client.login) : 'Вхід для клієнтів'; b.setAttribute('aria-label', b.title); b.innerHTML = ic; cb.before(b); });
+  document.body.insertAdjacentHTML('beforeend', `<div class="lg-ov" id="lgOv" hidden><div class="lg" role="dialog" aria-modal="true" aria-labelledby="lgH"><button class="x" type="button" data-lgx aria-label="Закрити">×</button>${NL.client
+    ? `<h3 id="lgH">Ви увійшли</h3><p class="lg-who"><b>${esc(NL.client.name || NL.client.login)}</b><br><span class="note">Категорія цін: ${esc(NL.client.cat)}</span></p><button class="btn" type="button" id="lgOut">Вийти</button>`
+    : `<h3 id="lgH">Вхід для клієнтів</h3><p class="note">Увійдіть, щоб бачити ваші ціни. Логін і пароль видає менеджер.</p><form id="lgF"><input name="l" placeholder="Логін" autocomplete="username" required><input name="p" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn" type="submit">Увійти</button><p class="lg-err" id="lgErr"></p></form>`}</div></div>`);
+  const ov = document.getElementById('lgOv');
+  const open = () => { ov.hidden = false; const i = ov.querySelector('input'); i && i.focus(); }, close = () => { ov.hidden = true; };
+  document.addEventListener('click', e => { if (e.target.closest('[data-user]')) open(); else if (e.target.closest('[data-lgx]') || e.target === ov) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  const out = document.getElementById('lgOut');
+  if (out) out.onclick = () => { localStorage.removeItem('nl-auth'); location.reload(); };
+  const f = document.getElementById('lgF');
+  if (f) f.onsubmit = e => {
+    e.preventDefault(); const err = document.getElementById('lgErr'), btn = f.querySelector('button'); err.textContent = ''; btn.disabled = true; btn.textContent = 'Перевіряю…';
+    NL.login(f.l.value.trim(), f.p.value).then(r => {
+      btn.disabled = false; btn.textContent = 'Увійти';
+      if (r.ok) { localStorage.setItem('nl-auth', JSON.stringify({ login: r.login, token: r.token })); location.reload(); }
+      else err.textContent = r.off ? 'Вхід ще не підключено (демо-версія).' : r.err ? 'Немає зв’язку із сервером. Спробуйте ще раз.' : 'Невірний логін або пароль.';
+    });
+  };
+}
 // header shrink on scroll
 const hd = document.querySelector('.hd');
 const onS = () => hd && hd.classList.toggle('compact', scrollY > 40);
@@ -57,7 +80,7 @@ document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () 
 // product card renderer, shared
 window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
 </div>
-<div class="cf"><dl><dt>Вага</dt><dd>${esc(p.w)}</dd><dt>У блоці</dt><dd>${p.block ? p.block + ' шт.' : 'уточнюється'}</dd></dl>
+<div class="cf"><dl><dt>Вага</dt><dd>${esc(p.w)}</dd><dt>У блоці</dt><dd>${p.block ? p.block + ' шт.' : 'уточнюється'}</dd>${p.price ? `<dt>Ціна</dt><dd class="pr">${esc(p.price)} грн / бл.</dd>` : ''}</dl>
 <div class="add"><div class="st"><button type="button" data-d="-1" aria-label="Менше">−</button><input aria-label="Кількість блоків" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="Більше">+</button></div><button class="plus" data-add="${p.id}" title="Додати в замовлення">Додати</button></div></div></article>`;
 document.addEventListener('click', e => {
   const d = e.target.closest('[data-d]');

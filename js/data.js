@@ -64,6 +64,6 @@ window.NL = {
 };
 NL.slug = s => String(s).toLowerCase().replace(/[^a-z0-9а-яіїєґ]+/gi, '-').replace(/^-|-$/g, '');
 NL.src = v => { v = String(v || '').trim(); const g = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/); if (g) return 'https://lh3.googleusercontent.com/d/' + g[1]; return /^https?:/.test(v) ? v : 'img/p/' + v + '.webp'; };
-NL.build = () => { NL.products = NL.rows.map(r => ({ id: NL.slug(r[0] + '-' + r[2] + '-' + r[3]), brand: r[0], cat: r[1], name: r[2], w: r[3], block: r[4], img: NL.src(r[5]), top: !!r[6] })); };
+NL.build = () => { NL.products = NL.rows.map(r => ({ id: NL.slug(r[0] + '-' + r[2] + '-' + r[3]), brand: r[0], cat: r[1], name: r[2], w: r[3], block: r[4], img: NL.src(r[5]), top: !!r[6], price: r[7] || '' })); };
 NL.build();
 NL.brand = id => NL.brands.find(b => b.id === id);
