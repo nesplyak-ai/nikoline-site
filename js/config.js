@@ -1,7 +1,7 @@
 // Налаштування сайту.
 // api   = адреса вебзастосунку Apps Script (товари з цінами, вхід клієнтів, заявки).
 // sheet = ID Google Таблиці: запасний спосіб читати товари без цін, поки api не підключено.
-window.NL_CFG = { api: '', sheet: '1hKTGSTOJPVKN9W2rrJuLQpeLgaE6LnRciZmlDJVWfO8' };
+window.NL_CFG = { api: 'https://script.google.com/macros/s/AKfycbzNTqAfoLIBgHTyZffz05HWVMJ4pmIRn_om29t1cWlLNt1GdSOpqkGoXO39vNnQ7XO7LA/exec', sheet: '1hKTGSTOJPVKN9W2rrJuLQpeLgaE6LnRciZmlDJVWfO8' };
 NL.auth = (() => { try { return JSON.parse(localStorage.getItem('nl-auth') || 'null'); } catch (e) { return null; } })();
 NL.client = null;
 NL.useRows = list => {
