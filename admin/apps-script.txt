@@ -66,8 +66,8 @@ function isAdmin_(c) { return !!c && /^(адмін|admin)$/i.test(String(c.cat).
 function slides_() {
   const sh = SS_().getSheetByName(SLIDES_SHEET);
   if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, 8).getValues()
-    .map(r => ({ brand: String(r[0]).trim(), kat: String(r[1]), tag: String(r[2]), bg: String(r[3]).trim(), fg: String(r[4]).trim(), img: String(r[5]).trim(), link: String(r[6]).trim(), show: r[7] !== false }))
+  return sh.getRange(2, 1, sh.getLastRow() - 1, Math.max(10, sh.getLastColumn())).getValues()
+    .map(r => ({ brand: String(r[0]).trim(), tag: String(r[2]), bg: String(r[3]).trim(), fg: String(r[4]).trim(), img: String(r[5]).trim(), link: String(r[6]).trim(), show: r[7] !== false, logo: String(r[8] || '').trim(), ls: Number(r[9]) || 100 }))
     .filter(x => x.brand || x.img);
 }
 
@@ -89,9 +89,9 @@ function admin_(d) {
     let sh = ss.getSheetByName(SLIDES_SHEET);
     if (!sh) { sh = ss.insertSheet(SLIDES_SHEET); }
     sh.clearContents();
-    const rows = [['Бренд', 'Напис зверху', 'Текст', 'Фон', 'Колір тексту', 'Картинка', 'Посилання', 'Показувати']]
-      .concat((d.slides || []).map(x => [x.brand || '', x.kat || '', x.tag || '', x.bg || '', x.fg || '', x.img || '', x.link || '', x.show !== false]));
-    sh.getRange(1, 1, rows.length, 8).setValues(rows);
+    const rows = [['Бренд', '(не використовується)', 'Текст', 'Фон', 'Колір тексту', 'Картинка', 'Посилання', 'Показувати', 'Лого (своє)', 'Розмір лого, %']]
+      .concat((d.slides || []).map(x => [x.brand || '', '', x.tag || '', x.bg || '', x.fg || '', x.img || '', x.link || '', x.show !== false, x.logo || '', Number(x.ls) || 100]));
+    sh.getRange(1, 1, rows.length, 10).setValues(rows);
     sh.setFrozenRows(1);
     return json_({ ok: true, count: rows.length - 1 });
   }

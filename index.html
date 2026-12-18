@@ -3,7 +3,7 @@
 <head>
 <title>NikoLine: сайт, прототип</title>
 <meta name="claude:search" content="Прототип сайту виробника снеків і бакалії NikoLine. Головна зі слайдером квадратних плашок брендів, каталог продукції з кошиком для оптового замовлення та лендінг бренду. Світлий строгий стиль у фірмовому синьому.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1797619887">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1797621291">
 </head>
 <body>
 <header class="hd"><div class="wrap">
@@ -54,9 +54,9 @@
 <div class="col"><b>Сайт</b><a href="index.html#brands">Бренди</a><a href="catalog.html">Продукція</a><a href="index.html#about">Про компанію</a><a href="index.html#dist">Дистрибуція</a><a href="index.html#contacts">Контакти</a></div>
 <div class="col"><b>Соцмережі</b><span>Facebook</span><span>Instagram</span></div>
 </div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
-<script src="js/data.js?v=1797619887"></script>
-<script src="js/config.js?v=1797619887"></script>
-<script src="js/cart.js?v=1797619887"></script>
+<script src="js/data.js?v=1797621291"></script>
+<script src="js/config.js?v=1797621291"></script>
+<script src="js/cart.js?v=1797621291"></script>
 <script>
 {
 const T = document.getElementById('track'), tabs = document.getElementById('tabs');
@@ -64,8 +64,9 @@ const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&a
 const byName = n => NL.brands.find(x => x.id === n || x.name.toLowerCase() === String(n).trim().toLowerCase());
 const SL = (NL.slides || NL.brands.map(b => ({ brand: b.id, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: 'img/p/' + b.pack + '.webp', link: b.page || 'catalog.html#' + b.id })))
   .map(x => { const b = byName(x.brand) || {}; return Object.assign({}, x, { id: b.id || '', name: b.name || '', logo: b.logo || '', slideLogo: b.slideLogo, bg: x.bg || b.bg || '#4A6CB0', fg: x.fg || b.fg || '#fff', img: NL.src ? (x.img ? (/^https?:|\//.test(x.img) ? x.img : NL.src(x.img)) : '') : x.img, link: x.link || (b.page || 'catalog.html#' + (b.id || '')) }); });
+SL.forEach((b, i) => { const x = (NL.slides || [])[i] || {}; if (x.logo) { b.logo = /^https?:|\//.test(x.logo) ? x.logo : NL.src(x.logo); b.ownLogo = true; } b.ls = x.ls; });
 SL.forEach(b => { b.full = !!b.img && !/(^|\/)img\/[pl]\//.test(b.img); });
-const html = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)}">${b.full ? `<img class="bgi" src="${esc(b.img)}" alt="">` : ''}${!b.logo || b.slideLogo === false ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" src="${b.logo}" alt="${esc(b.name)}">`}<span class="tg">${esc(b.tag)}</span>${b.img && !b.full ? `<img class="pk" src="${esc(b.img)}" alt="">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.fg)};color:${esc(b.bg)}">Сторінка<br>бренду</a></div>`).join('');
+const html = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)}">${b.full ? `<img class="bgi" src="${esc(b.img)}" alt="">` : ''}${!b.logo || (b.slideLogo === false && !b.ownLogo) ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" style="--ls:${(Number(b.ls) || 100) / 100}" src="${esc(b.logo)}" alt="${esc(b.name)}">`}<span class="tg">${esc(b.tag)}</span>${b.img && !b.full ? `<img class="pk" src="${esc(b.img)}" alt="">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.fg)};color:${esc(b.bg)}">Сторінка<br>бренду</a></div>`).join('');
 // endless ring: three copies of the slides; we live in the middle copy and jump back silently after each move
 T.innerHTML = html + html + html;
 [...T.children].forEach((p, i) => { if (i < SL.length || i >= 2 * SL.length) { p.setAttribute('aria-hidden', 'true'); p.querySelectorAll('a').forEach(a => a.tabIndex = -1); } });
