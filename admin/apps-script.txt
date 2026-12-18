@@ -101,7 +101,10 @@ function admin_(d) {
 
 function doPost(e) {
   const d = JSON.parse(e.postData.contents || '{}');
-  if (d.action) return admin_(d);
+  if (d.action) {
+    try { return admin_(d); }
+    catch (err) { console.error(err); return json_({ ok: false, error: 'Помилка сервера: ' + (err && err.message || err) }); }
+  }
   const ss = SS_();
   let sh = ss.getSheetByName(ORDERS_SHEET);
   if (!sh) {
@@ -157,3 +160,6 @@ function connectTelegram() {
 function testOrder() {
   doPost({ postData: { contents: JSON.stringify({ type: 'order', name: 'Тест', phone: '+380000000000', items: [{ brand: 'VIP', name: 'Насіння соняшника', w: '110 г', blocks: 2, block: 20 }] }) } });
 }
+
+// запустіть один раз у редакторі, щоб дати скрипту доступ до Google Диска (для картинок)
+function authorize() { DriveApp.getRootFolder(); }
