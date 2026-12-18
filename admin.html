@@ -59,7 +59,12 @@ body{background:#F4F5F8}
 {
 const app = document.getElementById('app'), SHEET = 'https://docs.google.com/spreadsheets/d/' + NL_CFG.sheet + '/edit';
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const api = body => fetch(NL_CFG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ login: NL.auth && NL.auth.login, token: NL.auth && NL.auth.token }, body)) }).then(r => r.json());
+const api = body => fetch(NL_CFG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ login: NL.auth && NL.auth.login, token: NL.auth && NL.auth.token }, body)) })
+  .then(r => r.text(), () => { throw new Error('net'); })
+  .then(t => { try { return JSON.parse(t); } catch (e) {
+    // the server answered with a Google error page instead of data
+    const m = /authoriz|дозвол|permission|DriveApp/i.test(t) ? 'Сервер не має дозволу на Google Диск. Запустіть функцію authorize у редакторі скрипта і натисніть «Дозволити».' : 'Помилка на сервері: ' + ((t.match(/<div[^>]*>([^<]{8,200})<\/div>/) || [])[1] || 'невідома').trim();
+    return { ok: false, error: m }; } });
 const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
 const src = v => !v ? '' : (/^https?:|\//.test(v) ? v : NL.src(v));
 document.getElementById('out').onclick = () => { localStorage.removeItem('nl-auth'); location.reload(); };
@@ -118,9 +123,9 @@ const editor = () => {
       st.textContent = 'Завантажую ' + f.name + '…';
       const rd = new FileReader();
       rd.onload = () => api({ action: 'upload', name: f.name, mime: f.type, data: String(rd.result).split(',')[1] }).then(r => {
-        if (!r.ok) { st.textContent = r.error || 'Не вдалося'; return; }
+        if (!r.ok) { st.textContent = r.error || 'Не вдалося'; st.style.color = '#C0392B'; return; }
         S[i].img = r.url; draw(); toast('Картинку завантажено. Не забудьте «Зберегти зміни».');
-      }).catch(() => { st.textContent = 'Немає зв’язку із сервером'; });
+      }).catch(() => { st.textContent = 'Сервер не прийняв картинку. Найчастіше це означає, що ще не надано дозвіл на Google Диск: у редакторі скрипта виберіть функцію authorize, натисніть «Запустити» і «Дозволити».'; st.style.color = '#C0392B'; });
       rd.readAsDataURL(f);
     }
   });
