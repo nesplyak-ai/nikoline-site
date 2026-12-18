@@ -41,7 +41,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .plate .lg{height:calc(76px * var(--ls,1));width:auto;max-width:min(92%,calc(62% * var(--ls,1)));object-fit:contain;object-position:left;transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .plate:hover .lg,.plate:hover .lgt{transform:scale(1.1)}
 .plate .lgt{transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.plate .tg{font-family:'Unbounded',Manrope,sans-serif;white-space:pre-line;font-size:21px;font-weight:700;line-height:1.28;max-width:58%}
+.plate .tg{font-family:'Montserrat',Manrope,sans-serif;white-space:pre-line;font-size:23px;font-weight:800;line-height:1.28;max-width:58%}
 .plate .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 .plate>:not(.bgi):not(.pk){position:relative;z-index:1}
 .plate .kat{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
