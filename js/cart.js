@@ -70,6 +70,15 @@ badge();
     });
   };
 }
+// sea waves in the header (thin overlapping lines, slow drift, kept clear of the logo)
+if (hd) {
+  const wave = (P, A, y, k, op, sw) => { let d = ''; for (let x = 0; x <= P; x += 6) d += (x ? 'L' : 'M') + x + ' ' + (y + A * Math.sin(2 * Math.PI * k * x / P)).toFixed(1); return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${P}' height='120' viewBox='0 0 ${P} 120' preserveAspectRatio='none'><path d='${d}' fill='none' stroke='white' stroke-opacity='${op}' stroke-width='${sw}'/></svg>`)}")`; };
+  const L = [[900, 14, 30, 1, .10, 1.2, 46, ''], [1300, 18, 52, 1, .08, 1.4, 70, 'r'], [700, 10, 74, 1, .12, 1, 38, ''], [1600, 22, 92, 1, .07, 1.6, 90, 'r'], [1100, 12, 104, 1, .09, 1, 58, '']];
+  hd.insertAdjacentHTML('afterbegin', '<div class="hd-waves" aria-hidden="true">' + L.map(w => `<i class="${w[7]}" style="background-image:${wave(...w.slice(0, 6))};--p:${w[0]}px;--t:${w[6]}s"></i>`).join('') + '</div>');
+  const wv = hd.firstElementChild;
+  const place = () => { const l = hd.querySelector('.logo:not([style*="none"])') && [...hd.querySelectorAll('.logo')].find(e => e.offsetWidth); if (!l) return; const r = l.getBoundingClientRect(), h = hd.getBoundingClientRect(); wv.style.setProperty('--mx', (r.left - h.left + r.width / 2) + 'px'); wv.style.setProperty('--mw', (r.width * 0.85 + 60) + 'px'); };
+  addEventListener('resize', place); addEventListener('scroll', () => requestAnimationFrame(place), { passive: true }); addEventListener('load', place); place();
+}
 // header shrink on scroll
 const hd = document.querySelector('.hd');
 const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 90) hd.classList.add('compact'); else if (c && y < 10) hd.classList.remove('compact'); };
