@@ -162,4 +162,8 @@ function testOrder() {
 }
 
 // запустіть один раз у редакторі, щоб дати скрипту доступ до Google Диска (для картинок)
-function authorize() { DriveApp.getRootFolder(); }
+function authorize() {
+  const it = DriveApp.getFoldersByName(IMG_FOLDER);
+  const f = it.hasNext() ? it.next() : DriveApp.createFolder(IMG_FOLDER);
+  Logger.log('Готово, папка для картинок: ' + f.getUrl());
+}
