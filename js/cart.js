@@ -74,8 +74,9 @@ badge();
 const hd = document.querySelector('.hd');
 // sea waves in the header (thin overlapping lines, slow drift, kept clear of the logo)
 if (hd) {
-  const wave = (P, A, y, k, op, sw) => { let d = ''; for (let x = 0; x <= P; x += 6) d += (x ? 'L' : 'M') + x + ' ' + (y + A * Math.sin(2 * Math.PI * k * x / P)).toFixed(1); return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${P}' height='120' viewBox='0 0 ${P} 120' preserveAspectRatio='none'><path d='${d}' fill='none' stroke='white' stroke-opacity='${op}' stroke-width='${sw}'/></svg>`)}")`; };
-  const L = [[900, 14, 30, 1, .10, 1.2, 46, ''], [1300, 18, 52, 1, .08, 1.4, 70, 'r'], [700, 10, 74, 1, .12, 1, 38, ''], [1600, 22, 92, 1, .07, 1.6, 90, 'r'], [1100, 12, 104, 1, .09, 1, 58, '']];
+  // filled waves: no outline, a soft tonal band that fades downwards from the crest (shadow or light)
+  const wave = (P, A, y, col, op, fade) => { let d = ''; for (let x = 0; x <= P; x += 6) d += (x ? 'L' : 'M') + x + ' ' + (y + A * Math.sin(2 * Math.PI * x / P)).toFixed(1); d += `L${P} 120L0 120Z`; return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${P}' height='120' viewBox='0 0 ${P} 120' preserveAspectRatio='none'><defs><linearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='${y - A}' x2='0' y2='${y + A + fade}'><stop offset='0' stop-color='${col}' stop-opacity='${op}'/><stop offset='1' stop-color='${col}' stop-opacity='0'/></linearGradient></defs><path d='${d}' fill='url(%23g)'/></svg>`).replace(/%2523/g, '%23')}")`; };
+  const L = [[1400, 16, 34, '#0B1530', .16, 34, 80, ''], [1000, 13, 66, '#ffffff', .10, 30, 60, 'r'], [1800, 18, 92, '#0B1530', .12, 26, 110, '']];
   hd.insertAdjacentHTML('afterbegin', '<div class="hd-waves" aria-hidden="true">' + L.map(w => `<i class="${w[7]}" style="--p:${w[0]}px;--t:${w[6]}s"></i>`).join('') + '</div>');
   const wv = hd.firstElementChild;
   [...wv.children].forEach((el, i) => { el.style.backgroundImage = wave(...L[i].slice(0, 6)); });
