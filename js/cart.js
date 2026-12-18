@@ -70,6 +70,8 @@ badge();
     });
   };
 }
+// header shrink on scroll
+const hd = document.querySelector('.hd');
 // sea waves in the header (thin overlapping lines, slow drift, kept clear of the logo)
 if (hd) {
   const wave = (P, A, y, k, op, sw) => { let d = ''; for (let x = 0; x <= P; x += 6) d += (x ? 'L' : 'M') + x + ' ' + (y + A * Math.sin(2 * Math.PI * k * x / P)).toFixed(1); return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${P}' height='120' viewBox='0 0 ${P} 120' preserveAspectRatio='none'><path d='${d}' fill='none' stroke='white' stroke-opacity='${op}' stroke-width='${sw}'/></svg>`)}")`; };
@@ -79,8 +81,6 @@ if (hd) {
   const place = () => { const l = hd.querySelector('.logo:not([style*="none"])') && [...hd.querySelectorAll('.logo')].find(e => e.offsetWidth); if (!l) return; const r = l.getBoundingClientRect(), h = hd.getBoundingClientRect(); wv.style.setProperty('--mx', (r.left - h.left + r.width / 2) + 'px'); wv.style.setProperty('--mw', (r.width * 0.85 + 60) + 'px'); };
   addEventListener('resize', place); addEventListener('scroll', () => requestAnimationFrame(place), { passive: true }); addEventListener('load', place); place();
 }
-// header shrink on scroll
-const hd = document.querySelector('.hd');
 const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 90) hd.classList.add('compact'); else if (c && y < 10) hd.classList.remove('compact'); };
 addEventListener('scroll', onS, { passive: true }); onS();
 // mobile menu
