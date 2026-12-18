@@ -31,7 +31,8 @@ body{background:#F4F5F8}
 .sl{display:grid;grid-template-columns:300px 1fr;gap:22px;background:#fff;padding:18px;margin-bottom:12px;border-left:4px solid var(--blue)}
 .sl.off{opacity:.55}
 .pv{position:relative;aspect-ratio:4/3;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:6px}
-.pv .k{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.pv>*{position:relative}
+.pv .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pv .l{height:30px;width:auto;max-width:60%;object-fit:contain;object-position:left}
 .pv .t{font-size:11px;font-weight:700;max-width:56%;line-height:1.3}
 .pv .p{position:absolute;right:10px;bottom:8px;height:80%;max-width:50%;object-fit:contain}
@@ -66,6 +67,8 @@ const api = body => fetch(NL_CFG.api, { method: 'POST', headers: { 'Content-Type
     const m = /authoriz|дозвол|permission|DriveApp/i.test(t) ? 'Сервер не має дозволу на Google Диск. Запустіть функцію authorize у редакторі скрипта і натисніть «Дозволити».' : 'Помилка на сервері: ' + ((t.match(/<div[^>]*>([^<]{8,200})<\/div>/) || [])[1] || 'невідома').trim();
     return { ok: false, error: m }; } });
 const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
+// an uploaded picture fills the whole slide; built-in pack pictures (img/p/) sit on the right
+const full = v => !!v && !/^img\/p\//.test(v);
 const src = v => !v ? '' : (/^https?:|\//.test(v) ? v : NL.src(v));
 document.getElementById('out').onclick = () => { localStorage.removeItem('nl-auth'); location.reload(); };
 
@@ -81,14 +84,13 @@ const loginView = msg => {
 let S = [];
 const brandOpts = sel => NL.brands.map(b => `<option value="${esc(b.name)}"${sel && (sel === b.name || sel === b.id) ? ' selected' : ''}>${esc(b.name)}</option>`).join('');
 const card = (x, i) => { const b = NL.brands.find(z => z.name === x.brand || z.id === x.brand) || {}; return `<div class="sl${x.show === false ? ' off' : ''}" data-i="${i}">
-  <div class="pv" style="background:${esc(x.bg || b.bg)};color:${esc(x.fg || b.fg)}"><span class="k">${esc(x.kat)}</span>${b.logo ? `<img class="l" src="${b.logo}" alt="">` : ''}<span class="t">${esc(x.tag)}</span>${x.img ? `<img class="p" src="${esc(src(x.img))}" alt="">` : ''}</div>
+  <div class="pv" style="background:${esc(x.bg || b.bg)};color:${esc(x.fg || b.fg)}">${full(x.img) ? `<img class="bgi" src="${esc(src(x.img))}" alt="">` : ''}${b.logo ? `<img class="l" src="${b.logo}" alt="">` : ''}<span class="t">${esc(x.tag)}</span>${x.img && !full(x.img) ? `<img class="p" src="${esc(src(x.img))}" alt="">` : ''}</div>
   <div class="fs">
     <label>Бренд<select data-f="brand">${brandOpts(x.brand)}</select></label>
-    <label>Напис зверху<input data-f="kat" value="${esc(x.kat)}"></label>
     <label class="w">Текст<input data-f="tag" value="${esc(x.tag)}"></label>
     <label>Фон<span class="cl"><input type="color" data-c="bg" value="${esc(x.bg || b.bg || '#4A6CB0')}"><input data-f="bg" value="${esc(x.bg)}" placeholder="${esc(b.bg || '')}"></span></label>
     <label>Колір тексту<span class="cl"><input type="color" data-c="fg" value="${esc(x.fg || b.fg || '#ffffff')}"><input data-f="fg" value="${esc(x.fg)}" placeholder="${esc(b.fg || '')}"></span></label>
-    <div class="w lb">Картинка (праворуч на слайді)<span class="img"><input data-f="img" value="${esc(x.img)}" placeholder="посилання або назва файлу"><label class="btn2" style="flex-direction:row">Завантажити…<input type="file" accept="image/png,image/webp,image/jpeg" data-up hidden></label></span><span class="up" data-st></span></div>
+    <div class="w lb">Картинка слайда (на весь слайд, 4:3, напр. 1600×1200)<span class="img"><input data-f="img" value="${esc(x.img)}" placeholder="посилання або назва файлу"><label class="btn2" style="flex-direction:row">Завантажити…<input type="file" accept="image/png,image/webp,image/jpeg" data-up hidden></label></span><span class="up" data-st></span></div>
     <label class="w">Посилання кнопки «Сторінка бренду»<input data-f="link" value="${esc(x.link)}" placeholder="${esc(b.page || 'catalog.html#' + (b.id || ''))}"></label>
     <div class="acts"><label class="chk"><input type="checkbox" data-f="show"${x.show === false ? '' : ' checked'}> Показувати на сайті</label><button class="btn2" data-m="-1" title="Вище">↑</button><button class="btn2" data-m="1" title="Нижче">↓</button><button class="btn2" data-del title="Видалити">Видалити</button></div>
   </div></div>`; };
@@ -111,7 +113,6 @@ const editor = () => {
     else if (t.dataset.f && t.type !== 'checkbox') S[i][t.dataset.f] = t.value;
     const pv = t.closest('.sl').querySelector('.pv'), b = NL.brands.find(z => z.name === S[i].brand) || {};
     if (['bg', 'fg'].includes(t.dataset.f || t.dataset.c)) { pv.style.background = S[i].bg || b.bg; pv.style.color = S[i].fg || b.fg; }
-    if (t.dataset.f === 'kat') pv.querySelector('.k').textContent = t.value;
     if (t.dataset.f === 'tag') pv.querySelector('.t').textContent = t.value;
   });
   L.addEventListener('change', e => { const t = e.target, i = row(t);
