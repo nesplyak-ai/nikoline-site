@@ -9,10 +9,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .wrap{max-width:1360px;margin:0 auto;padding:0 32px}
 /* header */
 .hd{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;transition:height .25s}
-.hd .wrap{display:flex;align-items:center;gap:32px;height:120px;transition:height .25s}
-.hd .logo{height:64px;transition:height .25s}
+.hd .wrap{display:flex;align-items:center;gap:32px;height:96px;transition:height .25s}
+.hd .logo{height:54px;transition:height .25s}
 .hd .logo.small{display:none}
-.hd.compact .wrap{height:56px}
+.hd.compact .wrap{height:50px}
 .hd.compact .cartbtn,.hd.compact .burg{width:38px;height:38px}
 .hd.compact .logo.big{display:none}.hd.compact .logo.small{display:block;height:28px}
 .nav{display:flex;flex-wrap:wrap;gap:28px;font-weight:600;font-size:15px;margin-left:auto}

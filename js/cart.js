@@ -77,13 +77,13 @@ if (hd) {
   // filled waves: no outline, a soft tonal band that fades downwards from the crest (shadow or light)
   const wave = (P, A, y, col, op, fade) => { let d = ''; for (let i = -2; i <= 242; i++) { const x = P * i / 240; d += (i > -2 ? 'L' : 'M') + x.toFixed(2) + ' ' + (y + A * Math.sin(2 * Math.PI * x / P)).toFixed(2); } d += `L${(P * 242 / 240).toFixed(2)} 121L${(-P * 2 / 240).toFixed(2)} 121Z`; return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${P}' height='120' viewBox='0 0 ${P} 120' preserveAspectRatio='none'><defs><linearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='${y - A}' x2='0' y2='${y + A + fade}'><stop offset='0' stop-color='${col}' stop-opacity='${op}'/><stop offset='1' stop-color='${col}' stop-opacity='0'/></linearGradient></defs><path d='${d}' fill='url(%23g)'/></svg>`).replace(/%2523/g, '%23')}")`; };
   const L = [[900, 30, 42, '#0B1530', .17, 40, 70, ''], [700, 26, 62, '#ffffff', .11, 34, 52, 'r'], [1200, 34, 86, '#0B1530', .13, 32, 95, '']];
-  hd.insertAdjacentHTML('afterbegin', '<div class="hd-waves" aria-hidden="true">' + L.map(w => `<i class="${w[7]}" style="--p:${w[0]}px;--t:${w[6]}s"></i>`).join('') + '</div>');
+  hd.insertAdjacentHTML('afterbegin', '<div class="hd-waves" aria-hidden="true">' + L.map(w => `<i class="${w[7]}" style="--p:${w[0]}px;--t:${(w[6] / 1.15).toFixed(1)}s"></i>`).join('') + '</div>');
   const wv = hd.firstElementChild;
   [...wv.children].forEach((el, i) => { el.style.backgroundImage = wave(...L[i].slice(0, 6)); });
   const place = () => { const l = hd.querySelector('.logo:not([style*="none"])') && [...hd.querySelectorAll('.logo')].find(e => e.offsetWidth); if (!l) return; const r = l.getBoundingClientRect(), h = hd.getBoundingClientRect(); wv.style.setProperty('--mx', (r.left - h.left + r.width / 2) + 'px'); wv.style.setProperty('--mw', (r.width * 0.85 + 60) + 'px'); };
   addEventListener('resize', place); addEventListener('scroll', () => requestAnimationFrame(place), { passive: true }); addEventListener('load', place); place();
 }
-const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 90) hd.classList.add('compact'); else if (c && y < 10) hd.classList.remove('compact'); };
+const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 70) hd.classList.add('compact'); else if (c && y < 10) hd.classList.remove('compact'); };
 addEventListener('scroll', onS, { passive: true }); onS();
 // mobile menu
 document.querySelectorAll('[data-burg]').forEach(b => b.onclick = () => { const o = hd.classList.toggle('menu'); b.setAttribute('aria-expanded', o); });
