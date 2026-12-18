@@ -64,25 +64,32 @@ const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&a
 const byName = n => NL.brands.find(x => x.id === n || x.name.toLowerCase() === String(n).trim().toLowerCase());
 const SL = (NL.slides || NL.brands.map(b => ({ brand: b.id, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: 'img/p/' + b.pack + '.webp', link: b.page || 'catalog.html#' + b.id })))
   .map(x => { const b = byName(x.brand) || {}; return Object.assign({}, x, { id: b.id || '', name: b.name || '', logo: b.logo || '', slideLogo: b.slideLogo, bg: x.bg || b.bg || '#4A6CB0', fg: x.fg || b.fg || '#fff', img: NL.src ? (x.img ? (/^https?:|\//.test(x.img) ? x.img : NL.src(x.img)) : '') : x.img, link: x.link || (b.page || 'catalog.html#' + (b.id || '')) }); });
-T.innerHTML = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)}"><span class="kat">${esc(b.kat)}</span>${!b.logo || b.slideLogo === false ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" src="${b.logo}" alt="${esc(b.name)}">`}<span class="tg">${esc(b.tag)}</span>${b.img ? `<img class="pk" src="${esc(b.img)}" alt="">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.fg)};color:${esc(b.bg)}">Сторінка<br>бренду</a></div>`).join('');
+const html = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)}"><span class="kat">${esc(b.kat)}</span>${!b.logo || b.slideLogo === false ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" src="${b.logo}" alt="${esc(b.name)}">`}<span class="tg">${esc(b.tag)}</span>${b.img ? `<img class="pk" src="${esc(b.img)}" alt="">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.fg)};color:${esc(b.bg)}">Сторінка<br>бренду</a></div>`).join('');
+// endless ring: three copies of the slides; we live in the middle copy and jump back silently after each move
+T.innerHTML = html + html + html;
+[...T.children].forEach((p, i) => { if (i < SL.length || i >= 2 * SL.length) { p.setAttribute('aria-hidden', 'true'); p.querySelectorAll('a').forEach(a => a.tabIndex = -1); } });
 tabs.innerHTML = NL.brands.map((b, i) => `<button type="button" data-i="${i}" aria-label="${b.name}" title="${b.name}"><img class="m" src="img/l/tab-${b.id}-m.webp" alt=""><img class="c" src="img/l/tab-${b.id}-c.webp" alt=""></button>`).join('');
-const plates = [...T.children];
-let cur = 0;
-let anim = 0;
+const plates = [...T.children], N = SL.length;
+const pos = i => plates[i].offsetLeft - (T.clientWidth - plates[i].offsetWidth) / 2;
+let cur = N, anim = 0, moving = false;
+const setW = () => plates[N].offsetLeft - plates[0].offsetLeft;
+const norm = () => { if (moving || !N) return; if (cur < N) { T.style.scrollSnapType = 'none'; T.scrollLeft += setW(); cur += N; T.style.scrollSnapType = ''; } else if (cur >= 2 * N) { T.style.scrollSnapType = 'none'; T.scrollLeft -= setW(); cur -= N; T.style.scrollSnapType = ''; } };
 const go = i => {
-  cur = (i + plates.length) % plates.length; const p = plates[cur];
-  const to = Math.max(0, Math.min(T.scrollWidth - T.clientWidth, p.offsetLeft - (T.clientWidth - p.offsetWidth) / 2)), from = T.scrollLeft, t0 = performance.now(), D = 1100;
-  cancelAnimationFrame(anim); T.style.scrollSnapType = 'none';
-  const step = t => { const k = Math.min(1, (t - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; T.scrollLeft = from + (to - from) * e; if (k < 1) anim = requestAnimationFrame(step); else T.style.scrollSnapType = ''; };
+  cur = Math.max(0, Math.min(plates.length - 1, i));
+  const to = pos(cur), from = T.scrollLeft, t0 = performance.now(), D = 1100;
+  cancelAnimationFrame(anim); moving = true; T.style.scrollSnapType = 'none';
+  const step = t => { const k = Math.min(1, (t - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; T.scrollLeft = from + (to - from) * e; if (k < 1) anim = requestAnimationFrame(step); else { moving = false; T.style.scrollSnapType = ''; norm(); } };
   anim = requestAnimationFrame(step);
 };
 const mark = () => { const mid = T.scrollLeft + T.clientWidth / 2; let best = 0, d = 1e9; plates.forEach((p, i) => { const c = p.offsetLeft + p.offsetWidth / 2, x = Math.abs(c - mid); if (x < d) { d = x; best = i; } }); cur = best; const id = plates[cur] && plates[cur].dataset.b; [...tabs.children].forEach((t, i) => t.classList.toggle('on', NL.brands[i] && NL.brands[i].id === id)); };
-T.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+let idle = 0;
+T.addEventListener('scroll', () => { requestAnimationFrame(mark); clearTimeout(idle); idle = setTimeout(norm, 160); }, { passive: true });
 document.getElementById('prev').onclick = () => go(cur - 1);
 document.getElementById('next').onclick = () => go(cur + 1);
-tabs.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const id = NL.brands[+b.dataset.i].id, k = plates.findIndex(p => p.dataset.b === id); if (k >= 0) go(k); };
+tabs.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const id = NL.brands[+b.dataset.i].id; let k = -1, d = 1e9; plates.forEach((p, i) => { if (p.dataset.b === id && Math.abs(i - cur) < d) { d = Math.abs(i - cur); k = i; } }); if (k >= 0) go(k); };
 T.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
-mark();
+const start = () => { T.style.scrollSnapType = 'none'; T.scrollLeft = pos(N); T.style.scrollSnapType = ''; mark(); };
+start(); addEventListener('load', start); addEventListener('resize', () => { if (!moving) { const k = N + ((cur % N) + N) % N; T.scrollLeft = pos(k); mark(); } });
 // autoplay: slide shows ~3 s, then a slow 1.1 s move, stops for good once the visitor interacts
 let auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : setInterval(() => go(cur + 1), 4100);
 const stop = () => { if (auto) { clearInterval(auto); auto = null; } };
