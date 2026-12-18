@@ -1,13 +1,14 @@
 window.NL = {
   brands: [
-    { id: 'vip', name: 'VIP', cat: 'Насіння та снеки', tag: 'Преміальне насіння, ядро, арахіс і мікс', bg: '#141414', fg: '#E9D9A6', logo: 'img/l/vip-gold-dark.svg', pack: 's-vip' },
-    { id: 'hrustyk', name: 'Хрустик', cat: 'Насіння', tag: 'Веселе насіння соняшника й гарбуза', bg: '#F2C230', fg: '#141414', logo: 'img/l/khrustyk.svg', pack: 's-khrustyk', page: 'khrustyk.html' },
+    { id: 'vip', name: 'VIP', cat: 'Насіння та снеки', tag: 'Преміальне насіння, ядро, арахіс і мікс', bg: '#0B1530', fg: '#E9D9A6', logo: 'img/l/vip-gold-dark.svg', pack: 's-vip' },
+    { id: 'hrustyk', name: 'Хрустик', cat: 'Насіння', tag: 'Веселе насіння соняшника й гарбуза', bg: '#F2C230', fg: '#0B1530', logo: 'img/l/khrustyk.svg', pack: 's-khrustyk', page: 'khrustyk.html' },
     { id: 'hrustunchyk', name: 'Хрустунчик', cat: 'Насіння', tag: 'Улюблене насіння соняшника', bg: '#7CC4EA', fg: '#1D2B4A', logo: 'img/l/khrustunchyk.webp', pack: 's-khrustunchyk' },
-    { id: 'topchyk', name: 'Топчик', cat: 'Сухарики та грінки', tag: 'Хрусткі сухарики з яскравими смаками', bg: '#9BC243', fg: '#141414', logo: 'img/l/topchyk.svg', pack: 's-topchyk' },
+    { id: 'topchyk', name: 'Топчик', cat: 'Сухарики та грінки', tag: 'Хрусткі сухарики з яскравими смаками', bg: '#9BC243', fg: '#0B1530', logo: 'img/l/topchyk.svg', pack: 's-topchyk' },
     { id: 'mel', name: 'Добрий Мельник', cat: 'Макарони та борошно', tag: 'Макарони й борошно вищого ґатунку', bg: '#F1E4C3', fg: '#7A1A12', logo: 'img/l/dobryi-melnyk.svg', pack: 's-mel' },
-    { id: 'nikolini', name: 'Nikolini', cat: 'Макарони', tag: 'Європейська якість за українською ціною', bg: '#0F6B3C', fg: '#FFFFFF', logo: 'img/l/nikolini.svg', pack: 's-nikolini' }
+    { id: 'nikolini', name: 'Nikolini', cat: 'Макарони', tag: 'Європейська якість за українською ціною', bg: '#0F6B3C', fg: '#FFFFFF', logo: 'img/l/nikolini.svg', pack: 's-nikolini' },
+    { id: 'torhlib', name: 'Торговицький хліб', cat: 'Хліб', tag: 'Хліб і хлібобулочні вироби', bg: '#6E3B0B', fg: '#FFF3DC', logo: 'img/l/torhlib.webp', pack: '../l/torhlib', slideLogo: false }
   ],
-  cats: { seeds: 'Насіння', snacks: 'Сухарики та грінки', pasta: 'Макарони', flour: 'Борошно' },
+  cats: { seeds: 'Насіння', snacks: 'Сухарики та грінки', pasta: 'Макарони', flour: 'Борошно', bread: 'Хліб' },
   // [brand, cat, name, weight, units per block, image, on home page]
   rows: [
     ['vip','seeds','Насіння соняшника','110 г',20,'hq-vip-nasinnia'],

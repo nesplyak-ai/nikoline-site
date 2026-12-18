@@ -72,7 +72,7 @@ badge();
 }
 // header shrink on scroll
 const hd = document.querySelector('.hd');
-const onS = () => hd && hd.classList.toggle('compact', scrollY > 40);
+const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 90) hd.classList.add('compact'); else if (c && y < 10) hd.classList.remove('compact'); };
 addEventListener('scroll', onS, { passive: true }); onS();
 // mobile menu
 document.querySelectorAll('[data-burg]').forEach(b => b.onclick = () => { const o = hd.classList.toggle('menu'); b.setAttribute('aria-expanded', o); });

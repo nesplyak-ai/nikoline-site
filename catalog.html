@@ -5,13 +5,15 @@
 <meta name="claude:search" content="Каталог продукції NikoLine з фільтрами за брендами та категоріями. Можна обрати кількість блоків, додати в замовлення і надіслати заявку менеджеру.">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css">
 <style>
-.bt{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:40px}
+.bt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:40px}
 .bt button{aspect-ratio:1;border:0;padding:18%;display:grid;place-items:center;position:relative;transition:filter .2s}
 .bt button img{max-width:100%;max-height:100%;object-fit:contain}
 .bt button span{position:absolute;left:0;right:0;bottom:10px;font-size:12px;font-weight:700;opacity:0;transition:opacity .2s}
 .bt button:hover span,.bt button.on span{opacity:.85}
-.bt button.on{box-shadow:inset 0 0 0 4px var(--blue)}
-.bt button:not(.on):hover{filter:brightness(.95)}
+.bt button.on{box-shadow:none}
+.bt button.lt{padding:0;background:#EEF1F7}.bt button.lt img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;transition:opacity .25s}.bt button.lt img.c{opacity:0}.bt button.lt.on img.c,.bt button.lt:hover img.c{opacity:1}
+.soon{padding:28px 0;color:var(--mute)}
+
 .bt .all{background:var(--blue);color:#fff;font-weight:800;font-size:16px;line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12%;padding:14% 12%}
 .bt .all img{width:62%;height:auto}
 .bt .all .t{position:static;opacity:1;font-size:inherit}
@@ -28,7 +30,7 @@
 </head>
 <body>
 <header class="hd"><div class="wrap">
-<a href="index.html" aria-label="NikoLine, головна"><img class="logo big" src="img/l/nikoline-slogan.svg" alt="NikoLine"><img class="logo small" src="img/l/nikoline.svg" alt=""></a>
+<a href="index.html" aria-label="NikoLine, головна"><span class="logo big"><img src="img/l/nikoline-slogan-text.svg" alt="NikoLine"><img class="ship" src="img/l/nikoline-ship.svg" alt=""></span><span class="logo small"><img src="img/l/nikoline-text.svg" alt=""><img class="ship" src="img/l/nikoline-ship.svg" alt=""></span></a>
 <nav class="nav">
 <a href="index.html#brands">Бренди</a><a href="catalog.html" class="on">Продукція</a><a href="index.html#about">Про компанію</a><a href="index.html#dist">Дистрибуція</a><a href="index.html#contacts">Контакти</a>
 </nav>
@@ -54,7 +56,7 @@
 let b = 'all', q = '';
 const fb = document.getElementById('fb'), list = document.getElementById('list');
 const tiles = () => {
-  fb.innerHTML = `<button type="button" class="all${b === 'all' ? ' on' : ''}" data-b="all"><img src="img/l/nikoline-ship.svg" alt=""><span class="t">Уся продукція</span></button>` + NL.brands.map(x => `<button type="button" data-b="${x.id}" class="${x.id === b ? 'on' : ''}" style="background:${x.bg};color:${x.fg}" aria-label="${x.name}"><img src="${x.logo}" alt=""><span>${x.name}</span></button>`).join('');
+  fb.innerHTML = `<button type="button" class="all${b === 'all' ? ' on' : ''}" data-b="all"><img src="img/l/nikoline-ship.svg" alt=""><span class="t">Уся продукція</span></button>` + NL.brands.map(x => `<button type="button" data-b="${x.id}" class="lt${x.id === b ? ' on' : ''}" aria-label="${x.name}" title="${x.name}"><img class="m" src="img/l/tab-${x.id}-m.webp" alt=""><img class="c" src="img/l/tab-${x.id}-c.webp" alt=""></button>`).join('');
 };
 const draw = () => {
   tiles();
@@ -64,7 +66,7 @@ const draw = () => {
   list.innerHTML = brands.map(x => {
     const rows = NL.products.filter(p => p.brand === x.id && (!s || (p.name + ' ' + p.w).toLowerCase().includes(s)));
     n += rows.length;
-    if (!rows.length) return '';
+    if (!rows.length) return s ? '' : `<div class="gh" style="background:${x.bg};color:${x.fg}"><img src="${x.logo}" alt="${x.name}"></div><p class="soon">Асортимент скоро з'явиться в каталозі. Уточнюйте в менеджера: <a class="lnk" href="tel:+380969457955">+38 (096) 945 79 55</a></p>`;
     return `<div class="gh" style="background:${x.bg};color:${x.fg}"><img src="${x.logo}" alt="${x.name}"></div><div class="grid">${rows.map(NLcard).join('')}</div>`;
   }).join('') || '<p class="empty">Нічого не знайдено.</p>';
   document.getElementById('cnt').textContent = n + ' позицій';
