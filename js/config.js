@@ -18,6 +18,7 @@ window.NLapi = res => {
   try {
     NL.useRows(res.rows || []);
     NL.client = res.client || null;
+    if (Array.isArray(res.slides) && res.slides.length) NL.slides = res.slides.filter(s => s.show !== false);
     if (NL.auth && !NL.client) { localStorage.removeItem('nl-auth'); NL.auth = null; }
   } catch (e) { console.warn('NikoLine: товари не прочитано', e); }
 };

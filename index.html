@@ -60,7 +60,11 @@
 <script>
 {
 const T = document.getElementById('track'), tabs = document.getElementById('tabs');
-T.innerHTML = NL.brands.map(b => `<div class="plate" style="background:${b.bg};color:${b.fg}"><span class="kat">${b.cat}</span>${b.slideLogo === false ? `<b class="lgt">${b.name}</b>` : `<img class="lg" src="${b.logo}" alt="${b.name}">`}<span class="tg">${b.tag}</span><img class="pk" src="img/p/${b.pack}.webp" alt=""><a class="go" href="${b.page || 'catalog.html#' + b.id}" style="background:${b.fg};color:${b.bg}">Сторінка<br>бренду</a></div>`).join('');
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const byName = n => NL.brands.find(x => x.id === n || x.name.toLowerCase() === String(n).trim().toLowerCase());
+const SL = (NL.slides || NL.brands.map(b => ({ brand: b.id, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: 'img/p/' + b.pack + '.webp', link: b.page || 'catalog.html#' + b.id })))
+  .map(x => { const b = byName(x.brand) || {}; return Object.assign({}, x, { id: b.id || '', name: b.name || '', logo: b.logo || '', slideLogo: b.slideLogo, bg: x.bg || b.bg || '#4A6CB0', fg: x.fg || b.fg || '#fff', img: NL.src ? (x.img ? (/^https?:|\//.test(x.img) ? x.img : NL.src(x.img)) : '') : x.img, link: x.link || (b.page || 'catalog.html#' + (b.id || '')) }); });
+T.innerHTML = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)}"><span class="kat">${esc(b.kat)}</span>${!b.logo || b.slideLogo === false ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" src="${b.logo}" alt="${esc(b.name)}">`}<span class="tg">${esc(b.tag)}</span>${b.img ? `<img class="pk" src="${esc(b.img)}" alt="">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.fg)};color:${esc(b.bg)}">Сторінка<br>бренду</a></div>`).join('');
 tabs.innerHTML = NL.brands.map((b, i) => `<button type="button" data-i="${i}" aria-label="${b.name}" title="${b.name}"><img class="m" src="img/l/tab-${b.id}-m.webp" alt=""><img class="c" src="img/l/tab-${b.id}-c.webp" alt=""></button>`).join('');
 const plates = [...T.children];
 let cur = 0;
@@ -72,11 +76,11 @@ const go = i => {
   const step = t => { const k = Math.min(1, (t - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; T.scrollLeft = from + (to - from) * e; if (k < 1) anim = requestAnimationFrame(step); else T.style.scrollSnapType = ''; };
   anim = requestAnimationFrame(step);
 };
-const mark = () => { const mid = T.scrollLeft + T.clientWidth / 2; let best = 0, d = 1e9; plates.forEach((p, i) => { const c = p.offsetLeft + p.offsetWidth / 2, x = Math.abs(c - mid); if (x < d) { d = x; best = i; } }); cur = best; [...tabs.children].forEach((t, i) => t.classList.toggle('on', i === cur)); };
+const mark = () => { const mid = T.scrollLeft + T.clientWidth / 2; let best = 0, d = 1e9; plates.forEach((p, i) => { const c = p.offsetLeft + p.offsetWidth / 2, x = Math.abs(c - mid); if (x < d) { d = x; best = i; } }); cur = best; const id = plates[cur] && plates[cur].dataset.b; [...tabs.children].forEach((t, i) => t.classList.toggle('on', NL.brands[i] && NL.brands[i].id === id)); };
 T.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
 document.getElementById('prev').onclick = () => go(cur - 1);
 document.getElementById('next').onclick = () => go(cur + 1);
-tabs.onclick = e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); };
+tabs.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const id = NL.brands[+b.dataset.i].id, k = plates.findIndex(p => p.dataset.b === id); if (k >= 0) go(k); };
 T.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 mark();
 // autoplay: slide shows ~3 s, then a slow 1.1 s move, stops for good once the visitor interacts

@@ -37,12 +37,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .slider{background:var(--soft);padding:40px 0 0}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.plate{flex:none;width:min(560px,88vw);aspect-ratio:1;scroll-snap-align:center;position:relative;overflow:hidden;padding:36px;display:flex;flex-direction:column;gap:14px}
-.plate .lg{height:76px;width:auto;max-width:62%;object-fit:contain;object-position:left}
+.plate{flex:none;width:min(747px,92vw);aspect-ratio:4/3;scroll-snap-align:center;position:relative;overflow:hidden;padding:36px;display:flex;flex-direction:column;gap:14px}
+.plate .lg{height:76px;width:auto;max-width:62%;object-fit:contain;object-position:left;transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.plate:hover .lg,.plate:hover .lgt{transform:scale(1.1)}
+.plate .lgt{transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .plate .tg{font-size:22px;font-weight:700;line-height:1.3;max-width:58%}
 .plate .kat{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.plate .pk{position:absolute;right:18px;bottom:18px;height:70%;max-width:52%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.2));transition:transform .4s}
-.plate:hover .pk{transform:scale(1.05) rotate(-3deg)}
+.plate .pk{position:absolute;right:24px;bottom:18px;height:80%;max-width:50%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.2));transition:transform .4s}
+
 .plate .go{margin-top:auto;align-self:flex-start;padding:8px 12px;font-size:13px;line-height:1.15;font-weight:800;border-radius:2px;position:relative;z-index:1;text-align:left}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .slider{padding-top:0}

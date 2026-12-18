@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NikoLine: панель керування</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+body{background:#F4F5F8}
+.ah{background:var(--blue);color:#fff}
+.ah .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.ah img{height:26px}
+.ah b{font-size:15px;opacity:.85;font-weight:600}
+.ah .sp{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:14px}
+.ah a,.ah button{color:#fff;background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.box{background:#fff;padding:28px;margin:28px auto;max-width:420px}
+.box h1{font-size:22px;margin:0 0 6px}
+.box form{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.box input{height:44px;border:0;background:#F4F5F8;padding:0 14px;font:inherit}
+.err{color:#C0392B;min-height:1.2em;margin:0;font-size:14px}
+.tabsA{display:flex;gap:0;margin:28px 0 0;border-bottom:1px solid var(--line)}
+.tabsA button{border:0;background:none;padding:12px 18px;font:inherit;font-weight:700;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer}
+.tabsA button.on{color:var(--ink);border-color:var(--blue)}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.bar .note{margin:0}
+.btn2{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:2px}
+.btn2:hover{border-color:var(--blue);color:var(--blue)}
+.sl{display:grid;grid-template-columns:300px 1fr;gap:22px;background:#fff;padding:18px;margin-bottom:12px;border-left:4px solid var(--blue)}
+.sl.off{opacity:.55}
+.pv{position:relative;aspect-ratio:4/3;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pv .k{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.pv .l{height:30px;width:auto;max-width:60%;object-fit:contain;object-position:left}
+.pv .t{font-size:11px;font-weight:700;max-width:56%;line-height:1.3}
+.pv .p{position:absolute;right:10px;bottom:8px;height:80%;max-width:50%;object-fit:contain}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-content:start}
+.fs label,.fs .lb{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mute)}
+.fs .img label.btn2{font-size:14px;color:var(--ink);flex-direction:row}
+.fs input,.fs select{height:38px;border:0;background:#F4F5F8;padding:0 10px;font:inherit;font-size:14px;color:var(--ink)}
+.fs .w{grid-column:1/-1}
+.cl{display:flex;gap:6px}.cl input[type=color]{width:44px;padding:2px;flex:none}
+.img{display:flex;gap:8px;align-items:center}.img input{flex:1}
+.acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts .chk{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin-right:auto}
+.acts .chk input{width:18px;height:18px}
+.up{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font-weight:700;z-index:99}
+@media(max-width:760px){.sl{grid-template-columns:1fr}.fs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="ah"><div class="wrap"><img src="img/l/nikoline.svg" alt="NikoLine"><b>Панель керування</b><span class="sp"><a href="index.html" target="_blank">Відкрити сайт ↗</a><button type="button" id="out" hidden>Вийти</button></span></div></header>
+<main class="wrap" id="app"><p class="note" style="margin-top:28px">Завантаження…</p></main>
+<script src="js/data.js"></script>
+<script src="js/config.js"></script>
+<script>
+{
+const app = document.getElementById('app'), SHEET = 'https://docs.google.com/spreadsheets/d/' + NL_CFG.sheet + '/edit';
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const api = body => fetch(NL_CFG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ login: NL.auth && NL.auth.login, token: NL.auth && NL.auth.token }, body)) }).then(r => r.json());
+const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
+const src = v => !v ? '' : (/^https?:|\//.test(v) ? v : NL.src(v));
+document.getElementById('out').onclick = () => { localStorage.removeItem('nl-auth'); location.reload(); };
+
+const loginView = msg => {
+  app.innerHTML = `<div class="box"><h1>Вхід</h1><p class="note">Для адміністратора сайту. Логін із категорією «Адмін» в аркуші «Клієнти».</p><form id="f"><input name="l" placeholder="Логін" autocomplete="username" required><input name="p" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn" type="submit" style="justify-content:center">Увійти</button><p class="err" id="e">${esc(msg || '')}</p></form></div>`;
+  const f = document.getElementById('f');
+  f.onsubmit = e => { e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Перевіряю…';
+    NL.login(f.l.value.trim(), f.p.value).then(r => { b.disabled = false; b.textContent = 'Увійти';
+      if (r.ok && r.admin) { localStorage.setItem('nl-auth', JSON.stringify({ login: r.login, token: r.token })); location.reload(); }
+      else document.getElementById('e').textContent = r.ok ? 'Цей логін не має прав адміністратора.' : r.err ? 'Немає зв’язку із сервером.' : 'Невірний логін або пароль.'; }); };
+};
+
+let S = [];
+const brandOpts = sel => NL.brands.map(b => `<option value="${esc(b.name)}"${sel && (sel === b.name || sel === b.id) ? ' selected' : ''}>${esc(b.name)}</option>`).join('');
+const card = (x, i) => { const b = NL.brands.find(z => z.name === x.brand || z.id === x.brand) || {}; return `<div class="sl${x.show === false ? ' off' : ''}" data-i="${i}">
+  <div class="pv" style="background:${esc(x.bg || b.bg)};color:${esc(x.fg || b.fg)}"><span class="k">${esc(x.kat)}</span>${b.logo ? `<img class="l" src="${b.logo}" alt="">` : ''}<span class="t">${esc(x.tag)}</span>${x.img ? `<img class="p" src="${esc(src(x.img))}" alt="">` : ''}</div>
+  <div class="fs">
+    <label>Бренд<select data-f="brand">${brandOpts(x.brand)}</select></label>
+    <label>Напис зверху<input data-f="kat" value="${esc(x.kat)}"></label>
+    <label class="w">Текст<input data-f="tag" value="${esc(x.tag)}"></label>
+    <label>Фон<span class="cl"><input type="color" data-c="bg" value="${esc(x.bg || b.bg || '#4A6CB0')}"><input data-f="bg" value="${esc(x.bg)}" placeholder="${esc(b.bg || '')}"></span></label>
+    <label>Колір тексту<span class="cl"><input type="color" data-c="fg" value="${esc(x.fg || b.fg || '#ffffff')}"><input data-f="fg" value="${esc(x.fg)}" placeholder="${esc(b.fg || '')}"></span></label>
+    <div class="w lb">Картинка (праворуч на слайді)<span class="img"><input data-f="img" value="${esc(x.img)}" placeholder="посилання або назва файлу"><label class="btn2" style="flex-direction:row">Завантажити…<input type="file" accept="image/png,image/webp,image/jpeg" data-up hidden></label></span><span class="up" data-st></span></div>
+    <label class="w">Посилання кнопки «Сторінка бренду»<input data-f="link" value="${esc(x.link)}" placeholder="${esc(b.page || 'catalog.html#' + (b.id || ''))}"></label>
+    <div class="acts"><label class="chk"><input type="checkbox" data-f="show"${x.show === false ? '' : ' checked'}> Показувати на сайті</label><button class="btn2" data-m="-1" title="Вище">↑</button><button class="btn2" data-m="1" title="Нижче">↓</button><button class="btn2" data-del title="Видалити">Видалити</button></div>
+  </div></div>`; };
+const draw = () => { document.getElementById('list').innerHTML = S.map(card).join('') || '<p class="note">Слайдів ще немає. Додайте перший.</p>'; };
+
+const editor = () => {
+  app.innerHTML = `<div class="tabsA"><button class="on">Слайди</button><button data-sheet>Товари, ціни, клієнти, заявки ↗</button></div>
+  <div class="bar"><button class="btn" id="save">Зберегти зміни</button><button class="btn2" id="add">+ Додати слайд</button><p class="note">Порядок тут = порядок на сайті. Після збереження оновіть сайт.</p></div>
+  <div id="list"><p class="note">Завантажую слайди…</p></div>`;
+  app.querySelector('[data-sheet]').onclick = () => window.open(SHEET, '_blank');
+  api({ action: 'getSlides' }).then(r => {
+    if (!r.ok) { toast(r.error || 'Помилка'); return; }
+    S = r.slides.length ? r.slides : NL.brands.map(b => ({ brand: b.name, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: 'img/p/' + b.pack + '.webp', link: b.page || 'catalog.html#' + b.id, show: true }));
+    draw();
+  }).catch(() => toast('Немає зв’язку із сервером'));
+  const L = document.getElementById('list');
+  const row = el => +el.closest('.sl').dataset.i;
+  L.addEventListener('input', e => { const t = e.target, i = row(t);
+    if (t.dataset.c) { S[i][t.dataset.c] = t.value; t.parentNode.querySelector('[data-f]').value = t.value; }
+    else if (t.dataset.f && t.type !== 'checkbox') S[i][t.dataset.f] = t.value;
+    const pv = t.closest('.sl').querySelector('.pv'), b = NL.brands.find(z => z.name === S[i].brand) || {};
+    if (['bg', 'fg'].includes(t.dataset.f || t.dataset.c)) { pv.style.background = S[i].bg || b.bg; pv.style.color = S[i].fg || b.fg; }
+    if (t.dataset.f === 'kat') pv.querySelector('.k').textContent = t.value;
+    if (t.dataset.f === 'tag') pv.querySelector('.t').textContent = t.value;
+  });
+  L.addEventListener('change', e => { const t = e.target, i = row(t);
+    if (t.dataset.f === 'show') { S[i].show = t.checked; t.closest('.sl').classList.toggle('off', !t.checked); }
+    if (t.dataset.f === 'brand' || t.dataset.f === 'img') { S[i][t.dataset.f] = t.value; draw(); }
+    if ('up' in t.dataset && t.files[0]) {
+      const f = t.files[0], st = t.closest('.sl').querySelector('[data-st]');
+      if (f.size > 15e6) { st.textContent = 'Файл завеликий (більше 15 МБ).'; return; }
+      st.textContent = 'Завантажую ' + f.name + '…';
+      const rd = new FileReader();
+      rd.onload = () => api({ action: 'upload', name: f.name, mime: f.type, data: String(rd.result).split(',')[1] }).then(r => {
+        if (!r.ok) { st.textContent = r.error || 'Не вдалося'; return; }
+        S[i].img = r.url; draw(); toast('Картинку завантажено. Не забудьте «Зберегти зміни».');
+      }).catch(() => { st.textContent = 'Немає зв’язку із сервером'; });
+      rd.readAsDataURL(f);
+    }
+  });
+  L.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; const i = row(t);
+    if (t.dataset.m) { const j = i + +t.dataset.m; if (j < 0 || j >= S.length) return; [S[i], S[j]] = [S[j], S[i]]; draw(); }
+    if ('del' in t.dataset && confirm('Видалити цей слайд?')) { S.splice(i, 1); draw(); }
+  });
+  document.getElementById('add').onclick = () => { const b = NL.brands[0]; S.push({ brand: b.name, kat: b.cat, tag: '', bg: '', fg: '', img: '', link: '', show: true }); draw(); window.scrollTo(0, document.body.scrollHeight); };
+  document.getElementById('save').onclick = e => { const b = e.target; b.disabled = true; b.textContent = 'Зберігаю…';
+    api({ action: 'saveSlides', slides: S }).then(r => { b.disabled = false; b.textContent = 'Зберегти зміни'; toast(r.ok ? 'Збережено: ' + r.count + ' слайдів' : (r.error || 'Помилка')); })
+      .catch(() => { b.disabled = false; b.textContent = 'Зберегти зміни'; toast('Немає зв’язку із сервером'); }); };
+};
+
+if (!NL_CFG.api) app.innerHTML = '<p class="note" style="margin-top:28px">Сервер ще не підключено.</p>';
+else if (NL.client && NL.client.admin) { document.getElementById('out').hidden = false; editor(); }
+else loginView(NL.auth && NL.client && !NL.client.admin ? 'Цей логін не має прав адміністратора.' : '');
+}
+</script>
+</body>
+</html>

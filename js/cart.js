@@ -76,7 +76,7 @@ const hd = document.querySelector('.hd');
 if (hd) {
   // filled waves: no outline, a soft tonal band that fades downwards from the crest (shadow or light)
   const wave = (P, A, y, col, op, fade) => { let d = ''; for (let i = -2; i <= 242; i++) { const x = P * i / 240; d += (i > -2 ? 'L' : 'M') + x.toFixed(2) + ' ' + (y + A * Math.sin(2 * Math.PI * x / P)).toFixed(2); } d += `L${(P * 242 / 240).toFixed(2)} 121L${(-P * 2 / 240).toFixed(2)} 121Z`; return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${P}' height='120' viewBox='0 0 ${P} 120' preserveAspectRatio='none'><defs><linearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='${y - A}' x2='0' y2='${y + A + fade}'><stop offset='0' stop-color='${col}' stop-opacity='${op}'/><stop offset='1' stop-color='${col}' stop-opacity='0'/></linearGradient></defs><path d='${d}' fill='url(%23g)'/></svg>`).replace(/%2523/g, '%23')}")`; };
-  const L = [[1400, 16, 34, '#0B1530', .16, 34, 80, ''], [1000, 13, 66, '#ffffff', .10, 30, 60, 'r'], [1800, 18, 92, '#0B1530', .12, 26, 110, '']];
+  const L = [[900, 30, 42, '#0B1530', .17, 40, 70, ''], [700, 26, 62, '#ffffff', .11, 34, 52, 'r'], [1200, 34, 86, '#0B1530', .13, 32, 95, '']];
   hd.insertAdjacentHTML('afterbegin', '<div class="hd-waves" aria-hidden="true">' + L.map(w => `<i class="${w[7]}" style="--p:${w[0]}px;--t:${w[6]}s"></i>`).join('') + '</div>');
   const wv = hd.firstElementChild;
   [...wv.children].forEach((el, i) => { el.style.backgroundImage = wave(...L[i].slice(0, 6)); });
