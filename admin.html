@@ -7,7 +7,7 @@
 <title>NikoLine: панель керування</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=1797619887">
 <style>
 body{background:#F4F5F8}
 .ah{background:var(--blue);color:#fff}
@@ -54,8 +54,8 @@ body{background:#F4F5F8}
 <body>
 <header class="ah"><div class="wrap"><img src="img/l/nikoline.svg" alt="NikoLine"><b>Панель керування</b><span class="sp"><a href="index.html" target="_blank">Відкрити сайт ↗</a><button type="button" id="out" hidden>Вийти</button></span></div></header>
 <main class="wrap" id="app"><p class="note" style="margin-top:28px">Завантаження…</p></main>
-<script src="js/data.js"></script>
-<script src="js/config.js"></script>
+<script src="js/data.js?v=1797619887"></script>
+<script src="js/config.js?v=1797619887"></script>
 <script>
 {
 const app = document.getElementById('app'), SHEET = 'https://docs.google.com/spreadsheets/d/' + NL_CFG.sheet + '/edit';
@@ -68,7 +68,7 @@ const api = body => fetch(NL_CFG.api, { method: 'POST', headers: { 'Content-Type
     return { ok: false, error: m }; } });
 const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
 // an uploaded picture fills the whole slide; built-in pack pictures (img/p/) sit on the right
-const full = v => !!v && !/^img\/p\//.test(v);
+const full = v => !!v && !/^img\/[pl]\//.test(v);
 const src = v => !v ? '' : (/^https?:|\//.test(v) ? v : NL.src(v));
 document.getElementById('out').onclick = () => { localStorage.removeItem('nl-auth'); location.reload(); };
 
