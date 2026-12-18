@@ -17,8 +17,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .hd.compact .logo.big{display:none}.hd.compact .logo.small{display:block;height:28px}
 .nav{display:flex;flex-wrap:wrap;gap:28px;font-weight:600;font-size:15px;margin-left:auto}
 .nav a{position:relative;color:#E4EAF6;padding:6px 0;border-bottom:1px solid transparent;transition:color .25s,text-shadow .25s}.nav a:hover,.nav a.on{color:#fff;border-color:#fff}
-.nav a::before{content:"";position:absolute;left:-18px;right:-18px;top:-10px;bottom:-10px;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,0));opacity:0;transform:scale(.7);transition:opacity .35s,transform .35s;pointer-events:none}
-.nav a:hover::before{opacity:1;transform:scale(1)}.nav a:hover{text-shadow:0 0 14px rgba(255,255,255,.55)}
+.nav a::before{content:"";position:absolute;left:-8px;right:-8px;top:-3px;bottom:-3px;z-index:-1;background:radial-gradient(closest-side,rgba(150,185,255,.35),rgba(150,185,255,0));opacity:0;transform:scale(.7);transition:opacity .35s,transform .35s;pointer-events:none}
+.nav a:hover::before{opacity:1;transform:scale(1)}.nav a:hover{text-shadow:0 0 8px rgba(160,195,255,.5)}
 .tools{display:flex;align-items:center;gap:18px;font-weight:700;font-size:14px}
 .lang span{color:#C9D5EE;font-weight:500}
 .cartbtn{position:relative;display:grid;place-items:center;background:rgba(10,25,60,.16);color:#fff;border:0;width:44px;height:44px;padding:0;border-radius:2px;transition:background .2s,width .25s,height .25s}
@@ -228,8 +228,8 @@ html{scroll-padding-top:72px}
 /* sea waves in the header */
 .hd .wrap{position:relative;z-index:1}
 .nav{isolation:isolate}
-.hd-waves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(ellipse var(--mw,300px) 80% at var(--mx,160px) 50%,transparent 55%,#000 100%);mask-image:radial-gradient(ellipse var(--mw,300px) 80% at var(--mx,160px) 50%,transparent 55%,#000 100%)}
-.hd-waves i{position:absolute;inset:0;background-repeat:repeat-x;background-size:var(--p) 100%;animation:nlWave var(--t) linear infinite}
+.hd-waves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(ellipse var(--mw,300px) 80% at var(--mx,160px) 50%,rgba(0,0,0,.28) 55%,#000 100%);mask-image:radial-gradient(ellipse var(--mw,300px) 80% at var(--mx,160px) 50%,rgba(0,0,0,.28) 55%,#000 100%)}
+.hd-waves i{position:absolute;inset:0;image-rendering:auto;will-change:background-position;background-repeat:repeat-x;background-size:var(--p) 100%;animation:nlWave var(--t) linear infinite}
 .hd-waves i.r{animation-direction:reverse}
 @keyframes nlWave{from{background-position-x:0}to{background-position-x:calc(-1 * var(--p))}}
 @media(prefers-reduced-motion:reduce){.hd-waves i{animation:none}}
