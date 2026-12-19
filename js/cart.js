@@ -91,7 +91,7 @@ document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () 
 // product card renderer, shared
 window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
 </div>
-<div class="cf"><dl><dt>Вага</dt><dd>${esc(p.w)}</dd><dt>У блоці</dt><dd>${p.block ? p.block + ' шт.' : 'уточнюється'}</dd>${p.price ? `<dt>Ціна</dt><dd class="pr">${esc(p.price)} грн / бл.</dd>` : ''}</dl>
+<div class="cf"><dl><dt>Вага</dt><dd>${esc(p.w)}</dd>${p.block ? `<dt>У блоці</dt><dd>${p.block} шт.</dd>` : ''}${p.price ? `<dt>Ціна</dt><dd class="pr">${esc(p.price)} грн / бл.</dd>` : ''}</dl>
 <div class="add"><div class="st"><button type="button" data-d="-1" aria-label="Менше">−</button><input aria-label="Кількість блоків" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="Більше">+</button></div><button class="plus" data-add="${p.id}" title="Додати в замовлення">Додати</button></div></div></article>`;
 document.addEventListener('click', e => {
   const d = e.target.closest('[data-d]');
