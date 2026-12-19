@@ -6,7 +6,7 @@ window.NL = {
     { id: 'topchyk', name: 'Топчик', cat: 'Сухарики та грінки', tag: 'Хрусткі сухарики з яскравими смаками', bg: '#9BC243', fg: '#0B1530', logo: 'img/l/topchyk.svg', pack: 's-topchyk' },
     { id: 'mel', name: 'Добрий Мельник', cat: 'Макарони та борошно', tag: 'Макарони й борошно вищого ґатунку', bg: '#F1E4C3', fg: '#7A1A12', logo: 'img/l/dobryi-melnyk.svg', pack: 's-mel' },
     { id: 'nikolini', name: 'Nikolini', cat: 'Макарони', tag: 'Європейська якість за українською ціною', bg: '#0F6B3C', fg: '#FFFFFF', logo: 'img/l/nikolini.svg', pack: 's-nikolini' },
-    { id: 'torhlib', name: 'Торговицький хліб', cat: 'Хліб', tag: 'Хліб і хлібобулочні вироби', bg: '#6E3B0B', fg: '#FFF3DC', logo: 'img/l/torhlib.webp', pack: '../l/torhlib', slideLogo: false }
+    { id: 'torhlib', name: 'Торговицький хліб', cat: 'Хліб', tag: 'Хліб і хлібобулочні вироби', bg: '#6E3B0B', fg: '#FFF3DC', logo: 'img/l/torhlib.webp', ls: 160 }
   ],
   cats: { seeds: 'Насіння', snacks: 'Сухарики та грінки', pasta: 'Макарони', flour: 'Борошно', bread: 'Хліб' },
   // [brand, cat, name, weight, units per block, image, on home page]

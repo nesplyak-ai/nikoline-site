@@ -7,7 +7,7 @@
 <title>NikoLine: панель керування</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=1797622045">
+<link rel="stylesheet" href="css/site.css?v=1797622100">
 <style>
 body{background:#F4F5F8}
 .ah{background:var(--blue);color:#fff}
@@ -56,8 +56,8 @@ body{background:#F4F5F8}
 <body>
 <header class="ah"><div class="wrap"><img src="img/l/nikoline.svg" alt="NikoLine"><b>Панель керування</b><span class="sp"><a href="index.html" target="_blank">Відкрити сайт ↗</a><button type="button" id="out" hidden>Вийти</button></span></div></header>
 <main class="wrap" id="app"><p class="note" style="margin-top:28px">Завантаження…</p></main>
-<script src="js/data.js?v=1797622045"></script>
-<script src="js/config.js?v=1797622045"></script>
+<script src="js/data.js?v=1797622100"></script>
+<script src="js/config.js?v=1797622100"></script>
 <script>
 {
 const app = document.getElementById('app'), SHEET = 'https://docs.google.com/spreadsheets/d/' + NL_CFG.sheet + '/edit';
@@ -106,7 +106,7 @@ const editor = () => {
   app.querySelector('[data-sheet]').onclick = () => window.open(SHEET, '_blank');
   api({ action: 'getSlides' }).then(r => {
     if (!r.ok) { toast(r.error || 'Помилка'); return; }
-    S = r.slides.length ? r.slides : NL.brands.map(b => ({ brand: b.name, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: 'img/p/' + b.pack + '.webp', link: b.page || 'catalog.html#' + b.id, show: true }));
+    S = r.slides.length ? r.slides.map(x => /\/l\/torhlib|undefined\.webp/.test(x.img || '') ? Object.assign(x, { img: '' }) : x) : NL.brands.map(b => ({ brand: b.name, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: b.pack ? 'img/p/' + b.pack + '.webp' : '', link: b.page || 'catalog.html#' + b.id, show: true }));
     draw();
   }).catch(() => toast('Немає зв’язку із сервером'));
   const L = document.getElementById('list');
