@@ -29,7 +29,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* sections */
 .sec{padding:64px 0}
 .h2{font-size:34px;line-height:1.1;font-weight:700;margin:0}
-.h2,.dr header h3,.lgn h3{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:0}
+.h2,.dr header h3,.lgn h3{font-family:Rubik,Manrope,sans-serif;font-weight:700;letter-spacing:0}
 .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
 .lnk{color:var(--blue);font-weight:700}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border:0;padding:15px 24px;font-weight:800;border-radius:2px;min-height:48px}
