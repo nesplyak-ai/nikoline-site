@@ -312,3 +312,11 @@ html{scroll-padding-top:72px}
 .dv .lg img.w-topchyk{max-height:130px}
 .dv .lg img.w-mel,.dv .lg img.w-nikolini{max-width:230px}
 @media(max-width:720px){.dv{min-height:380px}.dv .lg img{max-width:170px;max-height:80px}}
+/* product line logos: all logos of a tile in one row */
+.dv .lg{flex-wrap:nowrap;gap:14px}
+.dv .lg a{flex:0 1 auto;min-width:0;max-width:calc((100% - 28px)/3)}
+.dv .lg img,.dv .lg img.w-mel,.dv .lg img.w-nikolini{max-width:100%;max-height:58px}
+.dv .lg img.w-vip,.dv .lg img.w-topchyk,.dv .lg img.w-torhlib{max-height:70px}
+.dv .lg a:only-child{max-width:60%}
+.dv .lg a:only-child img{max-height:110px}
+.dv .lg a:first-child:nth-last-child(2),.dv .lg a:last-child:nth-child(2){max-width:calc((100% - 14px)/2)}
