@@ -320,3 +320,9 @@ html{scroll-padding-top:72px}
 .dv .lg a:only-child{max-width:60%}
 .dv .lg a:only-child img{max-height:110px}
 .dv .lg a:first-child:nth-last-child(2),.dv .lg a:last-child:nth-child(2){max-width:calc((100% - 14px)/2)}
+/* square product line tiles, single logos same scale as rows */
+.dv{min-height:0;aspect-ratio:1/1}
+.dv .lg{margin-top:10px}
+.dv .lg a:only-child{max-width:40%}
+.dv .lg a:only-child img{max-height:72px}
+@media(max-width:720px){.dv{min-height:0}}
