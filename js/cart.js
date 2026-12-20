@@ -1,3 +1,5 @@
+// page built (all inline renderers ran): reveal the blocks hidden while loading (see «page load» in site.css)
+document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => document.body.classList.add('rdy')));
 {
 const K = 'nl-cart-v2';
 let cart = {};
