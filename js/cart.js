@@ -84,7 +84,7 @@ if (hd) {
   addEventListener('resize', place); addEventListener('scroll', () => requestAnimationFrame(place), { passive: true }); addEventListener('load', place); place();
   // the same waves, very faint, on the white page background (behind all blocks; cards and tables keep their own white)
   // [period, amplitude, crest y (of 120), colour, opacity, fade, seconds, direction, band top, band height]
-  const B = [[1100, 26, 40, '#4A6CB0', .13, 52, 80, '', '70px', '240px'], [820, 22, 44, '#4A6CB0', .10, 52, 64, 'r', '190px', '230px'], [1300, 30, 42, '#4A6CB0', .09, 46, 96, '', '330px', '260px'], [950, 24, 44, '#4A6CB0', .07, 50, 72, 'r', '480px', '240px'], [1200, 28, 42, '#4A6CB0', .06, 48, 88, '', '640px', '260px']];
+  const B = [[1100, 22, 40, '#4A6CB0', .13, 28, 80, '', '70px', '240px'], [820, 19, 44, '#4A6CB0', .10, 26, 64, 'r', '190px', '230px'], [1300, 26, 42, '#4A6CB0', .09, 28, 96, '', '330px', '260px'], [950, 20, 44, '#4A6CB0', .08, 26, 72, 'r', '480px', '240px'], [1200, 24, 42, '#4A6CB0', .08, 28, 88, '', '640px', '260px']];
   document.body.insertAdjacentHTML('afterbegin', '<div class="pg-waves" aria-hidden="true">' + B.map(w => `<i class="${w[7]}" style="--p:${w[0]}px;--t:${(w[6] / 1.15).toFixed(1)}s;top:${w[8]};height:${w[9]}"></i>`).join('') + '</div>');
   [...document.body.firstElementChild.children].forEach((el, i) => { el.style.backgroundImage = wave(...B[i].slice(0, 6)); });
 }
