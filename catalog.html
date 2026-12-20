@@ -21,11 +21,11 @@
 .gh{display:flex;justify-content:center;align-items:center;padding:22px 32px;margin-top:48px}
 .gh:first-child{margin-top:0}
 .gh img{height:64px;max-width:280px;object-fit:contain}
-.gh.g-torhlib img{height:96px}.gh.g-topchyk img{height:76px}.gh.g-vip img{height:70px}
+.gh.g-torhlib img{height:96px}.gh.g-topchyk img{height:76px}.gh.g-vip img{height:70px;transform:translateY(-6px)}
 .gh .c{font-size:14px;font-weight:700;opacity:.85}
 .gh .c:last-child{text-align:right}
 .srch{border:0;background:#F4F5F8;padding:13px 14px;font:inherit;font-size:16px;width:280px;border-radius:2px}
-@media(max-width:600px){.bt{margin-left:-16px;margin-right:-16px}.srch{width:100%}.gh{padding:14px 16px;margin:28px -16px 0}.gh:first-child{margin-top:0}.gh img{height:40px}.gh.g-torhlib img{height:60px}.gh.g-topchyk img{height:48px}.bt{margin-bottom:24px}.bt .all{font-size:11px;padding:10% 6%}}
+@media(max-width:600px){.bt{margin-left:-16px;margin-right:-16px}.srch{width:100%}.gh{padding:14px 16px;margin:28px -16px 0}.gh:first-child{margin-top:0}.gh img{height:40px}.gh.g-torhlib img{height:60px}.gh.g-topchyk img{height:48px}.gh.g-vip img{transform:translateY(-4px)}.bt{margin-bottom:24px}.bt .all{font-size:11px;padding:10% 6%}}
 @media(max-width:800px){.bt{grid-template-columns:repeat(4,minmax(0,1fr))}.gh{grid-template-columns:1fr;text-align:center}.gh img{margin:0 auto}.gh .c:last-child{text-align:center}}
 </style>
 </head>
@@ -55,7 +55,7 @@
 <script>
 {
 let b = 'all', q = '';
-const GH = { vip: '#0B1530', hrustyk: '#FFD500', hrustunchyk: '#0090CF', topchyk: 'radial-gradient(ellipse at center, #fff 0%, #E2E2E3 45%, #C9C9CA 100%)', mel: '#E3000F', nikolini: '#008D40', torhlib: '#703B00' };
+const GH = { vip: '#1C1C1E', hrustyk: '#FFD500', hrustunchyk: '#0090CF', topchyk: 'radial-gradient(ellipse at center, #fff 0%, #E2E2E3 45%, #C9C9CA 100%)', mel: '#E3000F', nikolini: '#008D40', torhlib: '#703B00' };
 const fb = document.getElementById('fb'), list = document.getElementById('list');
 const tiles = () => {
   fb.innerHTML = `<button type="button" class="all${b === 'all' ? ' on' : ''}" data-b="all"><img src="img/l/nikoline-ship.svg" alt=""><span class="t">Уся продукція</span></button>` + NL.brands.map(x => `<button type="button" data-b="${x.id}" class="lt${x.id === b ? ' on' : ''}" aria-label="${x.name}" title="${x.name}"><img class="m" src="img/l/tab-${x.id}-m.webp" alt=""><img class="c" src="img/l/tab-${x.id}-c.webp" alt=""></button>`).join('');
