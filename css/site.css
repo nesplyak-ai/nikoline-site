@@ -39,8 +39,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .plate{flex:none;width:min(747px,92vw);container-type:inline-size;aspect-ratio:4/3;scroll-snap-align:center;position:relative;overflow:hidden;padding:36px;display:flex;flex-direction:column;gap:14px}
-.plate .lg{height:calc(10.2cqw * var(--ls,1));width:auto;max-width:min(92%,calc(62% * var(--ls,1)));object-fit:contain;object-position:left;transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.plate .lg{height:calc(10.2cqw * var(--ls,1));width:auto;max-width:min(92%,calc(62% * var(--ls,1)));object-fit:contain;object-position:left;transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .plate:hover .lg,.plate:hover .lgt{transform:scale(1.1)}
+/* two planes on hover: the logo jumps quickly, the picture drifts slowly by 5% */
+.plate .bgi{transition:transform 1.8s cubic-bezier(.25,.6,.3,1)}
+.plate:hover .bgi{transform:scale(1.05)}
+.plate .go{transform-origin:left bottom;transition:transform .3s cubic-bezier(.2,.7,.2,1),filter .3s}
+.plate .go:hover{transform:scale(1.08);filter:brightness(1.08)}
+/* desktop and phone have their own settings from the admin panel (--d* / --m*) */
+.plate{--lx:var(--dlx,0);--ly:var(--dly,0);--ts:var(--dts,1);--bs:var(--dbs,1);--ls:var(--dls,1)}
 /* admin slide settings: logo offset (cqw, scales with the slide), caption backing */
 .plate .lg,.plate .lgt{margin-left:var(--lx,0);margin-top:var(--ly,0)}
 .plate .tg.bk{align-self:flex-start;padding:.28em .55em;background:var(--tb)}
@@ -171,15 +178,15 @@ html{scroll-padding-top:72px}
 .row{margin-bottom:18px}
 }
 @media(max-width:600px){
-.plate{width:100vw;padding:22px;gap:10px}
+.plate{width:100vw;padding:22px;gap:10px;--lx:var(--mlx,0);--ly:var(--mly,0);--ts:var(--mts,1);--bs:var(--mbs,1);--ls:var(--mls,1)}
 .plate .lg{height:calc(8.5cqw * var(--ls,1))}
-.plate .tg{font-size:calc(16px * min(var(--ts,1),1.4));max-width:66%}
+.plate .tg{font-size:calc(16px * var(--ts,1));max-width:66%}
 .plate .tg.bk{max-width:72%}
 .plate .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 .plate>:not(.bgi):not(.pk){position:relative;z-index:1}
 .plate .kat{font-size:11px}
 .plate .pk{height:58%;right:12px;bottom:12px}
-.plate .go{padding:calc(7px * min(var(--bs,1),1.4)) calc(10px * min(var(--bs,1),1.4));font-size:calc(12px * min(var(--bs,1),1.4))}
+.plate .go{padding:calc(7px * var(--bs,1)) calc(10px * var(--bs,1));font-size:calc(12px * var(--bs,1))}
 .plate{width:100vw}.arr{width:40px;height:64px}.arr svg{width:26px;height:26px}.arr.l{left:2px}.arr.r{right:2px}
 .tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
 

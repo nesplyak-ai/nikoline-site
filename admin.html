@@ -7,7 +7,7 @@
 <title>NikoLine: панель керування</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=1797800000">
+<link rel="stylesheet" href="css/site.css?v=1797900000">
 <style>
 body{background:#F4F5F8}
 .ah{background:var(--blue);color:#fff}
@@ -32,18 +32,21 @@ body{background:#F4F5F8}
 .sl.off{opacity:.55}
 .pvc{align-self:start;position:sticky;top:12px}
 .pv{position:relative;aspect-ratio:4/3;overflow:hidden;container-type:inline-size}
-.pv .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.8s cubic-bezier(.25,.6,.3,1)}
+.pv:hover .bgi{transform:scale(1.05)}.pv:hover .l{transform:scale(1.1)}
+.pv .go{transform-origin:left bottom;transition:transform .3s cubic-bezier(.2,.7,.2,1),filter .3s}.pv .go:hover{transform:scale(1.08);filter:brightness(1.08)}
 .pv .pi{position:absolute;inset:0;padding:4.82cqw;display:flex;flex-direction:column;gap:1.87cqw}
-.pv .l{height:calc(10.2cqw * var(--ls,1));width:auto;max-width:min(92%,calc(62% * var(--ls,1)));object-fit:contain;object-position:left;margin-left:var(--lx,0);margin-top:var(--ly,0);position:relative;z-index:1}
+.pv .l{transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1);height:calc(10.2cqw * var(--ls,1));width:auto;max-width:min(92%,calc(62% * var(--ls,1)));object-fit:contain;object-position:left;margin-left:var(--lx,0);margin-top:var(--ly,0);position:relative;z-index:1}
 .pv .t{font-family:'Montserrat',sans-serif;white-space:pre-line;font-size:calc(3.08cqw * var(--ts,1));font-weight:800;max-width:58%;line-height:1.28;position:relative;z-index:1}
 .pv .t.bk{align-self:flex-start;padding:.28em .55em;background:var(--tb)}.pv .t:empty{display:none}
 .pv .p{position:absolute;right:3.2cqw;bottom:2.4cqw;height:80%;max-width:50%;object-fit:contain}
 .pv .go{margin-top:auto;align-self:flex-start;padding:calc(1.07cqw * var(--bs,1)) calc(1.6cqw * var(--bs,1));font-size:calc(1.74cqw * var(--bs,1));line-height:1.15;font-weight:800;border-radius:2px;position:relative;z-index:1}
 .ph .pv .pi{padding:5.64cqw;gap:2.56cqw}
 .ph .pv .l{height:calc(8.5cqw * var(--ls,1))}
-.ph .pv .t{font-size:calc(4.1cqw * min(var(--ts,1),1.4));max-width:66%}.ph .pv .t.bk{max-width:72%}
-.ph .pv .go{padding:calc(1.8cqw * min(var(--bs,1),1.4)) calc(2.56cqw * min(var(--bs,1),1.4));font-size:calc(3.08cqw * min(var(--bs,1),1.4))}
+.ph .pv .t{font-size:calc(4.1cqw * var(--ts,1));max-width:66%}.ph .pv .t.bk{max-width:72%}
+.ph .pv .go{padding:calc(1.8cqw * var(--bs,1)) calc(2.56cqw * var(--bs,1));font-size:calc(3.08cqw * var(--bs,1))}
 .ph .pvc{max-width:220px}
+.dev{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#EEF2FA;padding:8px 10px;font-size:13px;color:var(--ink)}.dev .pvm{margin:0}.dev b{color:var(--blue)}
 .pvm{display:flex;gap:0;margin-top:8px}.pvm button{flex:1;border:1px solid var(--line);background:#fff;padding:6px;font:inherit;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer}.pvm button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .grp{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;margin-top:4px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .grp h4{grid-column:1/-1;margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
@@ -118,12 +121,17 @@ let S = [], PM = 'pc';
 const brandOpts = sel => NL.brands.map(b => `<option value="${esc(b.name)}"${sel && (sel === b.name || sel === b.id) ? ' selected' : ''}>${esc(b.name)}</option>`).join('');
 // slide look (column «Стиль» in the sheet): logo offset lx/ly (% of slide width), caption size ts and backing tb/tbc/tbo, button colours bbg/bfg and scale bs
 const ST = { lx: 0, ly: 0, ts: 100, tb: false, tbc: '#000000', tbo: 60, bbg: '', bfg: '', bs: 100 };
+// sizes and positions are kept per device: desktop in st / ls, phone in st.m (PM = which one the panel edits now)
+const DK = ['lx', 'ly', 'ts', 'bs', 'ls'];
+const mInit = x => { if (x.st && x.st.m) return; x.st = Object.assign({}, x.st); x.st.m = { lx: stv(x, 'lx'), ly: stv(x, 'ly'), ts: Math.min(stv(x, 'ts'), 140), bs: Math.min(stv(x, 'bs'), 140), ls: Number(x.ls) || 100 }; };
+const gv = (x, k) => { if (PM === 'ph' && DK.includes(k)) { const m = (x.st && x.st.m) || {}; if (m[k] !== undefined && m[k] !== '') return m[k]; } return k === 'ls' ? (Number(x.ls) || 100) : stv(x, k); };
+const devTxt = () => PM === 'ph' ? 'Телефон' : 'Комп’ютер';
 const stv = (x, k) => (x.st && x.st[k] !== undefined && x.st[k] !== '') ? x.st[k] : ST[k];
 const hexA = (h, a) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return h || ''; const n = parseInt(m[1], 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
 const brandOf = x => NL.brands.find(z => z.name === x.brand || z.id === x.brand) || {};
 const pv = x => { const b = brandOf(x), bg = x.bg || b.bg, fg = x.fg || b.fg || '#fff', tb = stv(x, 'tb') ? hexA(stv(x, 'tbc'), stv(x, 'tbo') / 100) : '';
-  return `<div class="pv" style="background:${esc(bg)};color:${esc(fg)};--lx:${stv(x, 'lx')}cqw;--ly:${stv(x, 'ly')}cqw;--ts:${stv(x, 'ts') / 100};--bs:${stv(x, 'bs') / 100}">${full(x.img) ? `<img class="bgi" src="${esc(src(x.img))}" alt="">` : ''}<div class="pi">${(x.logo || b.logo) ? `<img class="l" style="--ls:${(Number(x.ls) || 100) / 100}" src="${esc(x.logo ? src(x.logo) : b.logo)}" alt="">` : ''}<span class="t${tb ? ' bk' : ''}"${tb ? ` style="--tb:${esc(tb)}"` : ''}>${esc(x.tag)}</span>${x.img && !full(x.img) ? `<img class="p" src="${esc(src(x.img))}" alt="">` : ''}<span class="go" style="background:${esc(stv(x, 'bbg') || fg)};color:${esc(stv(x, 'bfg') || bg)}">Сторінка<br>бренду</span></div></div>`; };
-const rng = (x, k, lab, min, max, step, unit) => `<label>${lab}: <b data-v="${k}">${stv(x, k)}${unit}</b><input type="range" min="${min}" max="${max}" step="${step}" data-s="${k}" value="${stv(x, k)}"></label>`;
+  return `<div class="pv" style="background:${esc(bg)};color:${esc(fg)};--lx:${gv(x, 'lx')}cqw;--ly:${gv(x, 'ly')}cqw;--ts:${gv(x, 'ts') / 100};--bs:${gv(x, 'bs') / 100};--ls:${gv(x, 'ls') / 100}">${full(x.img) ? `<img class="bgi" src="${esc(src(x.img))}" alt="">` : ''}<div class="pi">${(x.logo || b.logo) ? `<img class="l" src="${esc(x.logo ? src(x.logo) : b.logo)}" alt="">` : ''}<span class="t${tb ? ' bk' : ''}"${tb ? ` style="--tb:${esc(tb)}"` : ''}>${esc(x.tag)}</span>${x.img && !full(x.img) ? `<img class="p" src="${esc(src(x.img))}" alt="">` : ''}<span class="go" style="background:${esc(stv(x, 'bbg') || fg)};color:${esc(stv(x, 'bfg') || bg)}">Сторінка<br>бренду</span></div></div>`; };
+const rng = (x, k, lab, min, max, step, unit) => `<label>${lab}: <b data-v="${k}">${gv(x, k)}${unit}</b><input type="range" min="${min}" max="${max}" step="${step}" data-s="${k}" value="${gv(x, k)}"></label>`;
 const col = (x, k, lab, def) => `<label>${lab}<span class="cl"><input type="color" data-sc="${k}" value="${esc(stv(x, k) || def || '#000000')}"><input data-s="${k}" value="${esc(stv(x, k))}" placeholder="як у слайда"></span></label>`;
 const card = (x, i) => { const b = brandOf(x), bg = x.bg || b.bg || '#4A6CB0', fg = x.fg || b.fg || '#ffffff'; return `<div class="sl${x.show === false ? ' off' : ''}" data-i="${i}">
   <div class="pvc">${pv(x)}<div class="pvm"><button type="button" data-pm="pc"${PM === 'pc' ? ' class="on"' : ''}>Комп’ютер</button><button type="button" data-pm="ph"${PM === 'ph' ? ' class="on"' : ''}>Телефон</button></div></div>
@@ -131,19 +139,20 @@ const card = (x, i) => { const b = brandOf(x), bg = x.bg || b.bg || '#4A6CB0', f
     <label>Бренд<select data-f="brand">${brandOpts(x.brand)}</select></label>
     <label class="w">Напис під лого (Enter = новий рядок, краще не більше 2 рядків)<textarea data-f="tag" rows="2">${esc(x.tag)}</textarea></label>
     <div class="w lb">Лого (порожньо = стандартне лого бренду; PNG з прозорим фоном)<span class="img"><input data-f="logo" value="${esc(x.logo || '')}" placeholder="стандартне лого бренду"><label class="btn2" style="flex-direction:row">Завантажити лого…<input type="file" accept="image/png,image/webp,image/svg+xml" data-up="logo" hidden></label></span><span class="up" data-st="logo"></span></div>
-    <label class="w">Розмір лого: <b data-lsv>${Number(x.ls) || 100}%</b><input type="range" min="40" max="250" step="5" data-f="ls" value="${Number(x.ls) || 100}"></label>
     <label>Колір тексту<span class="cl"><input type="color" data-c="fg" value="${esc(fg)}"><input data-f="fg" value="${esc(x.fg)}" placeholder="${esc(b.fg || '')}"></span></label>
     <div class="w lb">Картинка слайда (на весь слайд, 4:3, напр. 1600×1200)<span class="img"><input data-f="img" value="${esc(x.img)}" placeholder="посилання або назва файлу"><label class="btn2" style="flex-direction:row">Завантажити…<input type="file" accept="image/png,image/webp,image/jpeg" data-up="img" hidden></label></span><span class="up" data-st="img"></span></div>
-    <div class="grp"><h4>Розміщення лого</h4>
+    <div class="dev">Розміри й положення нижче налаштовуються окремо для кожного екрана. Зараз: <b>${devTxt()}</b><span class="pvm"><button type="button" data-pm="pc"${PM === 'pc' ? ' class="on"' : ''}>Комп’ютер</button><button type="button" data-pm="ph"${PM === 'ph' ? ' class="on"' : ''}>Телефон</button></span></div>
+    <div class="grp"><h4>Лого · ${devTxt()}</h4>
+      ${rng(x, 'ls', 'Розмір лого', 40, 250, 5, '%').replace('<label>', '<label class="w">')}
       ${rng(x, 'lx', '← вліво / вправо →', -5, 80, 0.5, '')}
       ${rng(x, 'ly', '↑ вгору / вниз ↓', -5, 60, 0.5, '')}
-      <button type="button" class="rs" data-rs="lx,ly">Повернути лого в кут</button></div>
-    <div class="grp"><h4>Напис під лого</h4>
+      <button type="button" class="rs" data-rs="lx,ly">Повернути лого в кут</button><button type="button" class="rs" data-cp>Скопіювати розміри з ${PM === 'ph' ? 'комп’ютера' : 'телефона'}</button></div>
+    <div class="grp"><h4>Напис під лого (розмір · ${devTxt()})</h4>
       ${rng(x, 'ts', 'Розмір шрифту, %', 50, 250, 5, '%')}
       <label class="chk"><input type="checkbox" data-s="tb"${stv(x, 'tb') ? ' checked' : ''}> Підложка під написом</label>
       ${col(x, 'tbc', 'Колір підложки', '#000000')}
       ${rng(x, 'tbo', 'Непрозорість підложки', 0, 100, 5, '%')}</div>
-    <div class="grp"><h4>Кнопка «Сторінка бренду»</h4>
+    <div class="grp"><h4>Кнопка «Сторінка бренду» (масштаб · ${devTxt()})</h4>
       ${col(x, 'bbg', 'Колір плашки', fg)}
       ${col(x, 'bfg', 'Колір шрифту', bg)}
       ${rng(x, 'bs', 'Масштаб (плашка разом зі шрифтом)', 60, 250, 5, '%')}
@@ -171,20 +180,23 @@ const slidesView = () => {
   api({ action: 'getSlides' }).then(r => {
     if (!r.ok) { toast(r.error || 'Помилка'); return; }
     S = r.slides.length ? r.slides.map(x => /\/l\/torhlib|undefined\.webp/.test(x.img || '') ? Object.assign(x, { img: '' }) : x) : NL.brands.map(b => ({ brand: b.name, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: b.pack ? 'img/p/' + b.pack + '.webp' : '', link: b.page || 'catalog.html#' + b.id, show: true }));
-    draw();
+    S.forEach(mInit); draw();
   }).catch(() => toast('Немає зв’язку із сервером'));
   const L = document.getElementById('list');
   const row = el => +el.closest('.sl').dataset.i;
   const repv = (el, i) => { el.closest('.sl').querySelector('.pv').outerHTML = pv(S[i]); };
-  const setSt = (i, k, v) => { S[i].st = Object.assign({}, S[i].st); if (v === '' || v === ST[k]) delete S[i].st[k]; else S[i].st[k] = v; };
+  const setSt = (i, k, v) => { if (DK.includes(k)) return setDv(i, k, v); setSt0(i, k, v); };
+  const setDv = (i, k, v) => { const x = S[i]; mInit(x);
+    if (PM === 'ph') { x.st = Object.assign({}, x.st); x.st.m = Object.assign({}, x.st.m); x.st.m[k] = v === '' ? ({ lx: 0, ly: 0, ts: 100, bs: 100, ls: 100 })[k] : v; }
+    else if (k === 'ls') x.ls = v === '' ? 100 : v; else setSt0(i, k, v); };
+  const setSt0 = (i, k, v) => { S[i].st = Object.assign({}, S[i].st); if (v === '' || v === ST[k]) delete S[i].st[k]; else S[i].st[k] = v; };
   L.addEventListener('input', e => { const t = e.target; if (!t.closest('.sl')) return; dirty = true; const i = row(t), card = t.closest('.sl');
     if (t.dataset.c) { S[i][t.dataset.c] = t.value; t.parentNode.querySelector('[data-f]').value = t.value; }
     else if (t.dataset.sc) { setSt(i, t.dataset.sc, t.value); t.parentNode.querySelector('[data-s]').value = t.value; }
     else if (t.dataset.s) { const k = t.dataset.s, v = t.type === 'checkbox' ? t.checked : t.type === 'range' ? +t.value : t.value.trim(); setSt(i, k, v);
-      const lab = card.querySelector('[data-v="' + k + '"]'); if (lab) lab.textContent = v + (k === 'ts' || k === 'bs' || k === 'tbo' ? '%' : '');
+      const lab = card.querySelector('[data-v="' + k + '"]'); if (lab) lab.textContent = v + (k === 'ts' || k === 'bs' || k === 'tbo' || k === 'ls' ? '%' : '');
       if (t.type === 'text' && /^#[0-9a-f]{6}$/i.test(v)) t.parentNode.querySelector('[data-sc]').value = v; }
     else if (t.dataset.f && t.type !== 'checkbox') S[i][t.dataset.f] = t.value;
-    if (t.dataset.f === 'ls') { S[i].ls = +t.value; card.querySelector('[data-lsv]').textContent = t.value + '%'; }
     if (t.dataset.f !== 'brand' && t.dataset.f !== 'img' && t.dataset.f !== 'logo') repv(t, i);
   });
   L.addEventListener('change', e => { const t = e.target, i = row(t);
@@ -206,6 +218,7 @@ const slidesView = () => {
   L.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.pm) { PM = t.dataset.pm; draw(); return; }
     const i = row(t);
+    if ('cp' in t.dataset) { const x = S[i]; mInit(x); const from = PM === 'ph' ? 'pc' : 'ph', keep = PM; PM = from; const vals = DK.map(k => gv(x, k)); PM = keep; DK.forEach((k, j) => setDv(i, k, vals[j])); dirty = true; draw(); return; }
     if (t.dataset.rs) { t.dataset.rs.split(',').forEach(k => setSt(i, k, '')); draw(); return; }
     if (t.dataset.m) { const j = i + +t.dataset.m; if (j < 0 || j >= S.length) return; [S[i], S[j]] = [S[j], S[i]]; dirty = true; draw(); }
     if ('del' in t.dataset && confirm('Видалити цей слайд?')) { S.splice(i, 1); dirty = true; draw(); }

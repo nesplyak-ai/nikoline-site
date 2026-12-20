@@ -3,7 +3,7 @@
 <head>
 <title>NikoLine: сайт, прототип</title>
 <meta name="claude:search" content="Прототип сайту виробника снеків і бакалії NikoLine. Головна зі слайдером квадратних плашок брендів, каталог продукції з кошиком для оптового замовлення та лендінг бренду. Світлий строгий стиль у фірмовому синьому.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1797800000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1797900000">
 </head>
 <body>
 <header class="hd"><div class="wrap">
@@ -76,10 +76,12 @@ SL.forEach(b => { b.full = !!b.img && !/(^|\/)img\/[pl]\//.test(b.img); });
 const num = (v, d, lo, hi) => { if (v === '' || v == null) return d; v = Number(v); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
 const hexA = (h, a) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return h || ''; const n = parseInt(m[1], 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
 SL.forEach(b => { const s = b.st || {};
-  b.vars = `--lx:${num(s.lx, 0, -5, 80)}cqw;--ly:${num(s.ly, 0, -5, 60)}cqw;--ts:${num(s.ts, 100, 50, 250) / 100};--bs:${num(s.bs, 100, 60, 250) / 100}`;
+  // desktop values, then phone values (st.m); a slide without phone values keeps the old phone look
+  const m = s.m || {}, dl = num(s.lx, 0, -5, 80), dy = num(s.ly, 0, -5, 60), dt = num(s.ts, 100, 50, 250), db = num(s.bs, 100, 60, 250), dz = num(b.ls, 100, 40, 250);
+  b.vars = `--dlx:${dl}cqw;--dly:${dy}cqw;--dts:${dt / 100};--dbs:${db / 100};--dls:${dz / 100};--mlx:${num(m.lx, dl, -5, 80)}cqw;--mly:${num(m.ly, dy, -5, 60)}cqw;--mts:${num(m.ts, Math.min(dt, 140), 50, 250) / 100};--mbs:${num(m.bs, Math.min(db, 140), 60, 250) / 100};--mls:${num(m.ls, dz, 40, 250) / 100}`;
   b.tbk = s.tb ? hexA(s.tbc || '#000000', num(s.tbo, 60, 0, 100) / 100) : '';
   b.bbg = s.bbg || b.fg; b.bfg = s.bfg || b.bg; });
-const html = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)};${b.vars}">${b.full ? `<img class="bgi" src="${esc(b.img)}" alt="">` : ''}${!b.logo || (b.slideLogo === false && !b.ownLogo) ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" style="--ls:${(Number(b.ls) || 100) / 100}" src="${esc(b.logo)}" alt="${esc(b.name)}">`}<span class="tg${b.tbk ? ' bk' : ''}"${b.tbk ? ` style="--tb:${esc(b.tbk)}"` : ''}>${esc(b.tag)}</span>${b.img && !b.full ? `<img class="pk" src="${esc(b.img)}" alt="">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.bbg)};color:${esc(b.bfg)}">Сторінка<br>бренду</a></div>`).join('');
+const html = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)};${b.vars}">${b.full ? `<img class="bgi" src="${esc(b.img)}" alt="">` : ''}${!b.logo || (b.slideLogo === false && !b.ownLogo) ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" src="${esc(b.logo)}" alt="${esc(b.name)}">`}<span class="tg${b.tbk ? ' bk' : ''}"${b.tbk ? ` style="--tb:${esc(b.tbk)}"` : ''}>${esc(b.tag)}</span>${b.img && !b.full ? `<img class="pk" src="${esc(b.img)}" alt="">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.bbg)};color:${esc(b.bfg)}">Сторінка<br>бренду</a></div>`).join('');
 // endless ring: three copies of the slides; we live in the middle copy and jump back silently after each move
 T.innerHTML = html + html + html;
 [...T.children].forEach((p, i) => { if (i < SL.length || i >= 2 * SL.length) { p.setAttribute('aria-hidden', 'true'); p.querySelectorAll('a').forEach(a => a.tabIndex = -1); } });
