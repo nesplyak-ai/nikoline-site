@@ -7,7 +7,7 @@
 <title>NikoLine: панель керування</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=1797700000">
+<link rel="stylesheet" href="css/site.css?v=1797800000">
 <style>
 body{background:#F4F5F8}
 .ah{background:var(--blue);color:#fff}
@@ -63,6 +63,24 @@ body{background:#F4F5F8}
 .acts .chk input{width:18px;height:18px}
 .up{font-size:13px;color:var(--mute)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font-weight:700;z-index:99}
+.tabsA{flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:0;margin:0 0 6px}.chips button{border:1px solid var(--line);margin:0 -1px -1px 0;background:#fff;padding:8px 12px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}.chips button i{font-style:normal;color:var(--mute);font-weight:600;font-size:12px}.chips button.on{background:var(--blue);border-color:var(--blue);color:#fff;position:relative}.chips button.on i{color:#DCE4F5}
+.pbar{position:sticky;top:0;z-index:5;background:#F4F5F8;padding:10px 0;margin:8px 0}.pbar .srch{border:0;background:#fff;padding:11px 14px;font:inherit;font-size:15px;width:260px;border-radius:2px;border:1px solid var(--line)}
+.dirty{color:#B5651D;font-weight:700;font-size:14px}
+.qpg{margin:0 0 22px;background:#fff}
+.qpg h3{margin:0;padding:10px 16px;font-size:17px;display:flex;align-items:center;gap:12px}.qpg h3 i{font-style:normal;font-size:13px;font-weight:600;opacity:.8}.qpg h3 .btn2{margin-left:auto;font-size:13px;padding:6px 12px}
+.qpr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.qpr.off{background:#FAFAFB}.qpr.off>:not(.qac):not(.qtg){opacity:.5}
+.qpr .qth{width:58px;height:58px;flex:none;background:#F4F5F8;display:grid;place-items:center;cursor:pointer;overflow:hidden;font-size:11px;font-weight:700;color:var(--mute)}.qpr .qth img{width:100%;height:100%;object-fit:contain}.qpr .qth:hover{outline:2px solid var(--blue)}
+.qpr .qf{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--mute)}
+.qpr .qf input,.qpr .qf select{height:36px;border:0;background:#F4F5F8;padding:0 9px;font:inherit;font-size:14px;color:var(--ink);font-weight:600;width:100%;box-sizing:border-box}
+.qpr .qnm{flex:1 1 220px}.qpr .qw{width:90px}.qpr .qbl{width:84px}.qpr .qct{width:160px}.qpr .qpz{width:104px}
+.qpr .qtg{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;height:36px;white-space:nowrap;cursor:pointer}.qpr .qtg input{width:17px;height:17px}
+.qpr .qac{display:flex;gap:2px;margin-left:auto}
+.ib{width:32px;height:36px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:800;cursor:pointer;padding:0}.ib:hover,.ib.on{border-color:var(--blue);color:var(--blue)}.ib.x:hover{border-color:#C0392B;color:#C0392B}
+.qpr .qmore{flex-basis:100%;display:grid;grid-template-columns:200px 1fr 120px;gap:10px 14px;align-items:end;background:#F7F8FB;padding:10px 12px;margin-left:68px}
+.qpr .qmore .img{display:flex;gap:8px}.qpr .qmore .img input{flex:1}.qpr .qmore .qbig{width:120px;height:120px;object-fit:contain;background:#fff;grid-row:1;grid-column:3}
+@media(max-width:760px){.qpr .qnm{flex-basis:100%}.qpr .qac{margin-left:0}.qpr .qmore{margin-left:0;grid-template-columns:1fr}.qpr .qmore .qbig{grid-column:auto;grid-row:auto}.pbar .srch{width:100%}}
 @media(max-width:760px){.sl{grid-template-columns:1fr}.fs,.grp{grid-template-columns:1fr}.pvc{position:static}}
 </style>
 </head>
@@ -135,11 +153,21 @@ const card = (x, i) => { const b = brandOf(x), bg = x.bg || b.bg || '#4A6CB0', f
   </div></div>`; };
 const draw = () => { const L = document.getElementById('list'); L.classList.toggle('ph', PM === 'ph'); L.innerHTML = S.map(card).join('') || '<p class="note">Слайдів ще немає. Додайте перший.</p>'; };
 
-const editor = () => {
-  app.innerHTML = `<div class="tabsA"><button class="on">Слайди</button><button data-sheet>Товари, ціни, клієнти, заявки ↗</button></div>
+// sections of the shared site panel: one per page; add new ones here
+const SECTIONS = [{ id: 'slides', t: 'Головна: слайди', f: () => slidesView() }, { id: 'products', t: 'Продукція: каталог', f: () => productsView() }];
+let dirty = false;
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+const shell = () => {
+  const cur = SECTIONS.find(x => '#' + x.id === location.hash) || SECTIONS[0];
+  app.innerHTML = `<div class="tabsA">${SECTIONS.map(x => `<button data-sec="${x.id}"${x === cur ? ' class="on"' : ''}>${x.t}</button>`).join('')}<button data-sheet>Клієнти, заявки (таблиця) ↗</button></div><div id="sec"></div>`;
+  app.querySelector('[data-sheet]').onclick = () => window.open(SHEET, '_blank');
+  app.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { if (dirty && !confirm('Є незбережені зміни. Перейти без збереження?')) return; dirty = false; location.hash = b.dataset.sec; shell(); });
+  cur.f();
+};
+const slidesView = () => {
+  document.getElementById('sec').innerHTML = `
   <div class="bar"><button class="btn" id="save">Зберегти зміни</button><button class="btn2" id="add">+ Додати слайд</button><p class="note">Порядок тут = порядок на сайті. Після збереження оновіть сайт.</p></div>
   <div id="list"><p class="note">Завантажую слайди…</p></div>`;
-  app.querySelector('[data-sheet]').onclick = () => window.open(SHEET, '_blank');
   api({ action: 'getSlides' }).then(r => {
     if (!r.ok) { toast(r.error || 'Помилка'); return; }
     S = r.slides.length ? r.slides.map(x => /\/l\/torhlib|undefined\.webp/.test(x.img || '') ? Object.assign(x, { img: '' }) : x) : NL.brands.map(b => ({ brand: b.name, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: b.pack ? 'img/p/' + b.pack + '.webp' : '', link: b.page || 'catalog.html#' + b.id, show: true }));
@@ -149,7 +177,7 @@ const editor = () => {
   const row = el => +el.closest('.sl').dataset.i;
   const repv = (el, i) => { el.closest('.sl').querySelector('.pv').outerHTML = pv(S[i]); };
   const setSt = (i, k, v) => { S[i].st = Object.assign({}, S[i].st); if (v === '' || v === ST[k]) delete S[i].st[k]; else S[i].st[k] = v; };
-  L.addEventListener('input', e => { const t = e.target; if (!t.closest('.sl')) return; const i = row(t), card = t.closest('.sl');
+  L.addEventListener('input', e => { const t = e.target; if (!t.closest('.sl')) return; dirty = true; const i = row(t), card = t.closest('.sl');
     if (t.dataset.c) { S[i][t.dataset.c] = t.value; t.parentNode.querySelector('[data-f]').value = t.value; }
     else if (t.dataset.sc) { setSt(i, t.dataset.sc, t.value); t.parentNode.querySelector('[data-s]').value = t.value; }
     else if (t.dataset.s) { const k = t.dataset.s, v = t.type === 'checkbox' ? t.checked : t.type === 'range' ? +t.value : t.value.trim(); setSt(i, k, v);
@@ -160,6 +188,7 @@ const editor = () => {
     if (t.dataset.f !== 'brand' && t.dataset.f !== 'img' && t.dataset.f !== 'logo') repv(t, i);
   });
   L.addEventListener('change', e => { const t = e.target, i = row(t);
+    if (t.dataset.f) dirty = true;
     if (t.dataset.f === 'show') { S[i].show = t.checked; t.closest('.sl').classList.toggle('off', !t.checked); }
     if (['brand', 'img', 'logo'].includes(t.dataset.f)) { S[i][t.dataset.f] = t.value; draw(); }
     if ('up' in t.dataset && t.files[0]) {
@@ -178,17 +207,108 @@ const editor = () => {
     if (t.dataset.pm) { PM = t.dataset.pm; draw(); return; }
     const i = row(t);
     if (t.dataset.rs) { t.dataset.rs.split(',').forEach(k => setSt(i, k, '')); draw(); return; }
-    if (t.dataset.m) { const j = i + +t.dataset.m; if (j < 0 || j >= S.length) return; [S[i], S[j]] = [S[j], S[i]]; draw(); }
-    if ('del' in t.dataset && confirm('Видалити цей слайд?')) { S.splice(i, 1); draw(); }
+    if (t.dataset.m) { const j = i + +t.dataset.m; if (j < 0 || j >= S.length) return; [S[i], S[j]] = [S[j], S[i]]; dirty = true; draw(); }
+    if ('del' in t.dataset && confirm('Видалити цей слайд?')) { S.splice(i, 1); dirty = true; draw(); }
   });
-  document.getElementById('add').onclick = () => { const b = NL.brands[0]; S.push({ brand: b.name, tag: '', logo: '', ls: 100, bg: '', fg: '', img: '', link: '', show: true }); draw(); window.scrollTo(0, document.body.scrollHeight); };
+  document.getElementById('add').onclick = () => { const b = NL.brands[0]; S.push({ brand: b.name, tag: '', logo: '', ls: 100, bg: '', fg: '', img: '', link: '', show: true }); dirty = true; draw(); window.scrollTo(0, document.body.scrollHeight); };
   document.getElementById('save').onclick = e => { const b = e.target; b.disabled = true; b.textContent = 'Зберігаю…';
-    api({ action: 'saveSlides', slides: S }).then(r => { b.disabled = false; b.textContent = 'Зберегти зміни'; toast(r.ok ? 'Збережено: ' + r.count + ' слайдів' : (r.error || 'Помилка')); })
+    api({ action: 'saveSlides', slides: S }).then(r => { b.disabled = false; b.textContent = 'Зберегти зміни'; if (r.ok) dirty = false; toast(r.ok ? 'Збережено: ' + r.count + ' слайдів' : (r.error || 'Помилка')); })
+      .catch(() => { b.disabled = false; b.textContent = 'Зберегти зміни'; toast('Немає зв’язку із сервером'); }); };
+};
+
+// ===== Продукція: каталог (аркуш «Товари»: Бренд | Категорія | Назва | Вага | У блоці | Картинка | На головній | Показувати | Ціна: <категорія>…) =====
+let P = null, PF = { b: '', q: '' }, OPEN = new Set();
+const bOf = v => { v = String(v || '').trim().toLowerCase(); return NL.brands.find(b => b.name.toLowerCase() === v || b.id === v); };
+const cOf = v => { v = String(v || '').trim().toLowerCase(); const e = Object.entries(NL.cats).find(([k, n]) => k === v || n.toLowerCase() === v); return e ? e[0] : ''; };
+const priceCols = () => P.head.map((h, i) => /^ціна\s*:/i.test(h) ? i : -1).filter(i => i >= 0);
+const numish = v => typeof v === 'string' && /^\s*-?\d+([.,]\d+)?\s*$/.test(v) ? Number(v.replace(',', '.')) : v;
+const thumb = v => v ? esc(NL.src(v)) : '';
+const prow = (r, i) => { const b = bOf(r[0]), c = cOf(r[1]), open = OPEN.has(r);
+  return `<div class="qpr${r[7] === false ? ' off' : ''}" data-i="${i}">
+  <label class="qth" title="Натисніть, щоб завантажити фото">${r[5] ? `<img src="${thumb(r[5])}" alt="">` : '<span>+ фото</span>'}<input type="file" accept="image/png,image/webp,image/jpeg" data-pup hidden></label>
+  <label class="qf qnm"><span>Назва</span><input data-c="2" value="${esc(r[2])}" placeholder="Назва товару"></label>
+  <label class="qf qw"><span>Вага</span><input data-c="3" value="${esc(r[3])}" placeholder="110 г"></label>
+  <label class="qf qbl"><span>У блоці, шт.</span><input data-c="4" value="${esc(r[4])}" inputmode="numeric" placeholder="—"></label>
+  <label class="qf qct"><span>Категорія</span><select data-c="1">${Object.entries(NL.cats).map(([k, n]) => `<option value="${esc(n)}"${k === c ? ' selected' : ''}>${esc(n)}</option>`).join('')}${c ? '' : `<option selected value="${esc(r[1])}">${esc(r[1]) || '—'}</option>`}</select></label>
+  ${priceCols().map(k => `<label class="qf qpz"><span>${esc(P.head[k].replace(/^ціна\s*:\s*/i, 'Ціна: '))}, грн</span><input data-c="${k}" value="${esc(r[k])}" inputmode="decimal" placeholder="—"></label>`).join('')}
+  <label class="qtg" title="Показувати товар у каталозі на сайті"><input type="checkbox" data-c="7"${r[7] === false ? '' : ' checked'}> На сайті</label>
+  <label class="qtg" title="Показувати в блоці «Продукція» на головній сторінці"><input type="checkbox" data-c="6"${r[6] === true ? ' checked' : ''}> На головній</label>
+  <span class="qac"><button type="button" class="ib" data-pm="-1" title="Вище">↑</button><button type="button" class="ib" data-pm="1" title="Нижче">↓</button><button type="button" class="ib${open ? ' on' : ''}" data-more title="Бренд і фото">⋯</button><button type="button" class="ib" data-dup title="Копія товару (напр. інша вага)">⧉</button><button type="button" class="ib x" data-pdel title="Видалити">✕</button></span>
+  ${open ? `<div class="qmore"><label class="qf"><span>Бренд</span><select data-c="0">${NL.brands.map(z => `<option value="${esc(z.name)}"${z === b ? ' selected' : ''}>${esc(z.name)}</option>`).join('')}</select></label>
+  <div class="qf qim"><span>Фото (PNG/WebP, квадрат з прозорим або білим фоном; для хліба на весь квадрат)</span><span class="img"><input data-c="5" value="${esc(r[5])}" placeholder="назва файлу або посилання"><label class="btn2">Завантажити фото…<input type="file" accept="image/png,image/webp,image/jpeg" data-pup hidden></label></span><span class="up" data-pst></span></div>
+  ${r[5] ? `<img class="qbig" src="${thumb(r[5])}" alt="">` : ''}</div>` : ''}</div>`; };
+const pdraw = () => {
+  const L = document.getElementById('plist'), q = PF.q.trim().toLowerCase();
+  const fit = r => (!PF.b || (bOf(r[0]) || {}).id === PF.b) && (!q || (r[2] + ' ' + r[3]).toLowerCase().includes(q));
+  const groups = NL.brands.map(b => ({ b, rows: P.rows.map((r, i) => [r, i]).filter(([r]) => bOf(r[0]) === b) }));
+  const other = P.rows.map((r, i) => [r, i]).filter(([r]) => !bOf(r[0]));
+  if (other.length) groups.push({ b: { id: '', name: 'Бренд не впізнано (перевірте назву бренду)', bg: '#888', fg: '#fff' }, rows: other });
+  document.getElementById('pchips').innerHTML = `<button type="button" data-fb=""${PF.b ? '' : ' class="on"'}>Усі <i>${P.rows.length}</i></button>` + NL.brands.map(b => `<button type="button" data-fb="${b.id}"${PF.b === b.id ? ' class="on"' : ''}>${esc(b.name)} <i>${groups.find(g => g.b === b).rows.length}</i></button>`).join('');
+  L.innerHTML = groups.filter(g => !PF.b || g.b.id === PF.b).map(g => { const rows = g.rows.filter(([r]) => fit(r));
+    if (!rows.length && (q || !g.b.id)) return '';
+    return `<section class="qpg"><h3 style="background:${esc(g.b.bg)};color:${esc(g.b.fg)}">${esc(g.b.name)} <i>${g.rows.length} поз.</i>${g.b.id ? `<button type="button" class="btn2" data-padd="${g.b.id}">+ Додати товар</button>` : ''}</h3>${rows.map(([r, i]) => prow(r, i)).join('') || '<p class="note" style="padding:12px 16px;margin:0">Товарів ще немає.</p>'}</section>`; }).join('') || '<p class="note">Нічого не знайдено.</p>';
+};
+const productsView = () => {
+  const sec = document.getElementById('sec');
+  sec.innerHTML = `<div class="bar pbar"><button class="btn" id="psave">Зберегти зміни</button><input class="srch" id="pq" type="search" placeholder="Пошук: перо, краб, 110 г"><button class="btn2" id="pcol" title="Додати колонку цін для нової категорії клієнтів">+ Колонка цін</button><span class="dirty" id="pdirty" hidden>Є незбережені зміни</span></div>
+  <div class="chips" id="pchips"></div>
+  <p class="note">Тут усі товари каталогу. Порядок тут = порядок на сайті. Ціни бачать лише клієнти, які увійшли (кожна категорія клієнтів — своя колонка цін). Зняти «На сайті» = сховати товар, не видаляючи.</p>
+  <div id="plist"><p class="note">Завантажую товари…</p></div>`;
+  const mark = () => { dirty = true; document.getElementById('pdirty').hidden = false; };
+  const load = () => api({ action: 'getProducts' }).then(r => {
+    if (!r.ok) { document.getElementById('plist').innerHTML = `<p class="err">${esc(r.error === 'Невідома дія' ? 'Сервер ще не вміє редагувати товари: потрібно оновити скрипт Google (нова версія). Поки що товари можна змінювати в таблиці.' : r.error || 'Помилка')}</p>`; return; }
+    P = { head: r.head, rows: r.rows }; pdraw();
+  }).catch(() => { document.getElementById('plist').innerHTML = '<p class="err">Немає зв’язку із сервером.</p>'; });
+  load();
+  const L = document.getElementById('plist');
+  const ri = el => +el.closest('.qpr').dataset.i;
+  document.getElementById('pq').oninput = e => { PF.q = e.target.value; if (P) pdraw(); };
+  document.getElementById('pchips').onclick = e => { const t = e.target.closest('[data-fb]'); if (!t) return; PF.b = t.dataset.fb; pdraw(); };
+  document.getElementById('pcol').onclick = () => { if (!P) return; const n = (prompt('Назва категорії клієнтів (як у аркуші «Клієнти»), напр. «Роздріб»:') || '').trim(); if (!n) return;
+    if (P.head.some(h => h.toLowerCase() === ('ціна: ' + n).toLowerCase())) { toast('Така колонка вже є'); return; }
+    P.head.push('Ціна: ' + n); P.rows.forEach(r => { while (r.length < P.head.length) r.push(''); }); mark(); pdraw(); };
+  L.addEventListener('input', e => { const t = e.target; if (!t.dataset.c || t.type === 'checkbox' || t.tagName === 'SELECT') return; P.rows[ri(t)][+t.dataset.c] = t.value; mark(); });
+  L.addEventListener('change', e => { const t = e.target; if (!t.closest('.qpr')) return; const i = ri(t), r = P.rows[i];
+    if (t.dataset.c) { const c = +t.dataset.c; r[c] = t.type === 'checkbox' ? t.checked : t.value; mark();
+      if (c === 7) t.closest('.qpr').classList.toggle('off', !t.checked);
+      if (c === 0 || c === 5) pdraw(); }
+    if ('pup' in t.dataset && t.files[0]) {
+      const f = t.files[0]; if (f.size > 15e6) { toast('Файл завеликий (більше 15 МБ)'); return; }
+      const st = t.closest('.qpr').querySelector('[data-pst]'); if (st) st.textContent = 'Завантажую ' + f.name + '…'; toast('Завантажую фото…');
+      const rd = new FileReader();
+      rd.onload = () => api({ action: 'upload', name: f.name, mime: f.type, data: String(rd.result).split(',')[1] }).then(x => {
+        if (!x.ok) { toast(x.error || 'Не вдалося завантажити'); if (st) st.textContent = x.error || 'Не вдалося'; return; }
+        r[5] = x.url; mark(); pdraw(); toast('Фото завантажено. Не забудьте «Зберегти зміни».');
+      }).catch(() => toast('Сервер не прийняв фото'));
+      rd.readAsDataURL(f);
+    }
+  });
+  L.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.padd) { const b = NL.brand(t.dataset.padd); let at = -1; P.rows.forEach((r, i) => { if (bOf(r[0]) === b) at = i; });
+      const like = at >= 0 ? P.rows[at] : null, r = P.head.map(() => '');
+      r[0] = b.name; r[1] = like ? like[1] : NL.cats[b.id === 'torhlib' ? 'bread' : 'seeds']; r[6] = false; r[7] = true;
+      P.rows.splice(at >= 0 ? at + 1 : P.rows.length, 0, r); OPEN.add(r); mark(); PF.q = ''; document.getElementById('pq').value = ''; pdraw();
+      const el = L.querySelector(`.qpr[data-i="${P.rows.indexOf(r)}"] [data-c="2"]`); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } return; }
+    if (!t.closest('.qpr')) return;
+    const i = ri(t), r = P.rows[i];
+    if (t.dataset.pm) { const b = bOf(r[0]), d = +t.dataset.pm; let j = i + d; while (j >= 0 && j < P.rows.length && bOf(P.rows[j][0]) !== b) j += d;
+      if (j < 0 || j >= P.rows.length) return; [P.rows[i], P.rows[j]] = [P.rows[j], P.rows[i]]; mark(); pdraw(); }
+    if ('more' in t.dataset) { OPEN.has(r) ? OPEN.delete(r) : OPEN.add(r); pdraw(); }
+    if ('dup' in t.dataset) { const c = r.slice(); P.rows.splice(i + 1, 0, c); OPEN.add(c); mark(); pdraw(); }
+    if ('pdel' in t.dataset && confirm('Видалити «' + r[2] + (r[3] ? ', ' + r[3] : '') + '»? Щоб лише сховати з сайту, зніміть «На сайті».')) { P.rows.splice(i, 1); mark(); pdraw(); }
+  });
+  document.getElementById('psave').onclick = e => { if (!P) return; const b = e.target;
+    const bad = P.rows.findIndex(r => !String(r[2]).trim()); if (bad >= 0) { toast('У товару немає назви. Заповніть або видаліть його.'); const el = L.querySelector(`.qpr[data-i="${bad}"] [data-c="2"]`); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } return; }
+    const pc = priceCols(), rows = P.rows.map(r => r.map((v, k) => k === 4 || pc.includes(k) ? numish(v) : (typeof v === 'string' ? v.trim() : v)));
+    b.disabled = true; b.textContent = 'Зберігаю…';
+    api({ action: 'saveProducts', head: P.head, rows }).then(x => { b.disabled = false; b.textContent = 'Зберегти зміни';
+      if (x.ok) { dirty = false; document.getElementById('pdirty').hidden = true; toast('Збережено: ' + x.count + ' товарів. Сайт уже оновлено.'); }
+      else toast(x.error === 'Невідома дія' ? 'Потрібно оновити скрипт Google (нова версія)' : (x.error || 'Помилка')); })
       .catch(() => { b.disabled = false; b.textContent = 'Зберегти зміни'; toast('Немає зв’язку із сервером'); }); };
 };
 
 if (!NL_CFG.api) app.innerHTML = '<p class="note" style="margin-top:28px">Сервер ще не підключено.</p>';
-else if (NL.client && NL.client.admin) { document.getElementById('out').hidden = false; editor(); }
+else if (NL.client && NL.client.admin) { document.getElementById('out').hidden = false; shell(); }
 else loginView(NL.auth && NL.client && !NL.client.admin ? 'Цей логін не має прав адміністратора.' : '');
 }
 </script>

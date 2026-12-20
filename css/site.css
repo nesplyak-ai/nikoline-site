@@ -81,7 +81,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .card.tall .im{aspect-ratio:3/4}
 .card.tall .im img{inset:18px 10% 10px;width:80%;height:calc(100% - 28px)}
 .card.c-seeds .im img,.card.c-snacks .im img{inset:auto 0 10px;margin:0 auto;width:72%;height:auto;max-height:calc(100% - 24px)}
-.card.c-bread .im img{inset:0;width:100%;height:100%;object-position:50% 50%}
+.card.c-bread .im{overflow:hidden}.card.c-bread .im img{inset:0;width:100%;height:100%;object-position:50% 50%;transform-origin:50% 50%}
 .card .tx{padding:6px 16px 10px;display:flex;flex-direction:column;gap:4px}
 .card .br{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
 .card .nm{font-weight:700;line-height:1.3;font-size:15px}
