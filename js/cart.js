@@ -95,7 +95,7 @@ document.querySelectorAll('.nav a[href$="#brands"]').forEach(a => {
   const w = document.createElement('div'); w.className = 'dd';
   a.replaceWith(w); w.appendChild(a);
   w.insertAdjacentHTML('beforeend', '<button type="button" class="dd-t" aria-label="Список брендів" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="dd-m">' +
-    NL.brands.map(b => `<a href="${esc(b.page)}"><i style="background:${esc(b.bg)}"><img src="${esc(b.logo)}" alt=""></i><span><b>${esc(b.name)}</b><small>${esc(b.cat)}</small></span></a>`).join('') + '</div>');
+    NL.brands.map(b => `<a href="${esc(b.page)}">${esc(b.name)}</a>`).join('') + '</div>');
   const t = w.querySelector('.dd-t');
   const set = o => { w.classList.toggle('open', o); t.setAttribute('aria-expanded', o); };
   t.onclick = e => { e.stopPropagation(); set(!w.classList.contains('open')); };
