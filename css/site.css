@@ -334,3 +334,32 @@ html{scroll-padding-top:72px}
 .dv .lg a:only-child{max-width:40%}
 .dv .lg a:only-child img{max-height:72px}
 @media(max-width:720px){.dv{min-height:0}}
+
+/* «Бренди» dropdown in the header */
+.dd{position:relative;display:flex;align-items:center;gap:2px}
+.dd-t{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;background:none;color:#E4EAF6;transition:transform .25s,color .25s}
+.dd-t:hover,.dd.open .dd-t{color:#fff}.dd.open .dd-t{transform:rotate(180deg)}
+.dd-m{position:absolute;left:-18px;top:calc(100% + 10px);width:330px;background:#fff;color:var(--ink);border-top:3px solid var(--blue);box-shadow:0 18px 40px rgba(20,35,70,.22);padding:6px 0;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:30}
+.dd-m::before{content:"";position:absolute;left:0;right:0;top:-14px;height:12px}
+.dd.open .dd-m{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+@media(hover:hover){.dd:hover .dd-m{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}.dd:hover .dd-t{transform:rotate(180deg);color:#fff}}
+.nav .dd-m a{display:flex;align-items:center;gap:14px;padding:7px 18px;border:0;color:var(--ink);text-shadow:none;font-weight:600}
+.nav .dd-m a::before{display:none}
+.nav .dd-m a:hover{background:var(--soft);color:var(--ink);text-shadow:none}
+.dd-m i{flex:none;display:grid;grid-template:100% / 100%;width:58px;height:40px;padding:5px 7px}
+.dd-m i img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.dd-m a:hover i img{transform:scale(1.08)}
+.dd-m span{display:flex;flex-direction:column;line-height:1.25}
+.dd-m b{font-size:15px}.dd-m small{font-size:12.5px;font-weight:500;color:var(--mute)}
+@media(max-width:860px){
+.dd{flex-wrap:wrap;gap:0;border-bottom:1px solid rgba(255,255,255,.15)}
+.nav .dd>a{flex:1;border-bottom:0}
+.dd-t{width:44px;height:44px}
+.dd:hover .dd-t{transform:none}.dd.open .dd-t{transform:rotate(180deg)}
+.dd-m,.dd:hover .dd-m{position:static;width:100%;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:none;padding:0 0 8px}
+.dd.open .dd-m{display:block}
+.nav .dd-m a{color:#fff;padding:6px 0 6px 6px;font-size:15px}
+.nav .dd-m a:hover{background:rgba(255,255,255,.08);color:#fff}
+.dd-m i{width:46px;height:32px;padding:4px 5px}
+.dd-m small{color:rgba(255,255,255,.65)}
+}
