@@ -78,7 +78,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tabs button{overflow:hidden}
 @media(max-width:700px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.plate .tg{font-size:calc(18px * min(var(--ts,1),1.5))}}
 /* product grid */
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:#fff}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 @media(max-width:1180px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
