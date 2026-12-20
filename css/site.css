@@ -156,8 +156,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:800px){.bl,.ct{grid-template-columns:1fr}.bl-t{padding:28px}}
 
 .phr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mi{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff}
-.mi.vb{background:#7360F2}.mi.tg{background:#29A9EB}
+.mi{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff}
+.mi.vb{background:#7360F2}.mi.tg{background:#26A5E4}
 .mi:hover{filter:brightness(1.1)}
 .ft .phr .ph{margin:0 0 0 4px}
 .ct-info .phr .ph2{margin-left:4px}
