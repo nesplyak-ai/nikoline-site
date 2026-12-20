@@ -90,7 +90,7 @@ body{background:#F4F5F8}
 <body>
 <header class="ah"><div class="wrap"><img src="img/l/nikoline.svg" alt="NikoLine"><b>Панель керування</b><span class="sp"><a href="index.html" target="_blank">Відкрити сайт ↗</a><button type="button" id="out" hidden>Вийти</button></span></div></header>
 <main class="wrap" id="app"><p class="note" style="margin-top:28px">Завантаження…</p></main>
-<script src="js/data.js?v=1797700000"></script>
+<script src="js/data.js?v=1797910000"></script>
 <script src="js/config.js?v=1797622300"></script>
 <script>
 {
@@ -130,9 +130,9 @@ const stv = (x, k) => (x.st && x.st[k] !== undefined && x.st[k] !== '') ? x.st[k
 const hexA = (h, a) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return h || ''; const n = parseInt(m[1], 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
 const brandOf = x => NL.brands.find(z => z.name === x.brand || z.id === x.brand) || {};
 const pv = x => { const b = brandOf(x), bg = x.bg || b.bg, fg = x.fg || b.fg || '#fff', tb = stv(x, 'tb') ? hexA(stv(x, 'tbc'), stv(x, 'tbo') / 100) : '';
-  return `<div class="pv" style="background:${esc(bg)};color:${esc(fg)};--lx:${gv(x, 'lx')}cqw;--ly:${gv(x, 'ly')}cqw;--ts:${gv(x, 'ts') / 100};--bs:${gv(x, 'bs') / 100};--ls:${gv(x, 'ls') / 100}">${full(x.img) ? `<img class="bgi" src="${esc(src(x.img))}" alt="">` : ''}<div class="pi">${(x.logo || b.logo) ? `<img class="l" src="${esc(x.logo ? src(x.logo) : b.logo)}" alt="">` : ''}<span class="t${tb ? ' bk' : ''}"${tb ? ` style="--tb:${esc(tb)}"` : ''}>${esc(x.tag)}</span>${x.img && !full(x.img) ? `<img class="p" src="${esc(src(x.img))}" alt="">` : ''}<span class="go" style="background:${esc(stv(x, 'bbg') || fg)};color:${esc(stv(x, 'bfg') || bg)}">Сторінка<br>бренду</span></div></div>`; };
+  return `<div class="pv" style="background:${esc(bg)};color:${esc(fg)};--lx:${gv(x, 'lx')}cqw;--ly:${gv(x, 'ly')}cqw;--ts:${gv(x, 'ts') / 100};--bs:${gv(x, 'bs') / 100};--ls:${gv(x, 'ls') / 100}">${full(x.img) ? `<img class="bgi" src="${esc(src(x.img))}" alt="">` : ''}<div class="pi">${(x.logo || b.logo) ? `<img class="l" src="${esc(x.logo ? src(x.logo) : b.logo)}" alt="">` : ''}<span class="t${tb ? ' bk' : ''}"${tb ? ` style="--tb:${esc(tb)}"` : ''}>${esc(x.tag)}</span>${x.img && !full(x.img) ? `<img class="p" src="${esc(src(x.img))}" alt="">` : ''}<span class="go" style="background:${esc(stv(x, 'bbg') || b.btn || fg)};color:${esc(stv(x, 'bfg') || b.btnFg || bg)}">Сторінка<br>бренду</span></div></div>`; };
 const rng = (x, k, lab, min, max, step, unit) => `<label>${lab}: <b data-v="${k}">${gv(x, k)}${unit}</b><input type="range" min="${min}" max="${max}" step="${step}" data-s="${k}" value="${gv(x, k)}"></label>`;
-const col = (x, k, lab, def) => `<label>${lab}<span class="cl"><input type="color" data-sc="${k}" value="${esc(stv(x, k) || def || '#000000')}"><input data-s="${k}" value="${esc(stv(x, k))}" placeholder="як у слайда"></span></label>`;
+const col = (x, k, lab, def) => `<label>${lab}<span class="cl"><input type="color" data-sc="${k}" value="${esc(stv(x, k) || def || '#000000')}"><input data-s="${k}" value="${esc(stv(x, k))}" placeholder="як у плитки бренду"></span></label>`;
 const card = (x, i) => { const b = brandOf(x), bg = x.bg || b.bg || '#4A6CB0', fg = x.fg || b.fg || '#ffffff'; return `<div class="sl${x.show === false ? ' off' : ''}" data-i="${i}">
   <div class="pvc">${pv(x)}<div class="pvm"><button type="button" data-pm="pc"${PM === 'pc' ? ' class="on"' : ''}>Комп’ютер</button><button type="button" data-pm="ph"${PM === 'ph' ? ' class="on"' : ''}>Телефон</button></div></div>
   <div class="fs">
@@ -153,8 +153,8 @@ const card = (x, i) => { const b = brandOf(x), bg = x.bg || b.bg || '#4A6CB0', f
       ${col(x, 'tbc', 'Колір підложки', '#000000')}
       ${rng(x, 'tbo', 'Непрозорість підложки', 0, 100, 5, '%')}</div>
     <div class="grp"><h4>Кнопка «Сторінка бренду» (масштаб · ${devTxt()})</h4>
-      ${col(x, 'bbg', 'Колір плашки', fg)}
-      ${col(x, 'bfg', 'Колір шрифту', bg)}
+      ${col(x, 'bbg', 'Колір плашки', /^#/.test(b.btn || '') ? b.btn : '#CBCBCB')}
+      ${col(x, 'bfg', 'Колір шрифту', b.btnFg || bg)}
       ${rng(x, 'bs', 'Масштаб (плашка разом зі шрифтом)', 60, 250, 5, '%')}
       <button type="button" class="rs" data-rs="bbg,bfg,bs">Скинути кнопку</button></div>
     <label class="w">Посилання кнопки «Сторінка бренду»<input data-f="link" value="${esc(x.link)}" placeholder="${esc(b.page || 'catalog.html#' + (b.id || ''))}"></label>

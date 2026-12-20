@@ -1,12 +1,12 @@
 window.NL = {
   brands: [
-    { id: 'vip', name: 'VIP', cat: 'Насіння та снеки', tag: 'Преміальне насіння, ядро, арахіс і мікс', bg: '#0B1530', fg: '#E9D9A6', logo: 'img/l/vip-gold-dark.svg', pack: 's-vip', page: 'vip.html' },
-    { id: 'hrustyk', name: 'Хрустик', cat: 'Насіння', tag: 'Веселе насіння соняшника й гарбуза', bg: '#F2C230', fg: '#0B1530', logo: 'img/l/khrustyk.svg', pack: 's-khrustyk', page: 'khrustyk.html' },
-    { id: 'hrustunchyk', name: 'Хрустунчик', cat: 'Насіння', tag: 'Улюблене насіння соняшника', bg: '#7CC4EA', fg: '#1D2B4A', logo: 'img/l/khrustunchyk.webp', pack: 's-khrustunchyk', page: 'hrustunchyk.html' },
-    { id: 'topchyk', name: 'Топчик', cat: 'Сухарики та грінки', tag: 'Хрусткі сухарики з яскравими смаками', bg: '#9BC243', fg: '#0B1530', logo: 'img/l/topchyk.svg', pack: 's-topchyk', page: 'topchyk.html' },
-    { id: 'mel', name: 'Добрий Мельник', cat: 'Макарони та борошно', tag: 'Макарони й борошно вищого ґатунку', bg: '#F1E4C3', fg: '#7A1A12', logo: 'img/l/dobryi-melnyk.svg', pack: 's-mel', page: 'dobryi-melnyk.html' },
-    { id: 'nikolini', name: 'Nikolini', cat: 'Макарони', tag: 'Європейська якість за українською ціною', bg: '#0F6B3C', fg: '#FFFFFF', logo: 'img/l/nikolini.svg', pack: 's-nikolini', page: 'nikolini.html' },
-    { id: 'torhlib', name: 'Торговицький хліб', cat: 'Хліб', tag: 'Хліб і хлібобулочні вироби', bg: '#6E3B0B', fg: '#FFF3DC', logo: 'img/l/torhlib.webp', ls: 160, page: 'torhlib.html' }
+    { id: 'vip', btn: '#111825', btnFg: '#E9C258', name: 'VIP', cat: 'Насіння та снеки', tag: 'Преміальне насіння, ядро, арахіс і мікс', bg: '#0B1530', fg: '#E9D9A6', logo: 'img/l/vip-gold-dark.svg', pack: 's-vip', page: 'vip.html' },
+    { id: 'hrustyk', btn: '#FFD500', btnFg: '#1A1A18', name: 'Хрустик', cat: 'Насіння', tag: 'Веселе насіння соняшника й гарбуза', bg: '#F2C230', fg: '#0B1530', logo: 'img/l/khrustyk.svg', pack: 's-khrustyk', page: 'khrustyk.html' },
+    { id: 'hrustunchyk', btn: '#0090CF', btnFg: '#FFFFFF', name: 'Хрустунчик', cat: 'Насіння', tag: 'Улюблене насіння соняшника', bg: '#7CC4EA', fg: '#1D2B4A', logo: 'img/l/khrustunchyk.webp', pack: 's-khrustunchyk', page: 'hrustunchyk.html' },
+    { id: 'topchyk', btn: 'radial-gradient(circle at 50% 30%,#F8F8F8,#CBCBCB)', btnFg: '#2E2E2E', name: 'Топчик', cat: 'Сухарики та грінки', tag: 'Хрусткі сухарики з яскравими смаками', bg: '#9BC243', fg: '#0B1530', logo: 'img/l/topchyk.svg', pack: 's-topchyk', page: 'topchyk.html' },
+    { id: 'mel', btn: '#E4000F', btnFg: '#FFFFFF', name: 'Добрий Мельник', cat: 'Макарони та борошно', tag: 'Макарони й борошно вищого ґатунку', bg: '#F1E4C3', fg: '#7A1A12', logo: 'img/l/dobryi-melnyk.svg', pack: 's-mel', page: 'dobryi-melnyk.html' },
+    { id: 'nikolini', btn: '#008D3F', btnFg: '#FFFFFF', name: 'Nikolini', cat: 'Макарони', tag: 'Європейська якість за українською ціною', bg: '#0F6B3C', fg: '#FFFFFF', logo: 'img/l/nikolini.svg', pack: 's-nikolini', page: 'nikolini.html' },
+    { id: 'torhlib', btn: '#703C00', btnFg: '#E3C27A', name: 'Торговицький хліб', cat: 'Хліб', tag: 'Хліб і хлібобулочні вироби', bg: '#6E3B0B', fg: '#FFF3DC', logo: 'img/l/torhlib.webp', ls: 160, page: 'torhlib.html' }
   ],
   cats: { seeds: 'Насіння', snacks: 'Сухарики та грінки', pasta: 'Макарони', flour: 'Борошно', bread: 'Хліб' },
   // [brand, cat, name, weight, units per block, image, on home page]

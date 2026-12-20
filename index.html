@@ -59,7 +59,7 @@
 <div class="col"><b>Сайт</b><a href="index.html#brands">Бренди</a><a href="catalog.html">Продукція</a><a href="about.html">Про компанію</a><a href="distribution.html">Дистрибуція</a><a href="index.html#contacts">Контакти</a></div>
 <div class="col"><b>Соцмережі</b><span>Facebook</span><span>Instagram</span></div>
 </div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
-<script src="js/data.js?v=1797700000"></script>
+<script src="js/data.js?v=1797910000"></script>
 <script src="js/config.js?v=1797622300"></script>
 <script src="js/cart.js?v=1797700000"></script>
 <script src="js/adv.js?v=1797622200"></script>
@@ -69,7 +69,7 @@ const T = document.getElementById('track'), tabs = document.getElementById('tabs
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byName = n => NL.brands.find(x => x.id === n || x.name.toLowerCase() === String(n).trim().toLowerCase());
 const SL = (NL.slides || NL.brands.map(b => ({ brand: b.id, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: b.pack ? 'img/p/' + b.pack + '.webp' : '', link: b.page || 'catalog.html#' + b.id })))
-  .map(x => { const b = byName(x.brand) || {}; return Object.assign({}, x, { id: b.id || '', name: b.name || '', logo: b.logo || '', slideLogo: b.slideLogo, ls: x.ls || b.ls, bg: x.bg || b.bg || '#4A6CB0', fg: x.fg || b.fg || '#fff', img: /\/l\/torhlib|undefined\.webp/.test(x.img || '') ? '' : NL.src ? (x.img ? (/^https?:|\//.test(x.img) ? x.img : NL.src(x.img)) : '') : x.img, link: x.link || (b.page || 'catalog.html#' + (b.id || '')) }); });
+  .map(x => { const b = byName(x.brand) || {}; return Object.assign({}, x, { id: b.id || '', name: b.name || '', logo: b.logo || '', slideLogo: b.slideLogo, btn: b.btn, btnFg: b.btnFg, ls: x.ls || b.ls, bg: x.bg || b.bg || '#4A6CB0', fg: x.fg || b.fg || '#fff', img: /\/l\/torhlib|undefined\.webp/.test(x.img || '') ? '' : NL.src ? (x.img ? (/^https?:|\//.test(x.img) ? x.img : NL.src(x.img)) : '') : x.img, link: x.link || (b.page || 'catalog.html#' + (b.id || '')) }); });
 SL.forEach((b, i) => { const x = (NL.slides || [])[i] || {}; if (x.logo) { b.logo = /^https?:|\//.test(x.logo) ? x.logo : NL.src(x.logo); b.ownLogo = true; } b.ls = x.ls || b.ls; });
 SL.forEach(b => { b.full = !!b.img && !/(^|\/)img\/[pl]\//.test(b.img); });
 // per-slide look from the admin panel (column «Стиль»); sizes are relative, so phones get them in proportion
@@ -80,7 +80,8 @@ SL.forEach(b => { const s = b.st || {};
   const m = s.m || {}, dl = num(s.lx, 0, -5, 80), dy = num(s.ly, 0, -5, 60), dt = num(s.ts, 100, 50, 250), db = num(s.bs, 100, 60, 250), dz = num(b.ls, 100, 40, 250);
   b.vars = `--dlx:${dl}cqw;--dly:${dy}cqw;--dts:${dt / 100};--dbs:${db / 100};--dls:${dz / 100};--mlx:${num(m.lx, dl, -5, 80)}cqw;--mly:${num(m.ly, dy, -5, 60)}cqw;--mts:${num(m.ts, Math.min(dt, 140), 50, 250) / 100};--mbs:${num(m.bs, Math.min(db, 140), 60, 250) / 100};--mls:${num(m.ls, dz, 40, 250) / 100}`;
   b.tbk = s.tb ? hexA(s.tbc || '#000000', num(s.tbo, 60, 0, 100) / 100) : '';
-  b.bbg = s.bbg || b.fg; b.bfg = s.bfg || b.bg; });
+  // button «Сторінка бренду»: brand tile colours (as in the logo tiles under the slider) unless set in the panel
+  b.bbg = s.bbg || b.btn || b.fg; b.bfg = s.bfg || b.btnFg || b.bg; });
 const html = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)};${b.vars}">${b.full ? `<img class="bgi" src="${esc(b.img)}" alt="">` : ''}${!b.logo || (b.slideLogo === false && !b.ownLogo) ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" src="${esc(b.logo)}" alt="${esc(b.name)}">`}<span class="tg${b.tbk ? ' bk' : ''}"${b.tbk ? ` style="--tb:${esc(b.tbk)}"` : ''}>${esc(b.tag)}</span>${b.img && !b.full ? `<img class="pk" src="${esc(b.img)}" alt="">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.bbg)};color:${esc(b.bfg)}">Сторінка<br>бренду</a></div>`).join('');
 // endless ring: three copies of the slides; we live in the middle copy and jump back silently after each move
 T.innerHTML = html + html + html;
