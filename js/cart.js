@@ -82,6 +82,11 @@ if (hd) {
   [...wv.children].forEach((el, i) => { el.style.backgroundImage = wave(...L[i].slice(0, 6)); });
   const place = () => { const l = hd.querySelector('.logo:not([style*="none"])') && [...hd.querySelectorAll('.logo')].find(e => e.offsetWidth); if (!l) return; const r = l.getBoundingClientRect(), h = hd.getBoundingClientRect(); wv.style.setProperty('--mx', (r.left - h.left + r.width / 2) + 'px'); wv.style.setProperty('--mw', (r.width * 0.85 + 60) + 'px'); };
   addEventListener('resize', place); addEventListener('scroll', () => requestAnimationFrame(place), { passive: true }); addEventListener('load', place); place();
+  // the same waves, very faint, on the white page background (behind all blocks; cards and tables keep their own white)
+  // [period, amplitude, crest y (of 120), colour, opacity, fade, seconds, direction, band top, band height]
+  const B = [[1100, 26, 40, '#4A6CB0', .13, 52, 80, '', '70px', '240px'], [820, 22, 44, '#4A6CB0', .10, 52, 64, 'r', '190px', '230px'], [1300, 30, 42, '#4A6CB0', .09, 46, 96, '', '330px', '260px'], [950, 24, 44, '#4A6CB0', .07, 50, 72, 'r', '480px', '240px'], [1200, 28, 42, '#4A6CB0', .06, 48, 88, '', '640px', '260px']];
+  document.body.insertAdjacentHTML('afterbegin', '<div class="pg-waves" aria-hidden="true">' + B.map(w => `<i class="${w[7]}" style="--p:${w[0]}px;--t:${(w[6] / 1.15).toFixed(1)}s;top:${w[8]};height:${w[9]}"></i>`).join('') + '</div>');
+  [...document.body.firstElementChild.children].forEach((el, i) => { el.style.backgroundImage = wave(...B[i].slice(0, 6)); });
 }
 const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 70) hd.classList.add('compact'); else if (c && y < 10) hd.classList.remove('compact'); };
 addEventListener('scroll', onS, { passive: true }); onS();

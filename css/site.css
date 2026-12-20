@@ -253,6 +253,12 @@ html{scroll-padding-top:72px}
 .hd-waves i.r{animation-direction:reverse}
 @keyframes nlWave{from{background-position-x:0}to{background-position-x:calc(-1 * var(--p))}}
 @media(prefers-reduced-motion:reduce){.hd-waves i{animation:none}}
+/* faint waves on the white page background: blue at the top, fading to nothing further down */
+.pg-waves{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.6) 40%,transparent 92%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.6) 40%,transparent 92%)}
+.pg-waves i{position:absolute;left:0;width:calc(100% + var(--p));background-repeat:repeat-x;background-size:var(--p) 100%;will-change:transform;animation:nlPgWave var(--t) linear infinite}
+.pg-waves i.r{animation-direction:reverse}
+@keyframes nlPgWave{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--p)))}}
+@media(prefers-reduced-motion:reduce){.pg-waves i{animation:none}}
 
 /* advantages */
 .adv{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
