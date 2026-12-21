@@ -1,9 +1,28 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<title>NikoLine: сайт, прототип</title>
-<meta name="claude:search" content="Прототип сайту виробника снеків і бакалії NikoLine. Головна зі слайдером квадратних плашок брендів, каталог продукції з кошиком для оптового замовлення та лендінг бренду. Світлий строгий стиль у фірмовому синьому.">
+<title>NikoLine: виробник насіння, снеків, макаронів і хліба оптом</title>
+<meta name="description" content="NikoLine — український виробник: насіння VIP, Хрустик, Хрустунчик, сухарики Топчик, макарони Добрий Мельник і Nikolini, Торговицький хліб. Оптові поставки, онлайн-замовлення.">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798270000">
+<!-- SEO -->
+<link rel="canonical" href="https://new.nikoline.com.ua/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#4A6CB0">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NikoLine">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://new.nikoline.com.ua/">
+<meta property="og:title" content="NikoLine: виробник насіння, снеків, макаронів і хліба оптом">
+<meta property="og:description" content="NikoLine — український виробник: насіння VIP, Хрустик, Хрустунчик, сухарики Топчик, макарони Добрий Мельник і Nikolini, Торговицький хліб. Оптові поставки, онлайн-замовлення.">
+<meta property="og:image" content="https://new.nikoline.com.ua/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://new.nikoline.com.ua/#org", "name": "NikoLine", "alternateName": ["Niko Line", "Ніколіне"], "url": "https://new.nikoline.com.ua/", "logo": "https://new.nikoline.com.ua/img/icon-512.png", "image": "https://new.nikoline.com.ua/img/og.png", "slogan": "На хвилях успіху", "description": "Український виробник насіння, снеків, макаронів, борошна та хліба.", "telephone": "+380969457955", "contactPoint": {"@type": "ContactPoint", "telephone": "+380969457955", "contactType": "sales", "areaServed": "UA", "availableLanguage": "uk"}, "address": {"@type": "PostalAddress", "addressCountry": "UA"}, "location": {"@type": "Place", "geo": {"@type": "GeoCoordinates", "latitude": 48.5991355, "longitude": 25.4296778}, "hasMap": "https://maps.app.goo.gl/aZDpDURMHUCzgU5m6"}, "brand": [{"@type": "Brand", "name": "VIP"}, {"@type": "Brand", "name": "Хрустик"}, {"@type": "Brand", "name": "Хрустунчик"}, {"@type": "Brand", "name": "Топчик"}, {"@type": "Brand", "name": "Добрий Мельник"}, {"@type": "Brand", "name": "Nikolini"}, {"@type": "Brand", "name": "Торговицький хліб"}]}, {"@type": "WebSite", "@id": "https://new.nikoline.com.ua/#site", "url": "https://new.nikoline.com.ua/", "name": "NikoLine", "inLanguage": "uk", "publisher": {"@id": "https://new.nikoline.com.ua/#org"}}, {"@type": "WebPage", "url": "https://new.nikoline.com.ua/", "name": "NikoLine: виробник насіння, снеків, макаронів і хліба оптом", "description": "NikoLine — український виробник: насіння VIP, Хрустик, Хрустунчик, сухарики Топчик, макарони Добрий Мельник і Nikolini, Торговицький хліб. Оптові поставки, онлайн-замовлення.", "inLanguage": "uk", "isPartOf": {"@id": "https://new.nikoline.com.ua/#site"}, "publisher": {"@id": "https://new.nikoline.com.ua/#org"}}]}</script>
+<!-- /SEO -->
 </head>
 <body>
 <header class="hd"><div class="wrap">
@@ -15,7 +34,7 @@
 </div></header>
 <main>
 <section class="slider" id="brands">
-<h1 class="sr">Бренди NikoLine</h1>
+<h1 class="sr">NikoLine: насіння, снеки, макарони, борошно й хліб від виробника</h1>
 <div class="stage"><div class="track" id="track" tabindex="0" aria-label="Бренди"></div>
 <button type="button" class="arr l" id="prev" aria-label="Попередній бренд"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
 <button type="button" class="arr r" id="next" aria-label="Наступний бренд"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div>
@@ -82,7 +101,7 @@ SL.forEach(b => { const s = b.st || {};
   b.tbk = s.tb ? hexA(s.tbc || '#000000', num(s.tbo, 60, 0, 100) / 100) : '';
   // button «Сторінка бренду»: brand tile colours (as in the logo tiles under the slider) unless set in the panel
   b.bbg = s.bbg || b.btn || b.fg; b.bfg = s.bfg || b.btnFg || b.bg; });
-const html = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)};${b.vars}">${b.full ? `<img class="bgi" src="${esc(b.img)}" alt="">` : ''}${!b.logo || (b.slideLogo === false && !b.ownLogo) ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" src="${esc(b.logo)}" alt="${esc(b.name)}">`}<span class="tg${b.tbk ? ' bk' : ''}"${b.tbk ? ` style="--tb:${esc(b.tbk)}"` : ''}>${esc(b.tag)}</span>${b.img && !b.full ? `<img class="pk" src="${esc(b.img)}" alt="">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.bbg)};color:${esc(b.bfg)}">Сторінка<br>бренду</a></div>`).join('');
+const html = SL.map(b => `<div class="plate" data-b="${b.id}" style="background:${esc(b.bg)};color:${esc(b.fg)};${b.vars}">${b.full ? `<img class="bgi" src="${esc(b.img)}" alt="">` : ''}${!b.logo || (b.slideLogo === false && !b.ownLogo) ? `<b class="lgt">${esc(b.name)}</b>` : `<img class="lg" src="${esc(b.logo)}" alt="${esc(b.name)}">`}<span class="tg${b.tbk ? ' bk' : ''}"${b.tbk ? ` style="--tb:${esc(b.tbk)}"` : ''}>${esc(b.tag)}</span>${b.img && !b.full ? `<img class="pk" src="${esc(b.img)}" alt="${esc(b.name)}: упаковка">` : ''}<a class="go" href="${esc(b.link)}" style="background:${esc(b.bbg)};color:${esc(b.bfg)}">Сторінка<br>бренду</a></div>`).join('');
 // endless ring: three copies of the slides; we live in the middle copy and jump back silently after each move
 T.innerHTML = html + html + html;
 [...T.children].forEach((p, i) => { if (i < SL.length || i >= 2 * SL.length) { p.setAttribute('aria-hidden', 'true'); p.querySelectorAll('a').forEach(a => a.tabIndex = -1); } });
