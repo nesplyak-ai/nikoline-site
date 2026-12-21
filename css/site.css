@@ -392,5 +392,7 @@ body:not(.rdy)>footer,body:not(.rdy) #brands~section,body:not(.rdy) #range~secti
 .ab-hero.dh:before{display:none}
 .dh>.dh-pic{position:relative;inset:auto;aspect-ratio:4/3}
 .dh>.dh-pic>.px-i{background-position:100% 60%}
-.dh>.wrap{padding-top:26px;padding-bottom:34px}
+.dh>.wrap{padding-top:26px;padding-bottom:0}
+.dh .dh-btns{flex-wrap:nowrap!important;margin:26px -16px 0!important}
+.dh .dh-btns .btn{flex:1 1 50%;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 10px;font-size:clamp(15px,4.4vw,18px);line-height:1.2}
 }
