@@ -1,27 +1,39 @@
-// Gentle scroll reveal: headings slide up out of a mask, text and tiles fade up
-// with a small stagger, the numbers strip counts up once. Opt-in per page by
-// including this script. Off for "reduce motion" users and without JS.
+// Gentle scroll reveal for every page: headings slide up out of a mask, text and
+// tiles fade up with a small stagger, big numbers count up once.
+// Include after the page's other scripts. Off for "reduce motion" users and without JS.
+// Product cards, the home slider, header and footer are left alone.
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const root = document.documentElement;
-  root.classList.add('rv-on');
+  const main = document.querySelector('main');
+  if (!main) return;
+  document.documentElement.classList.add('rv-on');
+
+  const SKIP = '.slider, .card, .grid, .kgrid, form, header, footer, .sr';
+  const ok = el => !el.closest(SKIP);
 
   // headings: wrap content so it can rise out of a clipped line
-  const heads = [...document.querySelectorAll('main h1, main .h2')];
+  const heads = [...main.querySelectorAll('h1, h2')].filter(ok);
   heads.forEach(h => {
     h.innerHTML = `<span class="rv-m"><span class="rv-in">${h.innerHTML}</span></span>`;
     h.classList.add('rv-h');
   });
 
-  // everything else fades up
-  const SEL = ['main .kick', 'main .ab-hero p', '.nums>div', '.story p', '.steps li', '.row .lnk',
-    '.divs .dv', '.qual-lead>p', '.qual>div', '.adv-i', '.cta p', '.cta .bt'];
-  const items = [...document.querySelectorAll(SEL.join(','))];
+  // blocks and text fade up; an element inside another animated one is skipped
+  const BLOCKS = ['.adv-i', '.dv', '.nums>div', '.bk>div', '.qual>div', '.dist>div:not(:first-child)', '.steps li',
+    '.ct-map', '.ct-info', 'form.fb', 'form.of', '.ab2 li', '.pks', 'img.pk', '.soon:not([hidden])'];
+  const TEXT = ['p', '.kick', '.lnk', '.kbtn', '.btn', '.bt', '.row>a'];
+  const cand = [...main.querySelectorAll(BLOCKS.concat(TEXT).join(','))]
+    .filter(el => (el.tagName === 'FORM' && !el.parentElement.closest(SKIP)) || ok(el));
+  const set = new Set(cand);
+  const items = cand.filter(el => {
+    for (let p = el.parentElement; p && p !== main; p = p.parentElement) if (set.has(p) || p.classList.contains('rv-h')) return false;
+    return true;
+  });
   items.forEach(el => el.classList.add('rv'));
 
-  // count-up for the numbers strip
+  // count-up for big numbers (20+, 3500, 7 …); labels like 01 or MEGA stay as they are
   const count = b => {
-    const m = b.textContent.match(/^(\d+)(.*)$/);
+    const m = b.textContent.trim().match(/^([1-9]\d*)(\D*)$/);
     if (!m) return;
     const end = +m[1], tail = m[2], t0 = performance.now(), dur = 1400;
     const step = t => {
@@ -32,18 +44,19 @@
     b.textContent = '0' + tail;
     requestAnimationFrame(step);
   };
+  const NUM = '.nums>div>b, .bk>div>span:first-child, .dist .big';
 
   const io = new IntersectionObserver(entries => {
     const vis = entries.filter(e => e.isIntersecting).map(e => e.target)
       .sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1);
     vis.forEach((el, i) => {
-      el.style.transitionDelay = Math.min(i, 7) * 90 + 'ms';
+      const d = Math.min(i, 7) * 90;
+      el.style.transitionDelay = d + 'ms';
       el.classList.add('in');
       io.unobserve(el);
+      el.querySelectorAll(NUM).forEach(b => setTimeout(() => count(b), d));
       // hand the element back to its own styles (hover etc.) once it has landed
-      if (el.classList.contains('rv')) setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, 1800);
-      const b = el.matches('.nums>div') && el.querySelector('b');
-      if (b) setTimeout(() => count(b), Math.min(i, 7) * 90);
+      if (el.classList.contains('rv')) setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, d + 1200);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   [...heads, ...items].forEach(el => io.observe(el));

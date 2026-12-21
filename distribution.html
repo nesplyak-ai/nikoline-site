@@ -79,5 +79,6 @@
 <script>
 document.getElementById('fbForm').onsubmit = e => { e.preventDefault(); const f = e.target, o = document.getElementById('fbOk'); NLsend({ type: 'feedback', name: f.n.value.trim(), phone: f.p.value.trim(), note: 'Дистрибуція: ' + f.m.value.trim(), page: location.href }).then(ok => { if (ok === false) { o.textContent = 'Не вдалося надіслати. Зателефонуйте нам, будь ласка.'; return; } f.reset(); o.textContent = ok ? 'Дякуємо! Менеджер зв\'яжеться з вами.' : 'Дякуємо! Надсилання ще не підключене, це демонстрація.'; }); };
 </script>
+<script src="js/reveal.js?v=1798270000"></script>
 </body>
 </html>
