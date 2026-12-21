@@ -383,3 +383,14 @@ body:not(.rdy)>footer,body:not(.rdy) #brands~section,body:not(.rdy) #range~secti
 .rv-on .rv-h .rv-m{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .rv-on .rv-h .rv-in{display:inline-block;transform:translate3d(0,105%,0);transition:transform 1s cubic-bezier(.2,.75,.15,1)}
 .rv-on .rv-h.in .rv-in{transform:none}
+/* distribution hero: warehouse + truck photo; on phones the photo sits above the text, cropped to the truck */
+.ab-hero.dh{min-height:clamp(460px,36vw,620px);background:var(--blue2)}
+.dh>.dh-pic{position:absolute;inset:0;z-index:0}
+.dh>.dh-pic>.px-i{background-position:center 60%}
+@media(max-width:720px){
+.ab-hero.dh{display:block;min-height:0}
+.ab-hero.dh:before{display:none}
+.dh>.dh-pic{position:relative;inset:auto;aspect-ratio:4/3}
+.dh>.dh-pic>.px-i{background-position:100% 60%}
+.dh>.wrap{padding-top:26px;padding-bottom:34px}
+}
