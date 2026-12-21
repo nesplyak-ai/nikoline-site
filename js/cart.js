@@ -120,3 +120,21 @@ document.addEventListener('click', e => {
   if (a) { const i = a.closest('.add').querySelector('input'); NLcart.add(a.dataset.add, parseInt(i.value) || 1); a.classList.add('done'); setTimeout(() => a.classList.remove('done'), 900); }
 });
 }
+// light parallax: .px > .px-i layer drifts slower than the page
+(() => {
+  const els = [...document.querySelectorAll('.px')];
+  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let tk = false;
+  const run = () => {
+    tk = false;
+    const vh = innerHeight;
+    els.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
+      el.firstElementChild.style.transform = `translate3d(0,${(p * r.height * 0.08).toFixed(1)}px,0)`;
+    });
+  };
+  const q = () => { if (!tk) { tk = true; requestAnimationFrame(run); } };
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); run();
+})();

@@ -373,3 +373,7 @@ body:not(.rdy) .tabs{aspect-ratio:7/1}
 body>footer,#brands~section,#range~section{transition:opacity .4s ease}
 body:not(.rdy)>footer,body:not(.rdy) #brands~section,body:not(.rdy) #range~section{opacity:0;animation:nl-show 0s 8s forwards}
 @keyframes nl-show{to{opacity:1}}
+/* light parallax for factory photo (index #about, about hero) */
+.px{position:relative;overflow:hidden}
+.px>.px-i{position:absolute;left:0;right:0;top:-9%;bottom:-9%;background:center/cover no-repeat;will-change:transform;z-index:0}
+.ab-hero:before{z-index:1}.ab-hero .wrap{z-index:2}
