@@ -521,3 +521,8 @@ main.k{overflow-x:clip}
 .klar:hover{opacity:1}.klar.l{left:6px}.klar.r{right:6px}
 @media(max-width:1200px){.kloop{--n:3}}
 @media(max-width:800px){.kloop{--n:2}.kloop .kpk a{display:flex;align-items:center;text-align:center;height:340px;padding:24px 10px 0}.kloop .kpk b{align-self:auto}.kloop .kpk span{align-self:auto;font-size:15px;margin-top:6px}.kloop .kpk img{height:auto;margin:16px 0 22px}.klar{width:40px;top:62%}.klar.l{left:0}.klar.r{right:0}}
+/* brand story list with line icons instead of ticks */
+.kab .ics li{display:flex;align-items:center;gap:20px;padding:12px 0}
+.kab .ics li:before{content:none}
+.ics .ic{flex:none;width:48px;height:48px}
+@media(max-width:800px){.ics .ic{width:42px;height:42px}.kab .ics li{gap:16px}}
