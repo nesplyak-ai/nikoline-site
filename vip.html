@@ -14,8 +14,9 @@ body{background:#0F1012;color:#E9D9A6}
 .kf nav{display:flex;gap:18px;flex-wrap:wrap}.kf a:hover{color:#fff}
 .kban h1{color:#EBC766}
 .kban p{color:#F3EAD0}
-@media(min-width:801px){.kban .wrap{justify-content:center;padding-top:0}}
-@media(max-width:800px){.kban{--fx:91%}}
+/* packs start at 37% of the picture: text keeps to the left third, slightly darkened so it reads over the pattern */
+@media(min-width:801px){.kban .wrap{justify-content:center;max-width:none;padding:0 0 0 5vw;background:linear-gradient(90deg,rgba(15,16,18,.78) 0,rgba(15,16,18,.62) 24%,rgba(15,16,18,0) 40%)}.kban h1{font-size:min(4.3vw,100px)}.kban p{max-width:29.5vw;font-size:clamp(14px,1.3vw,22px)}}
+@media(max-width:800px){.kban{--fx:92.5%}.kban>img{aspect-ratio:1.4}}
 .kpk{color:#EBC766}
 .kpk a{background:radial-gradient(circle at 50% 62%,#5A5B60 0,#2A2B30 46%,#15161A 100%)}
 .kpk a+a{box-shadow:inset 1px 0 0 rgba(235,199,102,.35)}
@@ -66,7 +67,7 @@ body{background:#0F1012;color:#E9D9A6}
 </div></header>
 <main class="k">
 <section class="kban">
-<img src="img/ph/brand-vip.webp?v=2" width="1493" height="640" alt="Три пачки VIP у темному інтер'єрі, навколо літає насіння" fetchpriority="high">
+<img src="img/ph/brand-vip.webp?v=3" width="1493" height="640" alt="Три пачки VIP у темному інтер'єрі, навколо літає насіння" fetchpriority="high">
 <div class="wrap">
 <h1>Преміальне<br>насіння</h1>
 <p>Великі відбірні зерна, ядро, гарбузове насіння, арахіс і мікс. Для тих, хто цінує смак без компромісів.</p>
