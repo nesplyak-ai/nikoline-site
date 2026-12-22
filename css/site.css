@@ -455,10 +455,13 @@ body:not(.rdy)>footer,body:not(.rdy) #brands~section,body:not(.rdy) #range~secti
 main.k{overflow-x:clip}
 .kback .ar{font-size:20px;transition:transform .25s}
 .kback:hover .ar{transform:translateX(-5px)}
+.ktel{grid-column:3;justify-self:end;display:inline-flex;align-items:center;justify-content:flex-end;gap:10px;min-width:44px;min-height:44px;color:inherit;font-weight:700;font-size:16px;white-space:nowrap}
+.ktel svg{flex:none;transition:transform .25s}
+.ktel:hover svg{transform:rotate(-12deg)}
 .klogo{grid-column:2;height:62px;width:auto;max-width:46vw;object-fit:contain}
 .kas{display:block;font-family:Rubik,Manrope,sans-serif}
 .kas .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;min-height:128px;padding-top:24px;padding-bottom:24px}
 .kas b{font-size:clamp(26px,3.2vw,42px);line-height:1.05;font-weight:900;text-transform:uppercase}
 .kas .go{flex:none;padding:18px 28px;font:800 17px/1.2 Manrope,sans-serif;border-radius:2px;transition:transform .25s}
 .kas:hover .go{transform:scale(1.05)}
-@media(max-width:700px){.kh .wrap{height:66px}.klogo{height:48px}.kback{gap:8px}.kback .t{display:none}.kback .ship{width:42px;height:28px}.kas .wrap{flex-direction:column;align-items:flex-start;justify-content:center}}
+@media(max-width:700px){.kh .wrap{height:66px}.klogo{height:48px}.kback{gap:8px}.kback .t,.ktel .t{display:none}.ktel svg{width:26px;height:26px}.kback .ship{width:42px;height:28px}.kas .wrap{flex-direction:column;align-items:flex-start;justify-content:center}}
