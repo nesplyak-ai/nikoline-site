@@ -68,16 +68,16 @@
 <div class="col"><b>Сайт</b><a href="index.html#brands">Бренди</a><a href="catalog.html">Продукція</a><a href="about.html">Про компанію</a><a href="distribution.html">Дистрибуція</a><a href="index.html#contacts">Контакти</a></div>
 <div class="col"><b>Соцмережі</b><span>Facebook</span><span>Instagram</span></div>
 </div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
-<script src="js/data.js?v=1797910000"></script>
+<script src="js/data.js?v=1798550000"></script>
 <script src="js/config.js?v=1797622300"></script>
 <script src="js/cart.js?v=1798500000"></script>
 <script>
 {
 let b = 'all', q = '';
-const GH = { vip: '#1C1C1E', hrustyk: '#FFD500', hrustunchyk: '#0090CF', topchyk: 'radial-gradient(ellipse at center, #fff 0%, #E2E2E3 45%, #C9C9CA 100%)', mel: '#E3000F', nikolini: '#008D40', torhlib: '#703B00' };
+const GH = { vip: '#1C1C1E', hrustyk: '#FFD500', hrustunchyk: '#0397DC', topchyk: 'radial-gradient(ellipse at center, #fff 0%, #E2E2E3 45%, #C9C9CA 100%)', mel: '#E3000F', nikolini: '#008D40', torhlib: '#703B00' };
 const fb = document.getElementById('fb'), list = document.getElementById('list');
 const tiles = () => {
-  fb.innerHTML = `<button type="button" class="all${b === 'all' ? ' on' : ''}" data-b="all"><img src="img/l/nikoline-ship.svg" alt=""><span class="t">Уся продукція</span></button>` + NL.brands.map(x => `<button type="button" data-b="${x.id}" class="lt${x.id === b ? ' on' : ''}" aria-label="${x.name}" title="${x.name}"><img class="m" src="img/l/tab-${x.id}-mt.webp" alt=""><img class="c" src="img/l/tab-${x.id}-c.webp" alt=""></button>`).join('');
+  fb.innerHTML = `<button type="button" class="all${b === 'all' ? ' on' : ''}" data-b="all"><img src="img/l/nikoline-ship.svg" alt=""><span class="t">Уся продукція</span></button>` + NL.brands.map(x => `<button type="button" data-b="${x.id}" class="lt${x.id === b ? ' on' : ''}" aria-label="${x.name}" title="${x.name}"><img class="m" src="img/l/tab-${x.id}-mt.webp" alt=""><img class="c" src="img/l/tab-${x.id}-c.webp?v=2" alt=""></button>`).join('');
 };
 const draw = () => {
   tiles();
