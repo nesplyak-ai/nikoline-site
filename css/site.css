@@ -396,3 +396,14 @@ body:not(.rdy)>footer,body:not(.rdy) #brands~section,body:not(.rdy) #range~secti
 .dh .dh-btns{flex-wrap:nowrap!important;margin:26px -16px 0!important}
 .dh .dh-btns .btn{flex:1 1 50%;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 10px;font-size:clamp(15px,4.4vw,18px);line-height:1.2}
 }
+/* обов'язкові поля: підпис із червоною зірочкою всередині поля */
+.rq{position:relative;display:block}
+.rq input,.rq textarea{display:block;scroll-margin:90px;width:100%;box-sizing:border-box}
+.rq>span{position:absolute;left:14px;right:14px;top:13px;font-size:15px;line-height:1.4;color:#6B7280;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq :not(:placeholder-shown)+span{opacity:0}
+.rq i,.rq-n i{color:#D3122A;font-style:normal;font-weight:700}
+.rq [aria-invalid="true"]{box-shadow:inset 0 0 0 2px #D3122A}
+.rq small{display:block;margin-top:4px;font-size:13px;color:#C21026}
+.rq-n{margin:0}
+.cta .rq-n{color:#DCE4F3}
+.cta .rq-n i,.cta .rq small{color:#FFC9CF}

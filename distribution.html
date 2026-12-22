@@ -3,7 +3,7 @@
 <head>
 <title>Дистрибуція NikoLine: співпраця з магазинами, мережами й оптовиками</title>
 <meta name="description" content="Умови співпраці з NikoLine: ціни виробника, власна доставка по Західній Україні, замовлення через онлайн-каталог.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798280000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798300000">
 <!-- SEO -->
 <link rel="canonical" href="https://new.nikoline.com.ua/distribution.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -82,7 +82,7 @@
 
 <section class="sec blk" id="req" style="padding-top:0"><div class="wrap"><div class="cta" style="grid-template-columns:1fr 1fr;align-items:start">
 <div><h2 class="h2">Стати партнером</h2><p>Залиште контакти, і менеджер надішле прайс та умови поставки для вашого регіону.</p><p style="margin-top:18px"><a class="ph" href="tel:+380969457955" style="font-size:22px;font-weight:800;color:#fff">+38 (096) 945 79 55</a></p></div>
-<form class="of" id="fbForm" style="margin:0"><input name="n" placeholder="Ім'я та назва компанії" required><input name="p" placeholder="Телефон" inputmode="tel" required><textarea name="m" rows="3" placeholder="Місто, тип точки, що цікавить"></textarea><button class="btn" type="submit" style="background:#fff;color:var(--blue2);justify-self:start">Надіслати заявку</button><p class="note" id="fbOk" style="margin:0;color:#DCE4F3"></p></form>
+<form class="of" id="fbForm" novalidate style="margin:0"><label class="rq"><input name="n" autocomplete="name" placeholder=" " required><span>Ім'я та назва компанії <i>*</i></span></label><label class="rq"><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><span>Телефон <i>*</i></span></label><label class="rq"><input name="e" type="email" inputmode="email" autocomplete="email" placeholder=" " required><span>Email <i>*</i></span></label><label class="rq"><textarea name="m" rows="3" placeholder=" " required></textarea><span>Місто, тип точки, що цікавить <i>*</i></span></label><p class="note rq-n"><i>*</i> Усі поля обов'язкові для заповнення</p><button class="btn" type="submit" style="background:#fff;color:var(--blue2);justify-self:start">Надіслати заявку</button><p class="note" id="fbOk" style="margin:0;color:#DCE4F3"></p></form>
 </div></div></section>
 </main>
 <footer class="ft" id="ft"><div class="wrap fg">
@@ -93,10 +93,10 @@
 </div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
 <script src="js/data.js?v=1797910000"></script>
 <script src="js/config.js?v=1797622300"></script>
-<script src="js/cart.js?v=1798170000"></script>
+<script src="js/cart.js?v=1798300000"></script>
 <script src="js/adv.js?v=1797622200"></script>
 <script>
-document.getElementById('fbForm').onsubmit = e => { e.preventDefault(); const f = e.target, o = document.getElementById('fbOk'); NLsend({ type: 'feedback', name: f.n.value.trim(), phone: f.p.value.trim(), note: 'Дистрибуція: ' + f.m.value.trim(), page: location.href }).then(ok => { if (ok === false) { o.textContent = 'Не вдалося надіслати. Зателефонуйте нам, будь ласка.'; return; } f.reset(); o.textContent = ok ? 'Дякуємо! Менеджер зв\'яжеться з вами.' : 'Дякуємо! Надсилання ще не підключене, це демонстрація.'; }); };
+document.getElementById('fbForm').onsubmit = e => { e.preventDefault(); const f = e.target, o = document.getElementById('fbOk'); o.textContent = ''; if (!NLvalid(f)) return; NLsend({ type: 'feedback', name: f.n.value.trim(), phone: f.p.value.trim(), note: 'Email: ' + f.e.value.trim() + '\n' + 'Дистрибуція: ' + f.m.value.trim(), page: location.href }).then(ok => { if (ok === false) { o.textContent = 'Не вдалося надіслати. Зателефонуйте нам, будь ласка.'; return; } f.reset(); o.textContent = ok ? 'Дякуємо! Менеджер зв\'яжеться з вами.' : 'Дякуємо! Надсилання ще не підключене, це демонстрація.'; }); };
 </script>
 <script src="js/reveal.js?v=1798270000"></script>
 </body>

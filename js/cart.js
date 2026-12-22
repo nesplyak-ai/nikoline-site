@@ -17,6 +17,28 @@ const draw = () => {
   document.getElementById('orderForm').hidden = !ids.length;
   badge();
 };
+// перевірка форм: усі поля з required, помилка показується під полем
+const fieldError = el => {
+  const v = el.value.trim();
+  if (!v) return 'Заповніть це поле';
+  if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v)) return 'Вкажіть правильний email, наприклад name@gmail.com';
+  if (el.type === 'tel' && (!/^[\d\s()+.-]+$/.test(v) || v.replace(/\D/g, '').length < 10)) return 'Вкажіть повний номер, наприклад 096 123 45 67';
+  return '';
+};
+const showFieldError = el => {
+  const box = el.closest('.rq'), msg = fieldError(el);
+  let m = box.querySelector('small');
+  if (msg && !m) { m = document.createElement('small'); m.setAttribute('role', 'alert'); box.append(m); }
+  if (m) { if (msg) m.textContent = msg; else m.remove(); }
+  el.setAttribute('aria-invalid', String(!!msg));
+  return !msg;
+};
+window.NLvalid = form => {
+  const bad = [...form.querySelectorAll('.rq [required]')].filter(el => !showFieldError(el));
+  if (bad.length) bad[0].focus();
+  return !bad.length;
+};
+document.addEventListener('input', e => { if (e.target.matches('.rq [aria-invalid="true"]')) showFieldError(e.target); });
 window.NLcart = {
   add(id, n) { cart[id] = (cart[id] || 0) + Math.max(1, n | 0); save(); draw(); },
   open() { document.body.classList.add('open'); draw(); },
@@ -25,8 +47,8 @@ window.NLcart = {
 document.body.insertAdjacentHTML('beforeend', `<div class="ov" data-close></div><aside class="dr" aria-label="Замовлення">
 <header><h3>Ваше замовлення</h3><button class="x" data-close aria-label="Закрити">×</button></header>
 <div class="body"><div id="cartItems"></div>
-<form id="orderForm" class="of"><p class="note">Ціни та наявність менеджер підтвердить у відповідь на заявку.</p>
-<input id="oName" placeholder="Ім'я" required><input id="oCompany" placeholder="Компанія"><input id="oPhone" type="tel" placeholder="Телефон" required><input id="oCity" placeholder="Місто"><textarea id="oNote" rows="3" placeholder="Коментар"></textarea>
+<form id="orderForm" class="of" novalidate><p class="note">Ціни та наявність менеджер підтвердить у відповідь на заявку.</p>
+<label class="rq"><input id="oName" autocomplete="name" placeholder=" " required><span>Ім'я <i>*</i></span></label><label class="rq"><input id="oCompany" autocomplete="organization" placeholder=" " required><span>Компанія <i>*</i></span></label><label class="rq"><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><span>Телефон <i>*</i></span></label><label class="rq"><input id="oEmail" type="email" inputmode="email" autocomplete="email" placeholder=" " required><span>Email <i>*</i></span></label><label class="rq"><input id="oCity" autocomplete="address-level2" placeholder=" " required><span>Місто <i>*</i></span></label><label class="rq"><textarea id="oNote" rows="3" placeholder=" " required></textarea><span>Коментар <i>*</i></span></label><p class="note rq-n"><i>*</i> Усі поля обов'язкові для заповнення</p>
 <button class="btn" type="submit">Надіслати заявку</button></form><div id="orderOk"></div></div></aside>`);
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-close],[data-rm],[data-cart]');
@@ -38,10 +60,11 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') NLcart.close(); });
 document.getElementById('orderForm').addEventListener('submit', e => {
   e.preventDefault();
+  if (!NLvalid(e.target)) return;
   const n = count(), g = id => document.getElementById(id).value.trim();
   const items = Object.keys(cart).map(id => { const p = NL.products.find(x => x.id === id); return p ? { brand: NL.brand(p.brand).name, name: p.name, w: p.w, blocks: cart[id], block: p.block, price: p.price } : null; }).filter(Boolean);
   const btn = e.target.querySelector('button'); btn.disabled = true;
-  NLsend({ type: 'order', name: g('oName'), company: g('oCompany'), phone: g('oPhone'), city: g('oCity'), note: g('oNote'), items, page: location.href }).then(ok => {
+  NLsend({ type: 'order', name: g('oName'), company: g('oCompany'), phone: g('oPhone'), city: g('oCity'), note: 'Email: ' + g('oEmail') + '\n' + g('oNote'), items, page: location.href }).then(ok => {
     btn.disabled = false;
     if (ok === false) { document.getElementById('orderOk').innerHTML = '<div class="ok"><b>Не вдалося надіслати.</b><br>Перевірте інтернет або зателефонуйте: +38 (096) 945 79 55.</div>'; return; }
     cart = {}; save(); e.target.reset(); draw();
