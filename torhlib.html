@@ -3,15 +3,11 @@
 <head>
 <title>Торговицький хліб: свіжий хліб і випічка | NikoLine</title>
 <meta name="description" content="Торговицький хліб від NikoLine. Свіжий хліб і хлібобулочні вироби власної пекарні. Печемо щодня за традиційними рецептами.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798300000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798410000">
 <style>
 body{background:#6E3B0B;color:#FFF3DC}
 .k{font-family:Rubik,Manrope,sans-serif}
-.kh{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.28);backdrop-filter:blur(8px);color:#fff}
-.kh .wrap{display:flex;align-items:center;gap:28px;height:76px}
-.kh nav{display:flex;gap:24px;font-weight:700;margin-left:auto;flex-wrap:wrap}
-.kh nav a:hover{color:#E8B04A}
-.kh .cartbtn{background:#E8B04A;color:#3A1E05}
+.kh{background:#6E3B0B;color:#FFF3DC}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:600px;gap:24px}
 .hero h1{font-size:clamp(46px,6.6vw,92px);line-height:.95;font-weight:900;margin:0;text-transform:uppercase}
 .hero .pks{display:flex;justify-content:center;align-items:center}
@@ -19,9 +15,6 @@ body{background:#6E3B0B;color:#FFF3DC}
 .bk{display:grid;grid-template-columns:repeat(3,1fr)}
 .bk>div{padding:44px 40px;min-height:240px;display:flex;flex-direction:column;gap:10px;font-family:Manrope}
 .sb{font:900 60px/1 Rubik,Manrope,sans-serif}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;background:rgba(0,0,0,.25);border:2px solid rgba(0,0,0,.25);color:#1D2B4A}
-.kgrid .card{border:0}
-.kgrid .plus{background:#E8B04A;color:#3A1E05}
 .ab2{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.14)}
 .ab2>div{padding:56px 48px}
 .ab2 h2{font-size:clamp(32px,4vw,52px);line-height:1;font-weight:900;text-transform:uppercase;margin:0 0 20px}
@@ -30,12 +23,12 @@ body{background:#6E3B0B;color:#FFF3DC}
 .ab2 li{padding:18px 0 18px 44px;border-bottom:1px solid rgba(127,127,127,.35);position:relative;font-size:19px;font-weight:700}
 .ab2 li:before{content:"";position:absolute;left:0;top:19px;width:26px;height:26px;background:#E8B04A;clip-path:polygon(14% 52%,0 66%,38% 100%,100% 24%,86% 10%,38% 70%)}
 .kbtn{display:inline-flex;background:#E8B04A;color:#3A1E05;padding:16px 26px;font-weight:800;border-radius:2px;align-self:flex-start;font-family:Manrope}
-.soon{padding:48px 40px;background:rgba(0,0,0,.18);font:18px/1.6 Manrope,sans-serif}
-.soon a{color:#E8B04A;font-weight:800}
 .kf{background:rgba(0,0,0,.35);color:#ddd;padding:28px 0;font-size:14px}
 .kf .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
 .kf nav{display:flex;gap:18px;flex-wrap:wrap}.kf a:hover{color:#fff}
-@media(max-width:800px){.kh .wrap{gap:12px;height:62px}.kh nav{display:none}.kh .cartbtn{margin-left:auto}.hero{min-height:0;padding:28px 0;grid-template-columns:1fr}.hero .pk{max-height:320px}.bk{grid-template-columns:1fr}.bk>div{padding:24px 20px;min-height:0}.sb{font-size:44px}.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ab2{grid-template-columns:1fr}.ab2>div{padding:32px 20px}.soon{padding:28px 20px}}
+@media(max-width:800px){.hero{min-height:0;padding-top:28px;padding-bottom:28px;grid-template-columns:1fr}.hero .pk{max-height:320px}.bk{grid-template-columns:1fr}.bk>div{padding:24px 20px;min-height:0}.sb{font-size:44px}.ab2{grid-template-columns:1fr}.ab2>div{padding:32px 20px}}
+.kas{background:#E8B04A;color:#3A1E05}
+.kas .go{background:#3A1E05;color:#E8B04A}
 </style>
 <!-- SEO -->
 <link rel="canonical" href="https://new.nikoline.com.ua/torhlib.html">
@@ -59,35 +52,29 @@ body{background:#6E3B0B;color:#FFF3DC}
 </head>
 <body>
 <header class="kh"><div class="wrap">
-<a href="index.html" style="font-weight:700;font-size:14px">← NikoLine</a>
-<img src="img/l/torhlib.webp" alt="Торговицький хліб" style="height:72px;width:auto">
-<nav><a href="#range">Асортимент</a><a href="#about">Про бренд</a><a href="#buy">Партнерам</a></nav>
-<button class="cartbtn" data-cart aria-label="Замовлення" title="Замовлення"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10V8.5a4.5 4.5 0 0 1 9 0V10"/><path d="M2.5 10h19"/><path d="M4 10l1.7 9.1a1.2 1.2 0 0 0 1.2.9h10.2a1.2 1.2 0 0 0 1.2-.9L20 10"/><path d="M5 14.8h14M9.3 10l.6 10M14.7 10l-.6 10" stroke-width="1.4"/></svg><b data-count>0</b></button>
+<a class="kback" href="index.html" aria-label="На головну NikoLine"><span class="ar" aria-hidden="true">←</span><i class="ship" aria-hidden="true"></i><span class="t">На головну</span></a>
+<img class="klogo" src="img/l/torhlib.webp" alt="Торговицький хліб">
 </div></header>
 <main class="k">
 <section class="wrap hero">
 <div style="display:flex;flex-direction:column;gap:24px;padding:48px 0">
 <h1>Хліб<br>із Торговиці</h1>
 <p style="margin:0;font-size:20px;max-width:480px;font-family:Manrope">Свіжий хліб і хлібобулочні вироби власної пекарні. Печемо щодня за традиційними рецептами.</p>
-<a class="kbtn" href="#range">Асортимент →</a>
+<a class="kbtn" href="catalog.html#torhlib">Дивитись асортимент →</a>
 </div>
 <div class="pks"><img class="pk" src="img/l/torhlib.webp" alt="Торговицький хліб" style="max-height:380px;transform:none;filter:none"></div>
 </section>
 
 <section class="bk"><div style="background:rgba(0,0,0,.18)"><span class="sb">Щодня</span><b style="font-size:22px">свіжа випічка</b><span style="opacity:.8">з печі до полиці</span></div><div style="background:#E8B04A;color:#3A1E05"><span class="sb">Власна</span><b style="font-size:22px">пекарня</b><span style="opacity:.8">у селі Торговиця</span></div><div style="background:rgba(255,255,255,.12)"><span class="sb">Традиційні</span><b style="font-size:22px">рецепти</b><span style="opacity:.8">простий склад без зайвого</span></div></section>
 
-<section class="sec" id="range"><div class="wrap">
-<div class="row"><h2 class="h2" style="font-size:48px;font-weight:900;text-transform:uppercase">Асортимент</h2><a href="catalog.html#torhlib" style="font-weight:800;border-bottom:2px solid currentColor">Відкрити в каталозі NikoLine →</a></div>
-<div class="kgrid" id="list"></div>
-<div class="soon" id="soon" hidden>Асортимент скоро з'явиться на сайті. Дізнатися про наявність і замовити можна в менеджера: <a href="tel:+380969457955">+38 (096) 945 79 55</a></div>
-</div></section>
-
 <section class="ab2" id="about">
 <div><h2>Справжній смак хліба</h2><p>Торговицький хліб печемо з борошна вищого ґатунку за перевіреними рецептами. Той самий хліб іде на сухарики Топчик, тож ми відповідаємо за його якість від тіста до полиці.</p></div>
 <div><ul><li>Борошно вищого ґатунку</li><li>Щоденна випічка</li><li>Власна доставка до магазинів</li><li>Контроль якості у власній лабораторії</li></ul></div>
 </section>
 
-<section id="buy" class="sec"><div class="wrap row" style="margin:0;align-items:center">
+<a class="kas" id="range" href="catalog.html#torhlib"><span class="wrap"><b>Уся лінійка «Торговицький хліб»</b><span class="go">Дивитись асортимент →</span></span></a>
+
+<section id="buy" class="sec"><div class="wrap row" style="margin:0 auto;align-items:center">
 <h2 style="margin:0;font-size:40px;font-weight:900;text-transform:uppercase;max-width:680px">Торговицький хліб на ваших полицях</h2>
 <a class="kbtn" href="distribution.html">Умови співпраці →</a>
 </div></section>
@@ -96,9 +83,6 @@ body{background:#6E3B0B;color:#FFF3DC}
 <script src="js/data.js?v=1797910000"></script>
 <script src="js/config.js?v=1797622300"></script>
 <script src="js/cart.js?v=1798300000"></script>
-<script>
-{ const r = NL.products.filter(p => p.brand === 'torhlib'); document.getElementById('list').innerHTML = r.map(NLcard).join(''); if (!r.length) { document.getElementById('list').hidden = true; document.getElementById('soon').hidden = false; } }
-</script>
 <script src="js/reveal.js?v=1798270000"></script>
 </body>
 </html>

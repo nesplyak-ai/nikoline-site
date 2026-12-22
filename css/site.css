@@ -446,3 +446,19 @@ body:not(.rdy)>footer,body:not(.rdy) #brands~section,body:not(.rdy) #range~secti
 .fmt-s .fm-t b{font-size:18px;margin:0}
 .fmt-s .fm-go{margin:0;padding:0}
 @media(max-width:560px){.fmt-s{grid-template-columns:1fr 1fr}.fmt-s .fm-t{padding:12px 12px 16px}.fmt-s .fm-t b{font-size:15px}.fmt-s .fm-go{display:none}}
+
+/* brand pages: slim header (back to home on the left, brand logo in the middle) and the assortment strip */
+.kh{position:sticky;top:0;z-index:20}
+.kh .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:84px}
+.kback{justify-self:start;display:inline-flex;align-items:center;gap:12px;color:inherit;font-weight:700;font-size:15px;min-height:44px}
+.kback .ship{width:50px;height:34px;background:currentColor;-webkit-mask:url(../img/l/nikoline-ship.svg) center/contain no-repeat;mask:url(../img/l/nikoline-ship.svg) center/contain no-repeat}
+main.k{overflow-x:clip}
+.kback .ar{font-size:20px;transition:transform .25s}
+.kback:hover .ar{transform:translateX(-5px)}
+.klogo{grid-column:2;height:62px;width:auto;max-width:46vw;object-fit:contain}
+.kas{display:block;font-family:Rubik,Manrope,sans-serif}
+.kas .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;min-height:128px;padding-top:24px;padding-bottom:24px}
+.kas b{font-size:clamp(26px,3.2vw,42px);line-height:1.05;font-weight:900;text-transform:uppercase}
+.kas .go{flex:none;padding:18px 28px;font:800 17px/1.2 Manrope,sans-serif;border-radius:2px;transition:transform .25s}
+.kas:hover .go{transform:scale(1.05)}
+@media(max-width:700px){.kh .wrap{height:66px}.klogo{height:48px}.kback{gap:8px}.kback .t{display:none}.kback .ship{width:42px;height:28px}.kas .wrap{flex-direction:column;align-items:flex-start;justify-content:center}}
