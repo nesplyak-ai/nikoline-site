@@ -526,3 +526,13 @@ main.k{overflow-x:clip}
 .kab .ics li:before{content:none}
 .ics .ic{flex:none;width:48px;height:48px}
 @media(max-width:800px){.ics .ic{width:42px;height:42px}.kab .ics li{gap:16px}}
+
+/* other brands strip above the footer of brand pages: white logos, the brand's own tile lights up on hover */
+.kbr{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(255,255,255,.22)}
+.kbr a{position:relative;overflow:hidden;height:clamp(110px,10vw,170px);display:grid;place-items:center}
+.kbr a+a{box-shadow:inset 1px 0 0 rgba(255,255,255,.22)}
+.kbr .w{max-width:62%;max-height:52%;width:auto;height:auto;object-fit:contain;transition:opacity .25s}
+.kbr .c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .25s,transform .45s}
+.kbr a:hover .c,.kbr a:focus-visible .c,.kbr a:active .c{opacity:1;transform:none}
+@media(max-width:800px){.kbr{grid-template-columns:repeat(3,1fr)}.kbr a{height:96px;box-shadow:inset -1px -1px 0 rgba(255,255,255,.18)!important}}
+.kbr .c[src*="torhlib"]{object-fit:contain;background:#703C00}
