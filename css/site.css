@@ -466,3 +466,14 @@ main.k{overflow-x:clip}
 .kas .go{flex:none;padding:18px 28px;font:800 17px/1.2 Manrope,sans-serif;border-radius:2px;transition:transform .25s}
 .kas:hover .go{transform:scale(1.05)}
 @media(max-width:700px){.kh .wrap{height:66px}.klogo{height:48px}.kback{gap:8px}.kback .t,.ktel .t{display:none}.ktel svg{width:26px;height:26px}.kback .ship{width:42px;height:28px}.kas .wrap{flex-direction:column;align-items:flex-start;justify-content:center}}
+
+/* «Як замовити»: step number on the left, thin line icon on the right */
+.how{grid-template-columns:repeat(4,1fr);background:#fff}
+.how-t{display:flex;justify-content:space-between;align-items:flex-start;height:60px}
+.how .big{font:700 40px/1 Rubik,Manrope,sans-serif;color:var(--blue)}
+.how h3{margin-top:14px}.how .note{font-size:15px}
+.how-ic{width:60px;height:60px;margin-top:-6px;fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rv-on .rv .how-ic>*{stroke-dasharray:1;stroke-dashoffset:1}
+.rv-on .rv.in .how-ic>*{stroke-dashoffset:0;transition:stroke-dashoffset 1s ease-in-out .15s}
+@media(max-width:1100px){.how{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.how{grid-template-columns:1fr}}
