@@ -19,7 +19,7 @@
   });
 
   // blocks and text fade up; an element inside another animated one is skipped
-  const BLOCKS = ['.adv-i', '.dv', '.nums>div', '.bk>div', '.qual>div', '.dist>div:not(:first-child)', '.steps li',
+  const BLOCKS = ['.adv-i', '.fmt', '.dv', '.nums>div', '.bk>div', '.qual>div', '.dist>div:not(:first-child)', '.steps li',
     '.ct-map', '.ct-info', 'form.fb', 'form.of', '.ab2 li', '.pks', 'img.pk', '.soon:not([hidden])'];
   const TEXT = ['p', '.kick', '.lnk', '.kbtn', '.btn', '.bt', '.row>a'];
   const cand = [...main.querySelectorAll(BLOCKS.concat(TEXT).join(','))]
