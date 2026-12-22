@@ -3,7 +3,7 @@
 <head>
 <title>Дистрибуція NikoLine: співпраця з магазинами, мережами й оптовиками</title>
 <meta name="description" content="Умови співпраці з NikoLine: ціни виробника, власна доставка по Західній Україні, замовлення через онлайн-каталог.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798310000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798320000">
 <!-- SEO -->
 <link rel="canonical" href="https://new.nikoline.com.ua/distribution.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -103,6 +103,7 @@
 <script src="js/adv.js?v=1797622200"></script>
 <script>
 document.querySelectorAll('[data-fmt]').forEach(a => a.addEventListener('click', () => { document.querySelectorAll('#fbForm [name=fmt]').forEach(r => { r.checked = r.value === a.dataset.fmt; }); }));
+{ const i = +new URLSearchParams(location.search).get('fmt'), r = document.querySelectorAll('#fbForm [name=fmt]')[i - 1]; if (r) r.checked = true; }
 document.getElementById('fbForm').onsubmit = e => { e.preventDefault(); const f = e.target, o = document.getElementById('fbOk'); o.textContent = ''; if (!NLvalid(f)) return; NLsend({ type: 'feedback', name: f.n.value.trim(), phone: f.p.value.trim(), note: 'Email: ' + f.e.value.trim() + '\n' + (f.fmt.value ? 'Формат: ' + f.fmt.value + '\n' : '') + 'Дистрибуція: ' + f.m.value.trim(), page: location.href }).then(ok => { if (ok === false) { o.textContent = 'Не вдалося надіслати. Зателефонуйте нам, будь ласка.'; return; } f.reset(); o.textContent = ok ? 'Дякуємо! Менеджер зв\'яжеться з вами.' : 'Дякуємо! Надсилання ще не підключене, це демонстрація.'; }); };
 </script>
 <script src="js/reveal.js?v=1798310000"></script>
