@@ -115,11 +115,11 @@ if (hd) {
 }
 const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 70) hd.classList.add('compact'); else if (c && y < 10) hd.classList.remove('compact'); };
 addEventListener('scroll', onS, { passive: true }); onS();
-// «Бренди» dropdown, same order as the home slider (NL.brands)
+// «Бренди» dropdown, same order as the home slider (NL.brands); the button itself leads nowhere, only the brands do
 document.querySelectorAll('.nav a[href$="#brands"]').forEach(a => {
   const w = document.createElement('div'); w.className = 'dd';
-  a.replaceWith(w); w.appendChild(a);
-  w.insertAdjacentHTML('beforeend', '<button type="button" class="dd-t" aria-label="Список брендів" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="dd-m">' +
+  a.replaceWith(w);
+  w.insertAdjacentHTML('beforeend', '<button type="button" class="dd-t" aria-expanded="false">Бренди<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="dd-m">' +
     NL.brands.map(b => `<a href="${esc(b.page)}">${esc(b.name)}</a>`).join('') + '</div>');
   const t = w.querySelector('.dd-t');
   const set = o => { w.classList.toggle('open', o); t.setAttribute('aria-expanded', o); };
