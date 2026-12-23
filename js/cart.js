@@ -181,7 +181,7 @@ document.addEventListener('click', e => {
 // light parallax: .px > .px-i layer drifts slower than the page
 (() => {
   const els = [...document.querySelectorAll('.px')];
-  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!els.length) return; // works even with system animations off (owner's request: always on, very light)
   let tk = false;
   const run = () => {
     tk = false;
@@ -190,7 +190,7 @@ document.addEventListener('click', e => {
       const r = el.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) return;
       const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
-      el.firstElementChild.style.transform = `translate3d(0,${(p * r.height * 0.08).toFixed(1)}px,0)`;
+      el.firstElementChild.style.transform = `translate3d(0,${(p * r.height * 0.14).toFixed(1)}px,0)`;
     });
   };
   const q = () => { if (!tk) { tk = true; requestAnimationFrame(run); } };
