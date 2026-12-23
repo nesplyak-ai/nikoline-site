@@ -536,3 +536,15 @@ main.k{overflow-x:clip}
 .kbr a:hover .c,.kbr a:focus-visible .c,.kbr a:active .c{opacity:1;transform:none}
 @media(max-width:800px){.kbr{grid-template-columns:repeat(3,1fr)}.kbr a{height:96px;box-shadow:inset -1px -1px 0 rgba(255,255,255,.18)!important}}
 .kbr .c[src*="torhlib"]{object-fit:contain;background:#703C00}
+
+/* temporary brand banner made of three packs (.kbt), same height as the drawn one (.kban) */
+.kbt{overflow:hidden}
+.kbt .wrap{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px;min-height:clamp(420px,42vw,680px)}
+.kbt h1{font-size:clamp(46px,6vw,96px);line-height:.96;font-weight:900;margin:0;text-transform:uppercase}
+.kbt p{font:600 clamp(17px,1.4vw,21px)/1.5 Manrope,sans-serif;margin:20px 0 28px;max-width:460px}
+.kbt-p{display:flex;align-items:center;justify-content:center}
+.kbt-p img{width:39%;height:auto;filter:drop-shadow(0 26px 30px rgba(60,30,0,.35))}
+.kbt-p img:nth-child(1){transform:rotate(-11deg) translateY(5%);margin-right:-9%}
+.kbt-p img:nth-child(2){position:relative;z-index:1;width:43%}
+.kbt-p img:nth-child(3){transform:rotate(11deg) translateY(5%);margin-left:-9%}
+@media(max-width:800px){.kbt .wrap{grid-template-columns:1fr;min-height:0;padding-top:28px;padding-bottom:36px}.kbt-p{order:-1}}

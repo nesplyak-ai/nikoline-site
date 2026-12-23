@@ -3,32 +3,30 @@
 <head>
 <title>Добрий Мельник: макарони й борошно | NikoLine</title>
 <meta name="description" content="Добрий Мельник від NikoLine. Вісім форм макаронів і пшеничне борошно вищого ґатунку. Добрі продукти для щоденної домашньої кухні.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798600000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798700000">
 <style>
-body{background:#F1E4C3;color:#7A1A12}
+body{background:#F6EACB;color:#7A1A12}
 .k{font-family:Rubik,Manrope,sans-serif}
-.kh{background:#F1E4C3;color:#7A1A12}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:600px;gap:24px}
-.hero h1{font-size:clamp(46px,6.6vw,92px);line-height:.95;font-weight:900;margin:0;text-transform:uppercase}
-.hero .pks{display:flex;justify-content:center;align-items:center}
-.hero .pk{width:auto;max-width:70%;max-height:520px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.3))}
-.bk{display:grid;grid-template-columns:repeat(3,1fr)}
-.bk>div{padding:44px 40px;min-height:240px;display:flex;flex-direction:column;gap:10px;font-family:Manrope}
-.sb{font:900 60px/1 Rubik,Manrope,sans-serif}
-.ab2{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.14)}
-.ab2>div{padding:56px 48px}
-.ab2 h2{font-size:clamp(32px,4vw,52px);line-height:1;font-weight:900;text-transform:uppercase;margin:0 0 20px}
-.ab2 p{font:17px/1.6 Manrope,sans-serif;margin:0;opacity:.92}
-.ab2 ul{list-style:none;margin:0;padding:0;font-family:Manrope}
-.ab2 li{padding:18px 0 18px 44px;border-bottom:1px solid rgba(127,127,127,.35);position:relative;font-size:19px;font-weight:700}
-.ab2 li:before{content:"";position:absolute;left:0;top:19px;width:26px;height:26px;background:#C8261E;clip-path:polygon(14% 52%,0 66%,38% 100%,100% 24%,86% 10%,38% 70%)}
-.kbtn{display:inline-flex;background:#C8261E;color:#fff;padding:16px 26px;font-weight:800;border-radius:2px;align-self:flex-start;font-family:Manrope}
 .kf{background:rgba(0,0,0,.35);color:#ddd;padding:28px 0;font-size:14px}
 .kf .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
 .kf nav{display:flex;gap:18px;flex-wrap:wrap}.kf a:hover{color:#fff}
-@media(max-width:800px){.hero{min-height:0;padding-top:28px;padding-bottom:28px;grid-template-columns:1fr}.hero .pk{max-height:320px}.bk{grid-template-columns:1fr}.bk>div{padding:24px 20px;min-height:0}.sb{font-size:44px}.ab2{grid-template-columns:1fr}.ab2>div{padding:32px 20px}}
-.kas{background:#C8261E;color:#fff}
-.kas .go{background:#fff;color:#C8261E}
+.kh{background:#F6EACB;color:#7A1A12}
+.kbtn{display:inline-flex;background:#D3141C;color:#fff;padding:16px 26px;font-weight:800;border-radius:2px;align-self:flex-start;font-family:Manrope}
+/* temporary banner made of packs, until the drawn one arrives (then use .kban as on vip.html) */
+.kbt{background:repeating-conic-gradient(from 0deg at 72% 78%,rgba(255,205,60,.34) 0 5deg,rgba(255,205,60,0) 5deg 10deg),linear-gradient(#F6EACB,#FBE08A)}
+.kbt h1{color:#C8171F}
+/* sun rays from the flour bag */
+.kab{color:#fff;background:repeating-conic-gradient(from 0deg at 50% 58%,rgba(0,82,150,.2) 0 4deg,rgba(0,82,150,0) 4deg 8deg),radial-gradient(circle at 50% 58%,#0B86CC 0,#0878BC 50%,#0567A6 100%)}
+.kab .boy{filter:drop-shadow(0 22px 26px rgba(0,30,60,.35))}
+.kab .sd{height:auto;filter:drop-shadow(0 10px 10px rgba(0,30,60,.3))}
+@media(max-width:1300px){.kab .sd{display:none}}
+.kpk{color:#fff}
+.t-r{background:radial-gradient(circle at 50% 62%,#EE4A3E 0,#C8171F 75%)}
+.t-y{background:radial-gradient(circle at 50% 62%,#FFF0A0 0,#FFCF1F 75%);color:#7A1A12}
+.kas{background:#F6EACB;color:#C8171F}
+.kas .go{background:#D3141C;color:#fff}
+.kf{background:#7A1A12;color:#F6EACB}
+.kbuy{color:#fff;background:linear-gradient(90deg,rgba(90,14,8,.88),rgba(90,14,8,.35)),url(img/ph/bg-makarony.webp) center/cover}
 </style>
 <!-- SEO -->
 <link rel="canonical" href="https://new.nikoline.com.ua/dobryi-melnyk.html">
@@ -57,25 +55,30 @@ body{background:#F1E4C3;color:#7A1A12}
 <a class="ktel" href="tel:+380969457955" aria-label="Зателефонувати: +38 (096) 945 79 55"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span class="t">+38 (096) 945 79 55</span></a>
 </div></header>
 <main class="k">
-<section class="wrap hero">
-<div style="display:flex;flex-direction:column;gap:24px;padding:48px 0">
-<h1>Макарони<br>й борошно</h1>
-<p style="margin:0;font-size:20px;max-width:480px;font-family:Manrope">Вісім форм макаронів і пшеничне борошно вищого ґатунку. Добрі продукти для щоденної домашньої кухні.</p>
-<a class="kbtn" href="catalog.html#mel">Дивитись асортимент →</a>
-</div>
-<div class="pks"><img class="pk" src="img/p/s-mel.webp" alt="Добрий Мельник" style="transform:rotate(-7deg)"><img class="pk" src="img/p/dobryi-melnyk-boroshno.webp" alt="Добрий Мельник" style="transform:rotate(6deg);margin-left:-18%"></div>
-</section>
+<section class="kbt"><div class="wrap">
+<div class="kbt-t"><h1>Макарони<br>й борошно</h1>
+<p>Вісім форм макаронів і пшеничне борошно вищого ґатунку. Добрі продукти для щоденної домашньої кухні.</p>
+<a class="kbtn" href="catalog.html#mel">Дивитись асортимент →</a></div>
+<div class="kbt-p"><img src="img/p/mel-n-boroshno-2.webp" width="551" height="900" alt="Борошно Добрий Мельник 2 кг"><img src="img/p/mel-n-pasta.webp" width="598" height="900" alt="Макарони Добрий Мельник"><img src="img/p/mel-n-boroshno-5.webp" width="551" height="900" alt="Борошно Добрий Мельник 5 кг"></div>
+</div></section>
 
-<section class="bk"><div style="background:rgba(0,0,0,.18)"><span class="sb">8</span><b style="font-size:22px">форм макаронів</b><span style="opacity:.8">вермішель, перо, спіраль та інші</span></div><div style="background:#C8261E;color:#fff"><span class="sb">0,9</span><b style="font-size:22px">кг</b><span style="opacity:.8">зручна пачка для родини</span></div><div style="background:rgba(255,255,255,.12)"><span class="sb">2 і 5</span><b style="font-size:22px">кг борошна</b><span style="opacity:.8">вищий ґатунок для випічки</span></div></section>
+<section class="kab" id="about">
+<img class="sd" src="img/p/deco-spiral.webp" alt="" loading="lazy" style="left:2%;top:8%;width:130px;--r:-20deg;--t:6s"><img class="sd" src="img/p/deco-pero.webp" alt="" loading="lazy" style="left:29%;top:80%;width:120px;--r:25deg;--t:7s"><img class="sd" src="img/p/deco-hrebinets.webp" alt="" loading="lazy" style="left:62%;top:6%;width:110px;--r:15deg;--t:5.5s"><img class="sd" src="img/p/deco-pruzhynka.webp" alt="" loading="lazy" style="left:90%;top:74%;width:130px;--r:-25deg;--t:6.5s"><img class="sd" src="img/p/deco-hramofon.webp" alt="" loading="lazy" style="left:3%;top:82%;width:110px;--r:30deg;--t:7s"><img class="sd" src="img/p/deco-rizhka-hladka.webp" alt="" loading="lazy" style="left:90%;top:8%;width:110px;--r:-10deg;--t:6s">
+<div class="wrap">
+<div class="tx"><h2>Добре, як удома</h2><p>Добрий Мельник — це продукти для кухні, де готують щодня. Макарони й борошно для сімейної вечері, домашньої випічки та недільних вареників.</p></div>
+<img src="img/p/mel-emblem.webp" width="799" height="830" alt="Добрий Мельник у вишиванці та солом'яному брилі" class="boy" loading="lazy">
+<ul class="ics"><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 45V15"/><path d="M24 15C20 12 20 7 24 3C28 7 28 12 24 15Z"/><path d="M24 24C18 24 14.500 20.500 14.500 15C20 15 24 18.500 24 24ZM24 24C30 24 33.500 20.500 33.500 15C28 15 24 18.500 24 24Z"/><path d="M24 34C18 34 14.500 30.500 14.500 25C20 25 24 28.500 24 34ZM24 34C30 34 33.500 30.500 33.500 25C28 25 24 28.500 24 34Z"/></svg><span>Борошно вищого ґатунку</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40C8 20 18 8 41 7C42 28 32 40 14 38"/><path d="M8 44C12 32 20 23 30 17"/></svg><span>Без ГМО</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="26" r="18"/><path d="M24 15V26L31 31M19 3H29M24 3V8"/></svg><span>Макарони варяться 7 хвилин</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 5H31M19.500 5V18L8.500 37C6.500 40.500 8.500 44 12.500 44H35.500C39.500 44 41.500 40.500 39.500 37L28.500 18V5"/><path d="M13.500 29H34.500"/><circle cx="20" cy="36" r="2"/><circle cx="28" cy="34.500" r="1.400"/></svg><span>Контроль якості у власній лабораторії</span></li></ul>
+</div></section>
 
-<section class="ab2" id="about">
-<div><h2>Тільки борошно і вода</h2><p>Макарони Добрий Мельник виробляємо з відібраного пшеничного борошна вищого ґатунку. Вони тримають форму під час варіння, не злипаються і добре поєднуються з будь-яким соусом.</p></div>
-<div><ul><li>Борошно вищого ґатунку</li><li>Без барвників і консервантів</li><li>Тримають форму при варінні</li><li>Контроль якості у власній лабораторії</li></ul></div>
+<section class="kpk" aria-label="Продукти Добрий Мельник">
+<a class="t-r" style="--a:-3deg" href="catalog.html#mel"><b>Борошно</b><span>2 кг, вищий ґатунок</span><img src="img/p/mel-n-boroshno-2.webp" width="551" height="900" alt="Добрий Мельник Борошно, 2 кг, вищий ґатунок" loading="lazy"></a>
+<a class="t-y" style="--a:4deg" href="catalog.html#mel"><b>Макарони</b><span>8 форм, пачка 0,9 кг</span><img src="img/p/mel-n-pasta.webp" width="598" height="900" alt="Добрий Мельник Макарони, 8 форм, пачка 0,9 кг" loading="lazy"></a>
+<a class="t-r" style="--a:3deg" href="catalog.html#mel"><b>Борошно</b><span>5 кг, вищий ґатунок</span><img src="img/p/mel-n-boroshno-5.webp" width="551" height="900" alt="Добрий Мельник Борошно, 5 кг, вищий ґатунок" loading="lazy"></a>
 </section>
 
 <a class="kas" id="range" href="catalog.html#mel"><span class="wrap"><b>Уся лінійка «Добрий Мельник»</b><span class="go">Дивитись асортимент →</span></span></a>
 
-<section id="buy" class="sec"><div class="wrap row" style="margin:0 auto;align-items:center">
+<section id="buy" class="sec kbuy"><div class="wrap row" style="margin:0 auto;align-items:center">
 <h2 style="margin:0;font-size:40px;font-weight:900;text-transform:uppercase;max-width:680px">Добрий Мельник на ваших полицях</h2>
 <a class="kbtn" href="distribution.html">Умови співпраці →</a>
 </div></section>
