@@ -28,10 +28,10 @@ body{background:#0F1012;color:#E9D9A6}
 .kab{background:linear-gradient(115deg,#B98B2E 0,#F4DE92 38%,#DDB54F 62%,#B98B2E 100%);color:#17181C}
 @media(min-width:801px){.kab .wrap{grid-template-columns:1.15fr 1fr;gap:24px 9vw;padding-top:84px;padding-bottom:84px}.kab .tx,.kab ul{align-self:center}}
 /* the pattern from the packs: VIP / Very Important Product, barely visible */
-.kpk a:before{content:"";position:absolute;inset:0;background:#EBC766;opacity:.06;animation:vtile 4.5s ease-in-out infinite;-webkit-mask:url(img/l/vip-pattern.svg) center/270px auto;mask:url(img/l/vip-pattern.svg) center/270px auto;pointer-events:none}
+.kpk a:before{content:"";position:absolute;inset:0;background:#EBC766;opacity:.06;animation:vtile 9s ease-in-out infinite;-webkit-mask:url(img/l/vip-pattern.svg) center/270px auto;mask:url(img/l/vip-pattern.svg) center/270px auto;pointer-events:none}
 .kpk a:before{-webkit-mask-size:calc(100vw/8) auto;mask-size:calc(100vw/8) auto}
 .kpk a:nth-child(3n+2):before{animation-delay:-3s}.kpk a:nth-child(3n):before{animation-delay:-1.5s}
-@keyframes vtile{50%{opacity:.26}}
+@keyframes vtile{50%{opacity:.12}}
 .kpk a>*{position:relative}
 .vipm{margin:0 0 14px!important;font:800 15px/1.3 Manrope,sans-serif!important;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:1200px){.kpk a:before{-webkit-mask-size:calc(100vw/6) auto;mask-size:calc(100vw/6) auto}}
@@ -39,15 +39,15 @@ body{background:#0F1012;color:#E9D9A6}
 .kas{background:#0F1012;color:#EBC766}
 .kas .go{background:#EBC766;color:#17181C}
 .kbuy{color:#EBC766;background:linear-gradient(90deg,rgba(15,16,18,.86),rgba(15,16,18,.3)),url(img/ph/bg-nasinnia.webp) center/cover}
-/* live banner, all in % of the 1493x640 picture: stone, words with gold light, seeds, three packs, front seeds.
+/* live banner, all in % of the 1493x640 picture: stone, words with a faint grey light, seeds, three packs, front seeds.
    js/vip.js moves the layers slightly after the pointer (--k = depth) */
 .vb{position:relative;overflow:hidden;aspect-ratio:1493/640;width:100%;max-height:max(520px,calc(100vh - 84px));background:#26272A}
 .vb-s{position:absolute;left:0;top:30%;width:100%;aspect-ratio:1493/640;transform:translateY(-30%);container-type:inline-size}
 .vb-bg,.vw,.vd{position:absolute;inset:0;width:100%;height:100%}
 .vd{transform:translate(calc(var(--mx,0)*var(--k)*1cqw),calc(var(--my,0)*var(--k)*1cqw));transition:transform .5s cubic-bezier(.2,.7,.3,1)}
 .vw{fill:#0b0b0d;opacity:.82}
-.vw.au{fill:#EBC766;opacity:0;animation:vpulse 5s calc(1.6s + var(--i)*.5s) ease-in-out infinite;will-change:opacity;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.4) 28%,#000 40%);mask:linear-gradient(90deg,rgba(0,0,0,.4) 28%,#000 40%)}
-@keyframes vpulse{0%,46%,to{opacity:0}20%{opacity:.8}}
+.vw.au{fill:#8A8C92;opacity:0;animation:vpulse 10s calc(1.6s + var(--i)*1.2s) ease-in-out infinite;will-change:opacity;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.4) 28%,#000 40%);mask:linear-gradient(90deg,rgba(0,0,0,.4) 28%,#000 40%)}
+@keyframes vpulse{0%,70%,to{opacity:0}35%{opacity:.5}}
 .vs{position:absolute;width:3.62%;aspect-ratio:1;animation:vburst 1.1s var(--d) cubic-bezier(.15,.8,.3,1) both}
 .vs b,.vf b{display:block;width:100%;aspect-ratio:1;background:url(img/ph/vip-seeds.webp) var(--s) 0/2000% 100%}
 .vs b{animation:vfloat var(--t) calc(var(--d) + .6s) ease-in-out infinite alternate}
