@@ -4,6 +4,7 @@
 // Product cards, the home slider, header and footer are left alone.
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.NLtext && NLtext.edit) return; // text preview in the admin panel
   const main = document.querySelector('main');
   if (!main) return;
   document.documentElement.classList.add('rv-on');
@@ -17,6 +18,7 @@
   const heads = [...main.querySelectorAll('h1, h2')].filter(el => ok(el) && below(el));
   heads.forEach(h => {
     h.innerHTML = `<span class="rv-m"><span class="rv-in">${h.innerHTML}</span></span>`;
+    if (h.dataset.nt) { h.querySelector('.rv-in').dataset.nt = h.dataset.nt; h.removeAttribute('data-nt'); } // js/texts.js
     h.classList.add('rv-h');
   });
 
@@ -43,6 +45,7 @@
       const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       b.textContent = Math.round(end * e) + tail;
       if (k < 1) requestAnimationFrame(step);
+      else if (window.NLtext) NLtext.live(); // the number may have been changed while it was counting
     };
     b.textContent = '0' + tail;
     requestAnimationFrame(step);

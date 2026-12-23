@@ -77,7 +77,7 @@ document.getElementById('orderForm').addEventListener('submit', e => {
   const now = JSON.stringify(items); if (now !== sentItems) { rid = newRid(); sentItems = now; }
   NLsend({ type: 'order', rid, name: g('oName'), company: g('oCompany'), phone: g('oPhone'), city: g('oCity'), note: [g('oEmail') && 'Email: ' + g('oEmail'), g('oNote')].filter(Boolean).join('\n'), items, page: location.href }).then(ok => {
     btn.disabled = false; btn.textContent = 'Надіслати заявку';
-    if (ok === false) { document.getElementById('orderOk').innerHTML = '<div class="ok"><b>Немає підтвердження від сервера.</b><br>Ваше замовлення збережено в кошику. Спробуйте ще раз або зателефонуйте: +38 (096) 945 79 55.</div>'; return; }
+    if (ok === false) { document.getElementById('orderOk').innerHTML = '<div class="ok"><b>Немає підтвердження від сервера.</b><br>Ваше замовлення збережено в кошику. Спробуйте ще раз або зателефонуйте: ' + (NL.phone ? esc(NL.phone.text) : '+38 (096) 945 79 55') + '.</div>'; return; }
     sentItems = ''; cart = {}; save(); e.target.reset(); draw();
     document.getElementById('orderOk').innerHTML = ok ? `<div class="ok"><b>Заявку надіслано: ${n} бл.</b><br>Менеджер зв'яжеться з вами найближчим часом.</div>` : `<div class="ok"><b>Заявку сформовано: ${n} бл.</b><br>Надсилання ще не підключене, це демонстрація.</div>`;
   });

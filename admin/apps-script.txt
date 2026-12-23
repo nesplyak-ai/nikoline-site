@@ -11,7 +11,7 @@
 
 const SHEET_ID = '1hKTGSTOJPVKN9W2rrJuLQpeLgaE6LnRciZmlDJVWfO8';
 function SS_() { return SpreadsheetApp.openById(SHEET_ID); }
-const PRODUCTS_SHEET = 'Товари', CLIENTS_SHEET = 'Клієнти', ORDERS_SHEET = 'Замовлення', SLIDES_SHEET = 'Слайди';
+const PRODUCTS_SHEET = 'Товари', CLIENTS_SHEET = 'Клієнти', ORDERS_SHEET = 'Замовлення', SLIDES_SHEET = 'Слайди', TEXTS_SHEET = 'Тексти';
 const IMG_FOLDER = 'NikoLine сайт — картинки';
 
 function out_(e, data) {
@@ -73,7 +73,7 @@ function doGet(e) {
     const b = raw[i + 1];
     return [r[0], r[1], r[2], r[3], r[4], r[5], b[6] === true, b[7] !== false, pc >= 0 ? r[pc] : ''];
   }).filter(r => r[2]);
-  return out_(e, { rows: rows, slides: slides_(), client: client ? { login: client.login, name: client.name, cat: client.cat, admin: isAdmin_(client) } : null });
+  return out_(e, { rows: rows, slides: slides_(), texts: texts_(), client: client ? { login: client.login, name: client.name, cat: client.cat, admin: isAdmin_(client) } : null });
 }
 
 function isAdmin_(c) { return !!c && /^(адмін|admin)$/i.test(String(c.cat).trim()); }
@@ -88,6 +88,14 @@ function slides_() {
 
 // column 2 «Стиль»: JSON with the slide's look (button colours/scale, logo position, caption backing/size)
 function st_(v) { try { const o = JSON.parse(String(v || '{}')); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+
+// аркуш «Тексти»: правки текстів сайту з панелі. { сторінка: { ключ: новий текст } }, сторінка «*» = спільні частини
+function texts_() {
+  const sh = SS_().getSheetByName(TEXTS_SHEET), o = {};
+  if (!sh || sh.getLastRow() < 2) return o;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 3).getDisplayValues().forEach(r => { if (r[0] && r[1]) (o[r[0]] = o[r[0]] || {})[r[1]] = r[2]; });
+  return o;
+}
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -114,6 +122,23 @@ function admin_(d) {
     return json_({ ok: true, count: rows.length - 1 });
   }
   if (d.action === 'getSlides') return json_({ ok: true, slides: slides_() });
+  if (d.action === 'getTexts') return json_({ ok: true, texts: texts_() });
+  if (d.action === 'saveTexts') {
+    if (!d.texts || typeof d.texts !== 'object') return json_({ ok: false, error: 'Немає текстів' });
+    // апостроф на початку: таблиця зберігає рядок як текст («+38…», «20+», «=…» не стають числом чи формулою)
+    const rows = [], q = s => "'" + String(s == null ? '' : s).slice(0, 5000);
+    Object.keys(d.texts).forEach(p => Object.keys(d.texts[p] || {}).forEach(k => rows.push([q(p), q(k), q(d.texts[p][k])])));
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try {
+      const ss = SS_(), sh = ss.getSheetByName(TEXTS_SHEET) || ss.insertSheet(TEXTS_SHEET), old = sh.getLastRow();
+      sh.getRange(1, 1, 1, 3).setValues([['Сторінка (* = спільне)', 'Було на сайті (не змінювати)', 'Стало']]);
+      sh.setFrozenRows(1);
+      if (rows.length) sh.getRange(2, 1, rows.length, 3).setValues(rows);
+      if (old > rows.length + 1) sh.getRange(rows.length + 2, 1, old - rows.length - 1, 3).clearContent();
+      SpreadsheetApp.flush();
+    } finally { lock.releaseLock(); }
+    return json_({ ok: true, count: rows.length, texts: texts_() });
+  }
   if (d.action === 'getProducts') {
     const sh = SS_().getSheetByName(PRODUCTS_SHEET);
     const v = sh.getDataRange().getValues();

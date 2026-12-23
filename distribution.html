@@ -97,14 +97,15 @@
 <div class="col"><b>Сайт</b><a href="index.html#brands">Бренди</a><a href="catalog.html">Продукція</a><a href="about.html">Про компанію</a><a href="distribution.html">Дистрибуція</a><a href="index.html#contacts">Контакти</a></div>
 </div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
 <script src="js/data.js?v=1799300000"></script>
-<script src="js/config.js?v=1799200000"></script>
-<script src="js/cart.js?v=1799300000"></script>
-<script src="js/why.js?v=1799040000"></script>
+<script src="js/config.js?v=1799400000"></script>
+<script src="js/why.js?v=1799400000"></script>
+<script src="js/texts.js?v=1799400000"></script>
+<script src="js/cart.js?v=1799400000"></script>
 <script>
 document.querySelectorAll('[data-fmt]').forEach(a => a.addEventListener('click', () => { document.querySelectorAll('#req [name=fmt]').forEach(r => { r.checked = r.value === a.dataset.fmt; }); }));
 { const i = +new URLSearchParams(location.search).get('fmt'), r = document.querySelectorAll('#req [name=fmt]')[i - 1]; if (r) r.checked = true; }
 document.getElementById('fbForm').onsubmit = e => { e.preventDefault(); const f = e.target, o = document.getElementById('fbOk'); o.textContent = ''; if (!NLvalid(f)) return; NLsend({ type: 'feedback', name: f.n.value.trim(), phone: f.p.value.trim(), note: 'Email: ' + f.e.value.trim() + '\n' + (f.fmt.value ? 'Формат: ' + f.fmt.value + '\n' : '') + 'Дистрибуція: ' + f.m.value.trim(), page: location.href }).then(ok => { if (ok === false) { o.textContent = 'Не вдалося надіслати. Зателефонуйте нам, будь ласка.'; return; } f.reset(); o.textContent = ok ? 'Дякуємо! Менеджер зв\'яжеться з вами.' : 'Дякуємо! Надсилання ще не підключене, це демонстрація.'; }); };
 </script>
-<script src="js/reveal.js?v=1799050000"></script>
+<script src="js/reveal.js?v=1799400000"></script>
 </body>
 </html>

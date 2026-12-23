@@ -30,6 +30,15 @@ NL.useSlides = list => { if (Array.isArray(list) && list.length) NL.slides = lis
   NL.useSlides(SLIDES);
   try { const c = JSON.parse(localStorage.getItem(NL_CACHE) || 'null'); if (c) { NL.useRows(c.rows || []); NL.useSlides(c.slides); } } catch (e) {}
 }
+// правки текстів з панелі (js/texts.js): збережена копія з минулого візиту, свіжі приходять разом із товарами
+const NL_TEXTS = 'nl-texts-v1';
+try { NL.texts = JSON.parse(localStorage.getItem(NL_TEXTS) || 'null') || {}; } catch (e) { NL.texts = {}; }
+NL.useTexts = t => {
+  if (!t || typeof t !== 'object') return;
+  NL.texts = t;
+  try { localStorage.setItem(NL_TEXTS, JSON.stringify(t)); } catch (e) {}
+  if (window.NLtext) NLtext.live();
+};
 // відповідь Apps Script
 window.NLapi = res => {
   try {
@@ -37,6 +46,7 @@ window.NLapi = res => {
     NL.useRows(res.rows || []);
     NL.client = res.client || null;
     NL.useSlides(res.slides);
+    NL.useTexts(res.texts);
     // ціни клієнтів у копію не потрапляють: її пишемо лише для гостей
     if (!NL.auth) try { localStorage.setItem(NL_CACHE, JSON.stringify({ rows: res.rows, slides: res.slides })); } catch (e) {}
     const detail = { products: was[0] !== JSON.stringify(NL.products), slides: was[1] !== JSON.stringify(NL.slides), client: had };

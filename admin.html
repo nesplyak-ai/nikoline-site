@@ -85,13 +85,24 @@ body{background:#F4F5F8}
 .qpr .qmore .img{display:flex;gap:8px}.qpr .qmore .img input{flex:1}.qpr .qmore .qbig{width:120px;height:120px;object-fit:contain;background:#fff;grid-row:1;grid-column:3}
 @media(max-width:760px){.qpr .qnm{flex-basis:100%}.qpr .qac{margin-left:0}.qpr .qmore{margin-left:0;grid-template-columns:1fr}.qpr .qmore .qbig{grid-column:auto;grid-row:auto}.pbar .srch{width:100%}}
 @media(max-width:760px){.sl{grid-template-columns:1fr}.fs,.grp{grid-template-columns:1fr}.pvc{position:static}}
+.tx{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:24px;align-items:start;margin-bottom:40px}
+.tg{background:#fff;margin:0 0 14px;padding:4px 16px 10px}.tg h3{font-size:16px;margin:10px 0 6px}
+.tf{padding:8px 0 8px 10px;border-left:3px solid transparent;margin-left:-10px}.tf+.tf{border-top:1px solid var(--line)}.tf.ch{border-left-color:#F5B800}.tf:focus-within{border-left-color:var(--blue)}
+.tf label{display:block}.tf label>span{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}.tf label i{font-style:normal}.tf label b{color:var(--ink)}
+.tf textarea{display:block;width:100%;box-sizing:border-box;border:0;background:#F4F5F8;padding:8px 10px;font:inherit;font-size:15px;line-height:1.4;color:var(--ink);resize:none;overflow:hidden}
+.tf .was,.tl{margin:6px 0 0;font-size:12px;color:var(--mute)}
+.tpv{position:sticky;top:80px}.tpb{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.tpb .pvm{margin:0;width:220px}
+.tpf{position:relative;overflow:hidden;height:calc(100vh - 190px);min-height:360px;background:#E3E9F4}.tpf iframe{position:absolute;top:0;border:0;transform-origin:0 0;background:#fff}
+@media(max-width:900px){.tx{grid-template-columns:1fr}.tpv{display:none}}
 </style>
 </head>
 <body>
 <header class="ah"><div class="wrap"><img src="img/l/nikoline.svg" alt="NikoLine"><b>Панель керування</b><span class="sp"><a href="index.html" target="_blank">Відкрити сайт ↗</a><button type="button" id="out" hidden>Вийти</button></span></div></header>
 <main class="wrap" id="app"><p class="note" style="margin-top:28px">Завантаження…</p></main>
 <script src="js/data.js?v=1799300000"></script>
-<script src="js/config.js?v=1799200000"></script>
+<script src="js/config.js?v=1799400000"></script>
+<script src="js/why.js?v=1799400000"></script>
+<script src="js/texts.js?v=1799400000" data-lib></script>
 <script>
 {
 const app = document.getElementById('app'), SHEET = 'https://docs.google.com/spreadsheets/d/' + NL_CFG.sheet + '/edit';
@@ -163,7 +174,7 @@ const card = (x, i) => { const b = brandOf(x), bg = x.bg || b.bg || '#4A6CB0', f
 const draw = () => { const L = document.getElementById('list'); L.classList.toggle('ph', PM === 'ph'); L.innerHTML = S.map(card).join('') || '<p class="note">Слайдів ще немає. Додайте перший.</p>'; };
 
 // sections of the shared site panel: one per page; add new ones here
-const SECTIONS = [{ id: 'slides', t: 'Головна: слайди', f: () => slidesView() }, { id: 'products', t: 'Продукція: каталог', f: () => productsView() }];
+const SECTIONS = [{ id: 'slides', t: 'Головна: слайди', f: () => slidesView() }, { id: 'products', t: 'Продукція: каталог', f: () => productsView() }, { id: 'texts', t: 'Тексти: усі сторінки', f: () => textsView() }];
 let dirty = false;
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 const shell = () => {
@@ -317,6 +328,108 @@ const productsView = () => {
     api({ action: 'saveProducts', head: P.head, rows }).then(x => { b.disabled = false; b.textContent = 'Зберегти зміни';
       if (x.ok) { dirty = false; document.getElementById('pdirty').hidden = true; toast('Збережено: ' + x.count + ' товарів. Сайт уже оновлено.'); }
       else toast(x.error === 'Невідома дія' ? 'Потрібно оновити скрипт Google (нова версія)' : (x.error || 'Помилка')); })
+      .catch(() => { b.disabled = false; b.textContent = 'Зберегти зміни'; toast('Немає зв’язку із сервером'); }); };
+};
+
+// ===== Тексти: усі сторінки (аркуш «Тексти», js/texts.js) =====
+// TX.pages: phrases found in each page's HTML; TX.map: edits { page: { key: text } }, page «*» = shared parts
+const PAGES = [['index', 'Головна'], ['about', 'Про компанію'], ['distribution', 'Дистрибуція'], ['catalog', 'Каталог'], ['vip', 'VIP'], ['khrustyk', 'Хрустик'], ['hrustunchyk', 'Хрустунчик'], ['topchyk', 'Топчик'], ['dobryi-melnyk', 'Добрий Мельник'], ['nikolini', 'Nikolini'], ['torhlib', 'Торговицький хліб']];
+const pageT = id => id === '*' ? 'Спільне' : (PAGES.find(p => p[0] === id) || [, id])[1];
+// «Головні цифри»: the same fact is written in several places, so all of them are shown side by side
+const FACTS = [['Власний автопарк', /машин|автопарк/i], ['Років на ринку', /рок(ів|и)(?![а-яіїєґ])/i], ['Кількість брендів', /бренд(ів|и)(?![а-яіїєґ])/i], ['Позицій у каталозі', /позиці[йї]/i], ['Виробничі площі', /м²/i], ['Працівники', /працівник/i], ['Області доставки', /областей/i], ['Форми макаронів', /форм(и|а)? (паст|макарон)/i]];
+const NUMW = /\d|(^|[^а-яіїєґ])(два|дві|три|чотири|п.ять|шість|сім|вісім|дев.ять|десять)(?![а-яіїєґ])/i;
+let TX = null, TP = 'facts', TQ = '', TPH = false, tOn = null;
+const tHas = u => !!(TX.map[u.s || u.p] && Object.prototype.hasOwnProperty.call(TX.map[u.s || u.p], u.k));
+const tVal = u => tHas(u) ? TX.map[u.s || u.p][u.k] : u.o;
+const tSet = (u, v) => { const p = u.s || u.p; if (NLtext.norm(v) === u.o) { if (TX.map[p]) { delete TX.map[p][u.k]; if (!Object.keys(TX.map[p]).length) delete TX.map[p]; } } else (TX.map[p] = TX.map[p] || {})[u.k] = v; };
+const tUnits = () => [...TX.shared, ...PAGES.flatMap(p => TX.pages[p[0]])];
+const tLabel = u => u.tel ? 'Телефон (змінює і номер для дзвінка, Viber)' : /\bsr\b/.test(u.c) ? 'Прихований текст для Google' : /^h[1-3]$/.test(u.tag) ? 'Заголовок' : /btn|lnk|fm-go/.test(u.c) ? 'Кнопка' : u.k.includes(' | ') ? 'Число' : /kick/.test(u.c) ? 'Рубрика' : u.tag === 'p' ? 'Текст' : u.tag === 'li' ? 'Пункт' : 'Підпис';
+const loadTexts = async () => {
+  const pages = {}, shared = new Map();
+  await Promise.all(PAGES.map(async ([id]) => {
+    const r = await fetch(id + '.html', { cache: 'no-cache' }); if (!r.ok) throw new Error(id);
+    const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+    doc.querySelectorAll('[data-why]').forEach(el => { el.innerHTML = NL.whyHtml; });
+    let n = 0; const names = new Map();
+    pages[id] = NLtext.scan(doc).map(u => {
+      const el = u.el, box = el.closest('header,footer,[data-why],section') || el.parentElement;
+      if (!names.has(box)) { const h = [...box.querySelectorAll('h1,h2')].find(x => x.dataset.nt) || box.querySelector('.kick,h3,b'); n++; names.set(box, h ? NLtext.norm(h.textContent) : 'Блок ' + n); }
+      const sec = !u.s ? names.get(box) : u.tel ? 'Телефон' : box.matches('footer') ? 'Низ сайту (футер)' : box.matches('[data-why]') ? 'Переваги «Чому NikoLine» (на Головній, Про компанію, Дистрибуції)' : box.matches('.hd') ? 'Меню' : 'Верх сторінок брендів';
+      return { s: u.s, p: id, k: u.k, o: u.o, tel: u.tel, tag: el.tagName.toLowerCase(), c: el.className, sec };
+    });
+  }));
+  PAGES.forEach(([id]) => { pages[id].filter(u => u.s).forEach(u => { if (!shared.has(u.k)) shared.set(u.k, u); }); pages[id] = pages[id].filter(u => !u.s); });
+  const order = ['Телефон', 'Переваги', 'Меню', 'Низ', 'Верх'], rank = u => order.findIndex(o => u.sec.startsWith(o));
+  return { pages, shared: [...shared.values()].sort((a, b) => rank(a) - rank(b)) };
+};
+const tField = (u, where) => { const i = TX.all.indexOf(u), ch = tHas(u);
+  const near = u.k.includes(' | ') ? u.k.split(' | ')[1].replace(u.o, '').trim() : '';
+  return `<div class="tf${ch ? ' ch' : ''}" data-t="${i}"><label><span>${where ? `<b>${esc(pageT(u.s || u.p))}</b> · ` : ''}${tLabel(u)}${near ? ` <i>біля «${esc(near.length > 44 ? near.slice(0, 44) + '…' : near)}»</i>` : ''}</span><textarea rows="1" spellcheck="true">${esc(tVal(u))}</textarea></label><p class="was"${ch ? '' : ' hidden'}>Було: ${esc(u.o)} <button type="button" class="rs" data-tback>Повернути</button></p></div>`; };
+const tGroups = () => {
+  const q = TQ.trim().toLowerCase();
+  if (q) return PAGES.map(p => p[0]).concat('*').map(id => [pageT(id), (id === '*' ? TX.shared : TX.pages[id]).filter(u => (tVal(u) + ' ' + u.k).toLowerCase().includes(q))]).filter(g => g[1].length);
+  if (TP === 'facts') return FACTS.map(([t, re]) => [t, tUnits().filter(u => re.test(u.k) && NUMW.test(u.o) && !/^0\d$/.test(u.o))]).filter(g => g[1].length);
+  const by = new Map(); (TP === '*' ? TX.shared : TX.pages[TP]).forEach(u => { if (!by.has(u.sec)) by.set(u.sec, []); by.get(u.sec).push(u); });
+  return [...by];
+};
+const tGrow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
+const tDraw = () => {
+  document.getElementById('tchips').innerHTML = [['facts', 'Головні цифри']].concat(PAGES, [['*', 'Спільне: телефон, переваги, меню']]).map(([id, t]) => { const n = id === 'facts' ? 0 : Object.keys(TX.map[id] || {}).length; return `<button type="button" data-tp="${id}"${TP === id && !TQ ? ' class="on"' : ''}>${esc(t)}${n ? ` <i title="Змінено">${n}</i>` : ''}</button>`; }).join('');
+  const many = !!TQ.trim() || TP === 'facts', L = document.getElementById('tlist');
+  // edits whose original phrase is no longer on the page
+  const lost = many ? [] : Object.keys(TX.map[TP] || {}).filter(k => !(TP === '*' ? TX.shared : TX.pages[TP]).some(u => u.k === k));
+  L.innerHTML = (tGroups().map(([t, us]) => `<section class="tg"><h3>${esc(t)}</h3>${us.map(u => tField(u, many)).join('')}</section>`).join('') || '<p class="note">Нічого не знайдено.</p>')
+    + (lost.length ? `<section class="tg"><h3>Правки, для яких уже немає місця на сторінці</h3>${lost.map(k => `<p class="note tl">${esc(k.split(' | ')[0])} → ${esc(TX.map[TP][k])} <button type="button" class="rs" data-tlost="${esc(k)}">Прибрати</button></p>`).join('')}</section>` : '');
+  L.querySelectorAll('textarea').forEach(tGrow);
+};
+const textsView = () => {
+  document.getElementById('sec').innerHTML = `<div class="bar pbar"><button class="btn" id="tsave" disabled>Зберегти зміни</button><input class="srch" id="tq" type="search" placeholder="Знайти на всіх сторінках"><span class="dirty" id="tdirty" hidden>Є незбережені зміни</span></div>
+  <div class="chips" id="tchips"></div><p class="err" id="terr"></p>
+  <div class="tx"><div id="tlist"><p class="note">Читаю сторінки…</p></div>
+  <div class="tpv"><div class="tpb"><b id="tpn"></b><span class="pvm"><button type="button" data-tph="" class="on">Комп’ютер</button><button type="button" data-tph="1">Телефон</button></span></div><div class="tpf" id="tpf"><iframe id="tfr" title="Перегляд сторінки"></iframe></div><p class="note">Натисніть на текст у перегляді, і відкриється його поле.</p></div></div>`;
+  const $ = id => document.getElementById(id), L = $('tlist'), fr = $('tfr'), box = $('tpf');
+  let cur = '', ready = false, want = null;
+  const mark = () => { dirty = true; $('tdirty').hidden = false; };
+  const win = () => ready && fr.contentWindow && fr.contentWindow.NLtext;
+  const size = () => { const w = TPH ? 390 : 1366, k = Math.min(1, box.clientWidth / w); fr.style.width = w + 'px'; fr.style.height = box.clientHeight / k + 'px'; fr.style.transform = `scale(${k})`; fr.style.left = Math.max(0, (box.clientWidth - w * k) / 2) + 'px'; };
+  const open = id => { if (cur === id || !box.clientWidth) return; cur = id; ready = false; $('tpn').textContent = pageT(id); fr.src = id + '.html?nt-edit=1'; size(); };
+  const showU = (u, scroll) => { tOn = u; const p = u.s && cur && TX.on[cur].has(u.k) ? cur : u.p; if (p !== cur) { want = u; open(p); return; } const w = win(); if (w) w.show(u.s, u.k, scroll); else want = u; };
+  fr.onload = () => { const w = fr.contentWindow.NLtext; if (!w || !TX) return; ready = true; w.apply(TX.map);
+    w.onpick = x => { const u = TX.all.find(a => a.s === x.s && a.k === x.k && (a.s || a.p === cur)); if (!u) return;
+      let f = L.querySelector(`[data-t="${TX.all.indexOf(u)}"]`);
+      if (!f) { TQ = $('tq').value = ''; TP = u.s ? '*' : u.p; tDraw(); f = L.querySelector(`[data-t="${TX.all.indexOf(u)}"]`); }
+      if (f) { f.scrollIntoView({ block: 'center' }); f.querySelector('textarea').focus({ preventScroll: true }); } };
+    if (want) { const u = want; want = null; setTimeout(() => showU(u, true), 300); } };
+  window.onresize = () => { if ($('tpf')) { size(); } };
+  Promise.all([loadTexts(), api({ action: 'getTexts' }).catch(() => ({ ok: false, error: 'Немає зв’язку із сервером. Оновіть сторінку.' }))]).then(([t, r]) => {
+    if (!$('tlist')) return;
+    t.map = r.ok ? JSON.parse(JSON.stringify(r.texts || {})) : {}; t.on = {};
+    TX = t; TX.all = tUnits(); PAGES.forEach(([id]) => { TX.on[id] = new Set(TX.shared.filter(u => u.tel || (/^Верх/.test(u.sec) ? 0 : /^Переваги/.test(u.sec) ? ['index', 'about', 'distribution'].includes(id) : ['index', 'about', 'distribution', 'catalog'].includes(id))).map(u => u.k)); });
+    if (r.ok) $('tsave').disabled = false;
+    else $('terr').textContent = r.error === 'Невідома дія' ? 'Зберігати тексти ще не можна: потрібно оновити скрипт Google (нова версія). Переглядати вже можна.' : r.error || 'Помилка';
+    tDraw(); open(TP === 'facts' ? 'about' : TP === '*' ? 'index' : TP);
+  }).catch(() => { if ($('tlist')) $('tlist').innerHTML = '<p class="err">Не вдалося прочитати сторінки сайту. Оновіть сторінку.</p>'; });
+  $('tq').oninput = e => { TQ = e.target.value; if (TX) tDraw(); };
+  $('tchips').onclick = e => { const b = e.target.closest('[data-tp]'); if (!b) return; TP = b.dataset.tp; TQ = $('tq').value = ''; tDraw(); if (TX.pages[TP]) open(TP); };
+  document.querySelector('.tpv .pvm').onclick = e => { const b = e.target.closest('button'); if (!b) return; TPH = !!b.dataset.tph; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); size(); };
+  const upd = (f, u) => { const ch = tHas(u); f.classList.toggle('ch', ch); f.querySelector('.was').hidden = !ch; const w = win(); if (w) w.apply(TX.map); };
+  L.addEventListener('input', e => { const f = e.target.closest('.tf'); if (!f) return; const u = TX.all[f.dataset.t]; tSet(u, e.target.value); tGrow(e.target); mark(); upd(f, u); });
+  L.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('textarea')) e.preventDefault(); });
+  L.addEventListener('focusin', e => { const f = e.target.closest('.tf'); if (f && e.target.matches('textarea')) showU(TX.all[f.dataset.t], true); });
+  L.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if ('tback' in b.dataset) { const f = b.closest('.tf'), u = TX.all[f.dataset.t], a = f.querySelector('textarea'); tSet(u, u.o); a.value = u.o; tGrow(a); mark(); upd(f, u); }
+    if ('tlost' in b.dataset) { delete TX.map[TP][b.dataset.tlost]; mark(); tDraw(); } });
+  $('tsave').onclick = () => { const b = $('tsave');
+    const t = TX.shared.find(u => u.tel); if (t && tHas(t) && NLtext.digits(tVal(t)).length !== 12) { toast('Телефон має бути повним: +38 і ще 10 цифр'); return; }
+    b.disabled = true; b.textContent = 'Зберігаю…';
+    const clean = {}; Object.entries(TX.map).forEach(([p, m]) => Object.entries(m).forEach(([k, v]) => { (clean[p] = clean[p] || {})[k] = NLtext.norm(v); }));
+    const sent = JSON.stringify(TX.map);
+    api({ action: 'saveTexts', texts: clean }).then(r => { b.disabled = false; b.textContent = 'Зберегти зміни';
+      if (!r.ok) { toast(r.error === 'Невідома дія' ? 'Потрібно оновити скрипт Google (нова версія)' : r.error || 'Помилка'); return; }
+      NL.useTexts(clean);
+      if (sent === JSON.stringify(TX.map)) { dirty = false; $('tdirty').hidden = true; }
+      if (!TQ) $('tchips').querySelectorAll('[data-tp]').forEach(x => { const n = Object.keys(TX.map[x.dataset.tp] || {}).length, i = x.querySelector('i'); if (i) i.remove(); if (n) x.insertAdjacentHTML('beforeend', ` <i title="Змінено">${n}</i>`); });
+      toast('Збережено. Сайт уже оновлено.'); })
       .catch(() => { b.disabled = false; b.textContent = 'Зберегти зміни'; toast('Немає зв’язку із сервером'); }); };
 };
 

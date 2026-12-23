@@ -73,8 +73,9 @@
 <div class="col"><b>Сайт</b><a href="index.html#brands">Бренди</a><a href="catalog.html">Продукція</a><a href="about.html">Про компанію</a><a href="distribution.html">Дистрибуція</a><a href="index.html#contacts">Контакти</a></div>
 </div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
 <script src="js/data.js?v=1799300000"></script>
-<script src="js/config.js?v=1799200000"></script>
-<script src="js/cart.js?v=1799300000"></script>
+<script src="js/config.js?v=1799400000"></script>
+<script src="js/texts.js?v=1799400000"></script>
+<script src="js/cart.js?v=1799400000"></script>
 <script>
 {
 let b = 'all', q = '';
@@ -97,7 +98,7 @@ const draw = () => {
   list.innerHTML = brands.map(x => {
     const rows = NL.products.filter(p => p.brand === x.id && found(p, s));
     n += rows.length;
-    if (!rows.length) return s.length ? '' : `<div class="gh g-${x.id}" style="background:${GH[x.id] || x.bg};color:${x.fg}"><img src="img/l/gh-${x.id}.webp" alt="${x.name}"></div><p class="soon">Асортимент скоро з'явиться в каталозі. Уточнюйте в менеджера: <a class="lnk" href="tel:+380969457955">+38 (096) 945 79 55</a></p>`;
+    if (!rows.length) return s.length ? '' : `<div class="gh g-${x.id}" style="background:${GH[x.id] || x.bg};color:${x.fg}"><img src="img/l/gh-${x.id}.webp" alt="${x.name}"></div><p class="soon">Асортимент скоро з'явиться в каталозі. Уточнюйте в менеджера: <a class="lnk" href="tel:+${NL.phone ? NL.phone.tel : '380969457955'}">${NL.phone ? NL.phone.text.replace(/[<>&]/g, '') : '+38 (096) 945 79 55'}</a></p>`;
     return `<div class="gh g-${x.id}" style="background:${GH[x.id] || x.bg};color:${x.fg}"><img src="img/l/gh-${x.id}.webp" alt="${x.name}"></div><div class="grid">${rows.map(NLcard).join('')}</div>`;
   }).join('') || '<p class="empty">Нічого не знайдено.</p>';
   document.getElementById('cnt').textContent = n + ' ' + plural(n);
@@ -109,6 +110,6 @@ draw();
 document.addEventListener('nl:data', e => { if (e.detail.products) draw(); });
 }
 </script>
-<script src="js/reveal.js?v=1799050000"></script>
+<script src="js/reveal.js?v=1799400000"></script>
 </body>
 </html>
