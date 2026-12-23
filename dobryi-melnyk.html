@@ -15,6 +15,11 @@ body{background:#F6EACB;color:#7A1A12}
 /* heading and text stay in the sky above the windmills, the button sits at the bottom on the field.
    The whole picture is shown on wide monitors; it is only cut (from below) when the window is too low for it */
 .kban>img{max-height:max(520px,calc(100vh - 84px));object-position:50% 0}
+/* windmills: drawn over the picture (which has none of the sails), the sails turn slowly */
+.mills{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1493/640;pointer-events:none}
+.mw{animation:mw var(--t) linear infinite}@keyframes mw{to{transform:rotate(360deg)}}
+@media(max-width:800px){.mills{width:220.08vw;left:-109.27vw}}
+@media(prefers-reduced-motion:reduce){.mw{animation:none}}
 /* live layers of the same size and crop as the picture: clouds drift, the miller winks */
 .kban>.wink,.kban>.cl{position:absolute;left:0;top:0;pointer-events:none}
 .kban>.cl{animation:cl 13s ease-in-out infinite alternate;--d:2.6%}.kban>.cl2{animation-duration:17s;--d:2%}.kban>.cl3{animation-duration:21s;--d:2.4%}
@@ -66,7 +71,10 @@ body{background:#F6EACB;color:#7A1A12}
 </div></header>
 <main class="k">
 <section class="kban">
-<img src="img/ph/brand-mel.webp?v=3" width="1493" height="640" alt="Добрий Мельник у вишиванці та солом'яному брилі серед пшеничного поля з млинами" fetchpriority="high">
+<img src="img/ph/brand-mel.webp?v=4" width="1493" height="640" alt="Добрий Мельник у вишиванці та солом'яному брилі серед пшеничного поля з млинами" fetchpriority="high">
+<svg class="mills" viewBox="0 0 1493 640" aria-hidden="true"><defs><linearGradient id="mlA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E8962F"/><stop offset="1" stop-color="#F6A63A"/></linearGradient><linearGradient id="mlB" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C96E12"/><stop offset=".45" stop-color="#F09A28"/><stop offset="1" stop-color="#D67A17"/></linearGradient><linearGradient id="mlC" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8E3F16"/><stop offset="1" stop-color="#B4531F"/></linearGradient>
+<g id="mlT" stroke="#4A1D10" stroke-width="5" stroke-linejoin="round"><path d="M-90 40L-136 285L-66 293L-52 28Z" fill="url(#mlA)"/><path d="M-52 28L-66 293H66L48 28Z" fill="url(#mlB)" stroke="none"/><path d="M48 28L66 293L136 284L88 34Z" fill="url(#mlC)"/><path d="M-66 293H66M-52 28L-66 293M48 28L66 293" fill="none" stroke-width="3"/><path d="M0-80L-96 42Q-58 28-26 29H26Q60 29 96 36Z" fill="#D11F26"/><path d="M0-80L26 29Q60 29 96 36Z" fill="#A8161D" stroke="none"/><path d="M-18 162V130Q-18 114-2 114T15 130V162ZM-2 114V162M-18 138H15" fill="#F2A23A" stroke-width="4"/></g>
+<g id="mlW" fill="none" stroke="#3B1810" stroke-linecap="round"><g transform="rotate(45)"><path d="M-32-62H52V-255H-32ZM-32-82H52M-32-106H52M-32-130H52M-32-154H52M-32-178H52M-32-202H52M-32-226H52" stroke-width="4.500"/><path d="M0 0V-264" stroke-width="10"/></g><g transform="rotate(135)"><path d="M-32-62H52V-255H-32ZM-32-82H52M-32-106H52M-32-130H52M-32-154H52M-32-178H52M-32-202H52M-32-226H52" stroke-width="4.500"/><path d="M0 0V-264" stroke-width="10"/></g><g transform="rotate(225)"><path d="M-32-62H52V-255H-32ZM-32-82H52M-32-106H52M-32-130H52M-32-154H52M-32-178H52M-32-202H52M-32-226H52" stroke-width="4.500"/><path d="M0 0V-264" stroke-width="10"/></g><g transform="rotate(315)"><path d="M-32-62H52V-255H-32ZM-32-82H52M-32-106H52M-32-130H52M-32-154H52M-32-178H52M-32-202H52M-32-226H52" stroke-width="4.500"/><path d="M0 0V-264" stroke-width="10"/></g></g></defs><g transform="translate(139.5 323.3) scale(0.1983)"><use href="#mlT"/><g class="mw" style="--t:26s"><use href="#mlW"/></g><circle r="17" fill="#F2B04A" stroke="#4A1D10" stroke-width="5"/></g><g transform="translate(734.4 342.3) scale(0.1653)"><use href="#mlT"/><g class="mw" style="--t:21s"><use href="#mlW"/></g><circle r="17" fill="#F2B04A" stroke="#4A1D10" stroke-width="5"/></g><g transform="translate(1366.7 340.5) scale(0.2662)"><use href="#mlT"/><g class="mw" style="--t:32s"><use href="#mlW"/></g><circle r="17" fill="#F2B04A" stroke="#4A1D10" stroke-width="5"/></g></svg>
 <img class="cl cl1" src="img/ph/mel-cloud-1.webp" width="1493" height="640" alt="">
 <img class="cl cl2" src="img/ph/mel-cloud-2.webp" width="1493" height="640" alt="">
 <img class="cl cl3" src="img/ph/mel-cloud-3.webp" width="1493" height="640" alt="">
