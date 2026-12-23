@@ -97,7 +97,8 @@ document.querySelectorAll('#fbForm,#orderForm').forEach(form => {
 // ---- вхід клієнта ----
 {
   const ic = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
-  document.querySelectorAll('[data-cart]').forEach(cb => { if (cb.closest('aside')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'cartbtn userbtn' + (NL.client ? ' in' : ''); b.dataset.user = ''; b.title = NL.client ? (NL.client.name || NL.client.login) : 'Вхід для клієнтів'; b.setAttribute('aria-label', b.title); b.innerHTML = ic; cb.before(b); });
+  // on pages with the site header the button is already in the HTML (so the menu does not jump); elsewhere add it
+  document.querySelectorAll('[data-cart]').forEach(cb => { if (cb.closest('aside')) return; let b = cb.parentElement.querySelector('[data-user]'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'cartbtn userbtn'; b.dataset.user = ''; b.innerHTML = ic; cb.before(b); } b.classList.toggle('in', !!NL.client); b.title = NL.client ? (NL.client.name || NL.client.login) : 'Вхід для клієнтів'; b.setAttribute('aria-label', b.title); });
   document.body.insertAdjacentHTML('beforeend', `<div class="lgn-ov" id="lgOv" hidden><div class="lgn" role="dialog" aria-modal="true" aria-labelledby="lgH"><button class="x" type="button" data-lgx aria-label="Закрити">×</button>${NL.client
     ? `<h3 id="lgH">Ви увійшли</h3><p class="lgn-who"><b>${esc(NL.client.name || NL.client.login)}</b><br><span class="note">Категорія цін: ${esc(NL.client.cat)}</span></p><button class="btn" type="button" id="lgOut">Вийти</button>`
     : `<h3 id="lgH">Вхід для клієнтів</h3><p class="note">Увійдіть, щоб бачити ваші ціни. Логін і пароль видає менеджер.</p><form id="lgF"><input name="l" placeholder="Логін" autocomplete="username" required><input name="p" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn" type="submit">Увійти</button><p class="lgn-err" id="lgErr"></p></form>`}</div></div>`);
@@ -137,12 +138,8 @@ if (hd) {
 }
 const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 70) hd.classList.add('compact'); else if (c && y < 10) hd.classList.remove('compact'); };
 addEventListener('scroll', onS, { passive: true }); onS();
-// «Бренди» dropdown, same order as the home slider (NL.brands); the button itself leads nowhere, only the brands do
-document.querySelectorAll('.nav a[href$="#brands"]').forEach(a => {
-  const w = document.createElement('div'); w.className = 'dd';
-  a.replaceWith(w);
-  w.insertAdjacentHTML('beforeend', '<button type="button" class="dd-t" aria-expanded="false">Бренди<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="dd-m">' +
-    NL.brands.map(b => `<a href="${esc(b.page)}">${esc(b.name)}</a>`).join('') + '</div>');
+// «Бренди» dropdown: markup is in each page's HTML, same order as the home slider (NL.brands); the button itself leads nowhere, only the brands do
+document.querySelectorAll('.nav .dd').forEach(w => {
   const t = w.querySelector('.dd-t');
   const set = o => { w.classList.toggle('open', o); t.setAttribute('aria-expanded', o); };
   t.onclick = e => { e.stopPropagation(); set(!w.classList.contains('open')); };

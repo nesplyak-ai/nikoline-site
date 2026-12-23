@@ -12,7 +12,9 @@
   const ok = el => !el.closest(SKIP);
 
   // headings: wrap content so it can rise out of a clipped line
-  const heads = [...main.querySelectorAll('h1, h2')].filter(ok);
+  // whatever is on the first screen is already being read: leave it still, animate only what is below
+  const below = el => el.getBoundingClientRect().top > innerHeight * 0.92;
+  const heads = [...main.querySelectorAll('h1, h2')].filter(el => ok(el) && below(el));
   heads.forEach(h => {
     h.innerHTML = `<span class="rv-m"><span class="rv-in">${h.innerHTML}</span></span>`;
     h.classList.add('rv-h');
@@ -29,7 +31,8 @@
     for (let p = el.parentElement; p && p !== main; p = p.parentElement) if (set.has(p) || p.classList.contains('rv-h')) return false;
     return true;
   });
-  items.forEach(el => el.classList.add('rv'));
+  const later = items.filter(below);
+  later.forEach(el => el.classList.add('rv'));
 
   // count-up for big numbers (20+, 3500, 7 …); labels like 01 or MEGA stay as they are
   const count = b => {
@@ -59,5 +62,5 @@
       if (el.classList.contains('rv')) setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, d + 1200);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  [...heads, ...items].forEach(el => io.observe(el));
+  [...heads, ...later].forEach(el => io.observe(el));
 })();

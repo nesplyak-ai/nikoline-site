@@ -1,3 +1,10 @@
+/* fonts are served from our own site (no wait for Google Fonts); variable files, Cyrillic + Latin */
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url(f/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url(f/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:700 800;font-display:swap;src:url(f/montserrat-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:700 800;font-display:swap;src:url(f/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Rubik;font-style:normal;font-weight:500 900;font-display:swap;src:url(f/rubik-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:Rubik;font-style:normal;font-weight:500 900;font-display:swap;src:url(f/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{--blue:#4A6CB0;--blue2:#2E4C86;--ink:#1D2B4A;--mute:#5A6785;--line:#D3DBEA;--soft:#EEF2F8;--bg:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -40,7 +47,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .plate .lg{height:calc(10.2cqw * var(--ls,1));width:auto;max-width:min(92%,calc(62% * var(--ls,1)));object-fit:contain;object-position:left;transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .plate:hover .lg,.plate:hover .lgt{transform:scale(1.1)}
 /* two planes on hover: the logo jumps quickly, the picture drifts slowly by 5% */
-.plate .bgi{transition:transform 1.8s cubic-bezier(.25,.6,.3,1)}
+.plate .bgi{transition:transform 1.8s cubic-bezier(.25,.6,.3,1),opacity .45s ease}
 .plate:hover .bgi{transform:scale(1.05)}
 .plate .go{transform-origin:left bottom;transition:transform .3s cubic-bezier(.2,.7,.2,1),filter .3s}
 .plate .go:hover{transform:scale(1.08);filter:brightness(1.08)}
@@ -593,3 +600,7 @@ main.k{overflow-x:clip}
 /* advantages up to 1100px: bigger icon on the left, heading and text on the right, lower tiles; one column on phones */
 @media(max-width:1100px){.why-i{display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto 1fr;gap:4px 16px;padding:20px}.why-ic{grid-row:1/3;width:76px;height:76px;margin:0}.why-ic svg{width:52px;height:52px}.why-i b{align-self:end}}
 @media(max-width:720px){.why{grid-template-columns:1fr}.why-i{padding:16px}.why-i:nth-child(n){background:#fff}.why-i:nth-child(2n){background:var(--soft)}}
+/* loading without jerks: slide pictures fade in once loaded; pages cross-fade instead of flashing white */
+.bgi.wait{opacity:0}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(*){animation-duration:.18s}
