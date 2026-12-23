@@ -32,6 +32,8 @@ window.NL = {
     ['hrustunchyk','seeds','Насіння соняшника','90 г',20,'hq-khrustunchyk-90g'],
     ['hrustunchyk','seeds','Насіння соняшника, −20%','125 г',20,'hq-khrustunchyk-125g-20pct'],
     ['hrustunchyk','seeds','Насіння MEGA PACK','220 г',12,'hq-khrustunchyk-mega-220g',1],
+    ['topchyk','snacks','Сухарики телятина BBQ','100 г','','top-bbq-100g'],
+    ['topchyk','snacks','Сухарики краб','100 г','','top-krab-100g'],
     ['topchyk','snacks','Сухарики сметана й зелень','110 г',8,'hq-topchyk-smetana-zelen-110g',1],
     ['topchyk','snacks','Сухарики холодець і хрін','110 г',8,'hq-topchyk-kholodets-khrin-110g'],
     ['topchyk','snacks','Сухарики шинка й сир','110 г',12,'topchyk-shynka-syr-110g'],
