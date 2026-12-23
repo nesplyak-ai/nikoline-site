@@ -12,15 +12,15 @@ const draw = () => {
   const ids = Object.keys(cart), box = document.getElementById('cartItems');
   box.innerHTML = ids.length ? ids.map(id => {
     const p = NL.products.find(x => x.id === id); if (!p) return '';
-    return `<div class="ci"><img src="${p.img}" alt=""><div><b>${esc(NL.brand(p.brand).name)}</b> · ${esc(p.name)}, ${esc(p.w)}<br><span class="note">${cart[id]} бл.${p.block ? ' × ' + p.block + ' шт.' : ''}${p.price ? ' · ' + esc(p.price) + ' грн / бл.' : ''}</span></div><button class="rm" data-rm="${id}">Прибрати</button></div>`;
+    return `<div class="ci"><img src="${p.img}" alt=""><div><b>${esc(NL.brand(p.brand).name)}</b> · ${esc(p.name)}, ${esc(p.w)}<br><span class="note">${p.block ? 'у блоці ' + p.block + ' шт.' : ''}${p.price ? (p.block ? ' · ' : '') + esc(p.price) + ' грн / бл.' : ''}</span><div class="cq"><button type="button" data-cq="-1" data-id="${id}" aria-label="Менше">−</button><input value="${cart[id]}" inputmode="numeric" data-cn="${id}" aria-label="Кількість блоків"><button type="button" data-cq="1" data-id="${id}" aria-label="Більше">+</button><span>бл.</span></div></div><button class="rm" data-rm="${id}">Прибрати</button></div>`;
   }).join('') : '<p class="empty">Поки порожньо. Додайте продукцію з каталогу.</p>';
   document.getElementById('orderForm').hidden = !ids.length;
   badge();
 };
-// перевірка форм: усі поля з required, помилка показується під полем
+// перевірка форм: порожніми можуть бути лише поля без required; помилка показується під полем
 const fieldError = el => {
   const v = el.value.trim();
-  if (!v) return 'Заповніть це поле';
+  if (!v) return el.required ? 'Заповніть це поле' : '';
   if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v)) return 'Вкажіть правильний email, наприклад name@gmail.com';
   if (el.type === 'tel' && (!/^[\d\s()+.-]+$/.test(v) || v.replace(/\D/g, '').length < 10)) return 'Вкажіть повний номер, наприклад 096 123 45 67';
   return '';
@@ -34,9 +34,9 @@ const showFieldError = el => {
   return !msg;
 };
 window.NLvalid = form => {
-  const bad = [...form.querySelectorAll('.rq [required]')].filter(el => !showFieldError(el));
-  if (bad.length) bad[0].focus();
-  return !bad.length;
+  const bad = [...form.querySelectorAll('.rq input,.rq textarea')].filter(el => !showFieldError(el));
+  if (bad.length) { bad[0].focus(); return false; }
+  return !form.nlCap || form.nlCap();
 };
 document.addEventListener('input', e => { if (e.target.matches('.rq [aria-invalid="true"]')) showFieldError(e.target); });
 window.NLcart = {
@@ -48,30 +48,51 @@ document.body.insertAdjacentHTML('beforeend', `<div class="ov" data-close></div>
 <header><h3>Ваше замовлення</h3><button class="x" data-close aria-label="Закрити">×</button></header>
 <div class="body"><div id="cartItems"></div>
 <form id="orderForm" class="of" novalidate><p class="note">Ціни та наявність менеджер підтвердить у відповідь на заявку.</p>
-<label class="rq"><input id="oName" autocomplete="name" placeholder=" " required><span>Ім'я <i>*</i></span></label><label class="rq"><input id="oCompany" autocomplete="organization" placeholder=" " required><span>Компанія <i>*</i></span></label><label class="rq"><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><span>Телефон <i>*</i></span></label><label class="rq"><input id="oEmail" type="email" inputmode="email" autocomplete="email" placeholder=" " required><span>Email <i>*</i></span></label><label class="rq"><input id="oCity" autocomplete="address-level2" placeholder=" " required><span>Місто <i>*</i></span></label><label class="rq"><textarea id="oNote" rows="3" placeholder=" " required></textarea><span>Коментар <i>*</i></span></label><p class="note rq-n"><i>*</i> Усі поля обов'язкові для заповнення</p>
+<label class="rq"><input id="oName" autocomplete="name" placeholder=" " required><span>Ім'я <i>*</i></span></label><label class="rq"><input id="oCompany" autocomplete="organization" placeholder=" "><span>Компанія</span></label><label class="rq"><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><span>Телефон <i>*</i></span></label><label class="rq"><input id="oEmail" type="email" inputmode="email" autocomplete="email" placeholder=" "><span>Email</span></label><label class="rq"><input id="oCity" autocomplete="address-level2" placeholder=" " required><span>Місто <i>*</i></span></label><label class="rq"><textarea id="oNote" rows="3" placeholder=" "></textarea><span>Коментар</span></label><p class="note rq-n"><i>*</i> Обов'язкові поля</p>
 <button class="btn" type="submit">Надіслати заявку</button></form><div id="orderOk"></div></div></aside>`);
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-close],[data-rm],[data-cart]');
+  const t = e.target.closest('[data-close],[data-rm],[data-cart],[data-cq]');
   if (!t) return;
-  if (t.dataset.rm) { delete cart[t.dataset.rm]; save(); draw(); }
+  if (t.dataset.cq) { const id = t.dataset.id, d = t.dataset.cq; cart[id] = Math.max(1, (cart[id] || 1) + +d); save(); draw(); const b = document.querySelector(`[data-cq="${d}"][data-id="${id}"]`); if (b) b.focus(); }
+  else if (t.dataset.rm) { delete cart[t.dataset.rm]; save(); draw(); }
   else if ('cart' in t.dataset) NLcart.open();
   else NLcart.close();
 });
+document.addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.cn; if (id) { cart[id] = Math.max(1, parseInt(e.target.value) || 1); save(); draw(); } });
+document.addEventListener('nl:data', () => draw());
 document.addEventListener('keydown', e => { if (e.key === 'Escape') NLcart.close(); });
 document.getElementById('orderForm').addEventListener('submit', e => {
   e.preventDefault();
   if (!NLvalid(e.target)) return;
   const n = count(), g = id => document.getElementById(id).value.trim();
   const items = Object.keys(cart).map(id => { const p = NL.products.find(x => x.id === id); return p ? { brand: NL.brand(p.brand).name, name: p.name, w: p.w, blocks: cart[id], block: p.block, price: p.price } : null; }).filter(Boolean);
-  const btn = e.target.querySelector('button'); btn.disabled = true;
-  NLsend({ type: 'order', name: g('oName'), company: g('oCompany'), phone: g('oPhone'), city: g('oCity'), note: 'Email: ' + g('oEmail') + '\n' + g('oNote'), items, page: location.href }).then(ok => {
-    btn.disabled = false;
-    if (ok === false) { document.getElementById('orderOk').innerHTML = '<div class="ok"><b>Не вдалося надіслати.</b><br>Перевірте інтернет або зателефонуйте: +38 (096) 945 79 55.</div>'; return; }
+  const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Надсилаю…'; document.getElementById('orderOk').innerHTML = '';
+  NLsend({ type: 'order', name: g('oName'), company: g('oCompany'), phone: g('oPhone'), city: g('oCity'), note: [g('oEmail') && 'Email: ' + g('oEmail'), g('oNote')].filter(Boolean).join('\n'), items, page: location.href }).then(ok => {
+    btn.disabled = false; btn.textContent = 'Надіслати заявку';
+    if (ok === false) { document.getElementById('orderOk').innerHTML = '<div class="ok"><b>Немає підтвердження від сервера.</b><br>Ваше замовлення збережено в кошику. Спробуйте ще раз або зателефонуйте: +38 (096) 945 79 55.</div>'; return; }
     cart = {}; save(); e.target.reset(); draw();
     document.getElementById('orderOk').innerHTML = ok ? `<div class="ok"><b>Заявку надіслано: ${n} бл.</b><br>Менеджер зв'яжеться з вами найближчим часом.</div>` : `<div class="ok"><b>Заявку сформовано: ${n} бл.</b><br>Надсилання ще не підключене, це демонстрація.</div>`;
   });
 });
 badge();
+// ---- капча «кораблик»: гість проводить кораблик NikoLine до берега ----
+// Відсіює простих ботів у браузері; прямий запит до сервера вона не зупиняє.
+document.querySelectorAll('#fbForm,#orderForm').forEach(form => {
+  form.querySelector('button[type=submit]').insertAdjacentHTML('beforebegin', `<div class="cap"><span class="cap-t" aria-live="polite">Проведіть кораблик до берега</span><div class="cap-s"><i class="cap-w" aria-hidden="true"></i><i class="cap-w b" aria-hidden="true"></i><svg class="cap-i" viewBox="0 0 60 48" aria-hidden="true"><path d="M4 48c4-12 14-17 26-17s24 5 30 17z" fill="#F5B800"/><path d="M34 32c0-9 1-15 4-21" fill="none" stroke="#7A4A1E" stroke-width="3" stroke-linecap="round"/><path d="M38 11c-7-5-14-3-17 3 6-2 11-2 17-3zm0 0c1-7 8-10 14-7-5 1-9 3-14 7zm0 0c8-1 13 3 13 10-4-5-8-7-13-10zm0 0c-5 3-8 7-8 13-4-7 0-13 8-13z" fill="#2E9B4F"/></svg><img class="cap-b" src="img/l/nikoline-ship.svg" alt=""><input type="range" min="0" max="100" value="0" step="1" aria-label="Перевірка, що ви людина: проведіть кораблик до берега, стрілка вправо на клавіатурі"></div><input class="cap-h" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>`);
+  const box = form.querySelector('.cap'), r = box.querySelector('[type=range]'), txt = box.querySelector('.cap-t');
+  let ok = false, moves = 0;
+  const set = v => { r.value = v; box.style.setProperty('--v', v / 100); };
+  const reset = () => { ok = false; moves = 0; r.disabled = false; box.classList.remove('sailed', 'bad'); txt.textContent = 'Проведіть кораблик до берега'; set(0); };
+  r.addEventListener('input', () => {
+    moves++; box.classList.add('mv'); box.classList.remove('bad'); set(+r.value);
+    // один стрибок у кінець не рахується: кораблик треба саме провести
+    if (+r.value >= 96 && moves > 3) { ok = true; set(100); r.disabled = true; box.classList.remove('mv'); box.classList.add('sailed'); txt.textContent = 'Причалили! Можна надсилати'; }
+  });
+  const back = () => { box.classList.remove('mv'); if (!ok) { set(0); moves = 0; } };
+  r.addEventListener('pointerup', back); r.addEventListener('pointercancel', back); r.addEventListener('blur', back);
+  form.addEventListener('reset', reset);
+  form.nlCap = () => { if (ok && !box.querySelector('.cap-h').value) return true; box.classList.add('bad'); txt.textContent = 'Спершу проведіть кораблик до берега'; r.focus(); return false; };
+});
 // ---- вхід клієнта ----
 {
   const ic = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';

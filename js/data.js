@@ -17,7 +17,6 @@ window.NL = {
     ['vip','seeds','Насіння солоне MEGA','160 г',12,'hq-vip-solone-mega'],
     ['vip','seeds','Ядро соняшника','60 г',12,'hq-vip-yadro-60g'],
     ['vip','seeds','Ядро соняшника BIG PACK','110 г',12,'hq-vip-yadro-bigpack-110g'],
-    ['vip','seeds','Арахіс','60 г',12,'vip-nasinnia'],
     ['vip','seeds','VIP MIX: соняшник, гарбуз, арахіс','70 г',12,'hq-vip-mix-70g'],
     ['vip','seeds','Насіння гарбуза','40 г',12,'hq-vip-harbuz-40g'],
     ['hrustyk','seeds','Насіння соняшника','85 г',12,'khrustyk-nasinnia-85g',1],

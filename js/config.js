@@ -13,12 +13,34 @@ NL.useRows = list => {
     .filter(r => r[0]);
   if (rows.length) { NL.rows = rows; NL.build(); NL.fromSheet = true; }
 };
+// Гості бачать сторінку одразу: спершу збережена копія (з минулого візиту або вбудована: data.js + SLIDES),
+// а свіжі дані з Google приходять у фоні. Якщо щось змінилося, подія nl:data просить сторінку перемалюватися.
+const SLIDES = [
+  {"brand":"VIP","st":{"m":{"lx":0,"ly":0,"ts":85,"bs":100,"ls":250},"lx":-1,"ly":3,"ts":115},"tag":"Преміум насіння","bg":"#0B1530","fg":"#fde998","img":"https://lh3.googleusercontent.com/d/15aqj4Bx2qtxN92Vqnp981mnnzmazGnp0","link":"vip.html","show":true,"logo":"","ls":220},
+  {"brand":"Хрустик","st":{"m":{"lx":0,"ly":0,"ts":100,"bs":100,"ls":235}},"tag":"Веселе насіння","bg":"#F2C230","fg":"#2e2e2e","img":"https://lh3.googleusercontent.com/d/1MnqcgzpqP0Tp35rdBHL9dS0XecHur_qU","link":"khrustyk.html","show":true,"logo":"","ls":235},
+  {"brand":"Хрустунчик","st":{"m":{"lx":0,"ly":0,"ts":100,"bs":100,"ls":155},"ly":5,"lx":1,"ts":125,"bbg":"#0397DC","bfg":"#FFFFFF"},"tag":"Улюблене насіння\nсоняшника","bg":"#0397DC","fg":"#bc2125","img":"https://lh3.googleusercontent.com/d/1snZZslbths1ymrGRNDFcmQQ6YqmqMB9P","link":"hrustunchyk.html","show":true,"logo":"","ls":125},
+  {"brand":"Топчик","st":{"m":{"lx":0,"ly":0,"ts":100,"bs":100,"ls":235}},"tag":"Хрусткі \nсухарики \nз яскравими\nсмаками","bg":"#9BC243","fg":"#0B1530","img":"https://lh3.googleusercontent.com/d/1xAervafEu5iCoPpitiGsDAW4mZ6Rk6Ds","link":"topchyk.html","show":true,"logo":"","ls":235},
+  {"brand":"Добрий Мельник","st":{"m":{"lx":0,"ly":0,"ts":100,"bs":100,"ls":165}},"tag":"Макарони й борошно \nвищого ґатунку","bg":"#F1E4C3","fg":"#ffffff","img":"https://lh3.googleusercontent.com/d/1vawpGZyDP4Jw987LqrGlDSkSyy6VsGxv","link":"dobryi-melnyk.html","show":true,"logo":"https://lh3.googleusercontent.com/d/1GVKO_FAhSnWBTrJBLsJWboa9-ydf_VMd","ls":165},
+  {"brand":"Nikolini","st":{"m":{"lx":0,"ly":0,"ts":100,"bs":100,"ls":145}},"tag":"Європейська якість за українською ціною","bg":"#0F6B3C","fg":"#FFFFFF","img":"https://lh3.googleusercontent.com/d/1yd-M7VebBCk8NXdJtzhPZldBOhZVqcv3","link":"nikolini.html","show":true,"logo":"https://lh3.googleusercontent.com/d/1RvVP4DMleC3gJBaySzTNgjz8ENcHthZ5","ls":145},
+  {"brand":"Торговицький хліб","st":{"m":{"lx":0,"ly":0,"ts":100,"bs":100,"ls":250}},"tag":"","bg":"#6E3B0B","fg":"#FFF3DC","img":"https://lh3.googleusercontent.com/d/1MX88ruxzKP05WplWuB_NWz3Nn06bPOr-","link":"torhlib.html","show":true,"logo":"https://lh3.googleusercontent.com/d/1HeVHI9BJnRCt1uFbYUNNkCwtVQhzY0ul","ls":250}
+];
+const NL_CACHE = 'nl-data-v1';
+NL.useSlides = list => { if (Array.isArray(list) && list.length) NL.slides = list.filter(s => s.show !== false); };
+if (!NL.auth) {
+  NL.useSlides(SLIDES);
+  try { const c = JSON.parse(localStorage.getItem(NL_CACHE) || 'null'); if (c) { NL.useRows(c.rows || []); NL.useSlides(c.slides); } } catch (e) {}
+}
 // відповідь Apps Script
 window.NLapi = res => {
   try {
+    const was = [JSON.stringify(NL.products), JSON.stringify(NL.slides)];
     NL.useRows(res.rows || []);
     NL.client = res.client || null;
-    if (Array.isArray(res.slides) && res.slides.length) NL.slides = res.slides.filter(s => s.show !== false);
+    NL.useSlides(res.slides);
+    // ціни клієнтів у копію не потрапляють: її пишемо лише для гостей
+    if (!NL.auth) try { localStorage.setItem(NL_CACHE, JSON.stringify({ rows: res.rows, slides: res.slides })); } catch (e) {}
+    const detail = { products: was[0] !== JSON.stringify(NL.products), slides: was[1] !== JSON.stringify(NL.slides) };
+    if (detail.products || detail.slides) document.dispatchEvent(new CustomEvent('nl:data', { detail }));
     if (NL.auth && !NL.client) { localStorage.removeItem('nl-auth'); NL.auth = null; }
   } catch (e) { console.warn('NikoLine: товари не прочитано', e); }
 };
@@ -30,11 +52,16 @@ window.NLsheet = res => {
   } catch (e) { console.warn('NikoLine: таблицю не прочитано', e); }
 };
 NL.q = o => Object.entries(o).filter(([, v]) => v).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
-if (NL_CFG.api) document.write('<script src="' + NL_CFG.api + '?' + NL.q({ action: 'products', cb: 'NLapi', login: NL.auth && NL.auth.login, token: NL.auth && NL.auth.token }) + '"><\/script>');
+if (NL_CFG.api && !NL.auth) {
+  const s = document.createElement('script'); s.async = true; s.src = NL_CFG.api + '?' + NL.q({ action: 'products', cb: 'NLapi' }); document.head.appendChild(s);
+}
+// клієнт, який увійшов, чекає на відповідь: йому потрібні його ціни
+else if (NL_CFG.api) document.write('<script src="' + NL_CFG.api + '?' + NL.q({ action: 'products', cb: 'NLapi', login: NL.auth && NL.auth.login, token: NL.auth && NL.auth.token }) + '"><\/script>');
 else if (NL_CFG.sheet) document.write('<script src="https://docs.google.com/spreadsheets/d/' + NL_CFG.sheet + '/gviz/tq?tqx=out:json;responseHandler:NLsheet&headers=1&sheet=' + encodeURIComponent('Товари') + '"><\/script>');
 // заявки й повідомлення → Apps Script (таблиця + Telegram)
+// true = сервер підтвердив запис, false = підтвердження немає, null = сервер не підключено
 window.NLsend = data => NL_CFG.api
-  ? fetch(NL_CFG.api, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(data, NL.auth ? { login: NL.auth.login, token: NL.auth.token } : {})) }).then(() => true, () => false)
+  ? fetch(NL_CFG.api, { method: 'POST', signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(data, NL.auth ? { login: NL.auth.login, token: NL.auth.token } : {})) }).then(r => r.text()).then(t => t.trim() === 'ok').catch(() => false)
   : Promise.resolve(null);
 // вхід клієнта (JSONP)
 NL.login = (login, password) => new Promise(ok => {

@@ -108,7 +108,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .dist .big{font-size:42px;font-weight:800;color:var(--blue);line-height:1}
 /* footer */
 .ft{background:var(--blue2);color:#D5DEF0;padding:48px 0 0;font-size:14px;line-height:1.5}
-.ft .fg{display:grid;grid-template-columns:1.4fr 1.2fr 1fr 1fr;gap:40px;padding-bottom:40px}
+.ft .fg{display:grid;grid-template-columns:1.4fr 1.2fr 1fr;gap:40px;padding-bottom:40px}
 .ft .flogo{height:30px;width:auto;align-self:flex-start;margin-bottom:6px}
 .ft p{margin:0;max-width:260px;color:#AFC0E0}
 .ft b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
@@ -551,3 +551,31 @@ main.k{overflow-x:clip}
 
 /* the VIP crown is light, so the logo looks right a little above the middle (as in the catalogue heading) */
 .kbr .w[src*="w-vip"],.dv .lg img.w-vip,.klogo[src*="vip"]{translate:0 -8.5%}
+/* cart: quantity in the order drawer */
+.cq{display:flex;align-items:center;gap:0;margin-top:8px}
+.cq button{width:36px;height:36px;border:0;background:#E6E9F0;color:var(--ink);font-size:18px;font-weight:700;padding:0}
+.cq button:hover{background:#D5DAE5}
+.cq input{width:48px;height:36px;border:0;background:#F4F5F8;color:var(--blue);text-align:center;font:inherit;font-size:16px;font-weight:800;padding:0}
+.cq span{margin-left:8px;color:var(--mute)}
+/* captcha «кораблик»: --v = 0…1, how far the ship has sailed */
+.cap{--v:0;position:relative;display:grid;gap:6px;text-align:left}
+.cap-t{font-size:14px;font-weight:700;color:var(--ink)}
+.cta .cap-t{color:#fff}
+.cap-s{position:relative;height:64px;overflow:hidden;border-radius:2px;background:linear-gradient(#DCE8F8,#C3D6F0)}
+.cap-w{position:absolute;left:-120px;right:-120px;bottom:0;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 7Q30-3 60 7T120 7V24H0z' fill='%234A6CB0'/%3E%3C/svg%3E") repeat-x;animation:cap-w 5s linear infinite}
+.cap-w.b{height:16px;opacity:.55;filter:brightness(.7);animation-duration:3.4s;animation-direction:reverse;z-index:3}
+@keyframes cap-w{to{transform:translateX(120px)}}
+.cap-i{position:absolute;right:6px;bottom:6px;width:64px;height:52px;z-index:1}
+.cap-b{position:absolute;bottom:14px;left:calc(8px + var(--v)*(100% - 126px));width:58px;height:auto;z-index:2;filter:brightness(0) saturate(100%) invert(26%) sepia(35%) saturate(1500%) hue-rotate(186deg);transition:left .45s ease-out;animation:cap-b 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.cap.mv .cap-b{transition:none}
+@keyframes cap-b{0%,100%{transform:rotate(-4deg)}50%{transform:translateY(-2px) rotate(4deg)}}
+.cap [type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:grab;z-index:4;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.cap [type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:74px;height:64px}
+.cap [type=range]::-moz-range-thumb{width:74px;height:64px;border:0}
+.cap [type=range]:active{cursor:grabbing}.cap [type=range]:disabled{cursor:default}
+.cap-s:focus-within{outline:3px solid #F5B800;outline-offset:2px}
+.cap.sailed .cap-t{color:#1F7A3C}.cta .cap.sailed .cap-t{color:#BFF0CD}
+.cap.bad .cap-t{color:#C21026}.cta .cap.bad .cap-t{color:#FFC9CF}
+.cap.bad .cap-s{box-shadow:0 0 0 2px #D3122A}
+.cap-h{position:absolute!important;left:-9999px;width:1px!important;height:1px;opacity:0}
+@media(prefers-reduced-motion:reduce){.cap-w,.cap-b{animation:none}}
