@@ -617,3 +617,7 @@ main.k{overflow-x:clip}
 @media(max-width:720px){.find{width:100%}}
 .csum{margin:14px 0 0;font-size:15px}
 @media(max-width:350px){.kban h1{font-size:34px!important}}
+/* about hero: wide factory photo (sky evened out), lighter blue veil so the factory shows */
+.ab-z>.px-i{background-position:center 74%}
+.ab-z:before{background:linear-gradient(90deg,rgba(20,38,80,.72),rgba(20,38,80,.22) 55%,rgba(20,38,80,0) 85%)}
+@media(max-width:720px){.ab-z:before{background:linear-gradient(180deg,rgba(20,38,80,.15),rgba(20,38,80,.72))}.ab-z>.px-i{background-position:62% 74%}}
