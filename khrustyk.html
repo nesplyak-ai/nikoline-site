@@ -45,16 +45,16 @@ body{background:#FFD21F;color:#111}
 .t-o{background:radial-gradient(circle at 50% 62%,#FFC46B 0,#F28C1B 75%);color:#111}
 .t-g{background:radial-gradient(circle at 50% 62%,#3DB45F 0,#137A35 75%)}
 .kab{background:radial-gradient(circle at 50% 50%,#CBE94A 0,#A5CD16 60%,#93BC0C 100%);color:#16210A}
-/* salt shower: js/salt.js moves the seed, the shaker and the crystals */
-.kab .wrap{padding-top:28px;padding-bottom:60px}
-.kab .boy{position:relative;width:min(100%,260px);margin:0 auto;padding-top:128px}
-.shk{position:absolute;left:0;top:0;width:78px;height:auto;transform:translateX(118px) rotate(-8deg);z-index:1}
-.bd{position:relative;transform-origin:50% 95%}
-.bd img{display:block;width:100%;height:auto}.bd .a{filter:drop-shadow(0 22px 20px rgba(30,50,0,.3))}
+/* salt shower: js/salt.js moves the seed, the shaker and the crystals; .boy starts at the top edge of the block */
+.kab .wrap{padding-top:0;padding-bottom:0}
+.kab .boy{position:relative;width:min(100%,208px);margin:0 auto;padding:168px 0 58px;align-self:start}
+.shk{position:absolute;left:0;top:0;width:150px;height:auto;transform:translateY(-110%);z-index:4}
+.bd{position:relative;transform-origin:50% 95%;z-index:1}
+.bd img{display:block;width:100%;height:auto}.bd .a{filter:drop-shadow(0 14px 14px rgba(30,50,0,.28))}
 .bd .b{position:absolute;inset:0;opacity:0}.bd.on .b{opacity:1}
-.kab canvas{z-index:2}
+.salt canvas{position:absolute;top:0;pointer-events:none}.sb{z-index:0}.sf{z-index:2}
 @media(max-width:1100px){.kab .sd:nth-of-type(2){display:none}}
-@media(max-width:800px){.kab .sd{display:none}.kab .boy{width:min(50vw,210px);padding-top:104px}.shk{width:62px}}
+@media(max-width:800px){.kab .sd{display:none}.kab .wrap{padding-bottom:40px}.kab .boy{width:min(46vw,190px);padding:138px 0 44px}.shk{width:124px}}
 .kas{background:#FFD21F;color:#111}
 .kas .go{background:#111;color:#FFD21F}
 /* brand strip: black logos on the brand yellow */
@@ -117,7 +117,7 @@ body{background:#FFD21F;color:#111}
 <div class="wrap">
 <div class="tx"><h2>Насінина з характером</h2><p>Усміхнена насінина на пачці одразу каже: Хрустик для гарного настрою. Його беруть у дорогу, на прогулянку, на футбол і в компанію друзів.</p></div>
 <div class="boy salt">
-<svg class="shk" viewBox="0 0 80 118" aria-hidden="true"><g fill="#fff" stroke="#16210A" stroke-width="4" stroke-linejoin="round"><path d="M15 4H65Q72 4 71 12L62 78H18L9 12Q8 4 15 4Z"/><path d="M17 84H63Q62 114 40 114Q18 114 17 84Z"/><rect x="12" y="74" width="56" height="12" rx="6"/></g><path d="M58 16L53 60" stroke="#16210A" stroke-width="4" stroke-linecap="round" opacity=".28"/><g fill="#16210A"><circle cx="29" cy="94" r="2.800"/><circle cx="40" cy="94" r="2.800"/><circle cx="51" cy="94" r="2.800"/><circle cx="34" cy="104" r="2.800"/><circle cx="46" cy="104" r="2.800"/></g></svg>
+<svg class="shk" viewBox="0 0 80 118" aria-hidden="true"><g fill="#fff" stroke="#16210A" stroke-width="2.6" stroke-linejoin="round"><path d="M15 4H65Q72 4 71 12L62 78H18L9 12Q8 4 15 4Z"/><path d="M17 84H63Q62 114 40 114Q18 114 17 84Z"/><rect x="12" y="74" width="56" height="12" rx="6"/></g><path d="M58 16L53 60" stroke="#16210A" stroke-width="2.6" stroke-linecap="round" opacity=".28"/><g fill="#16210A"><circle cx="29" cy="94" r="2.800"/><circle cx="40" cy="94" r="2.800"/><circle cx="51" cy="94" r="2.800"/><circle cx="34" cy="104" r="2.800"/><circle cx="46" cy="104" r="2.800"/></g></svg>
 <div class="bd"><img class="a" src="img/p/hru-mascot.webp" width="364" height="561" alt="Весела насінина Хрустик під солоним душем"><img class="b" src="img/p/hru-mascot-b.webp" width="364" height="561" alt=""></div>
 </div>
 <ul class="ics"><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5C27 13 33 22 33 31C33 39 27.500 44 20 44S7 39 7 31C7 22 13 13 20 5Z"/><path d="M20 14C17.500 21 17 30 19 37M26 21C27.500 26 27.500 32 25.500 37M13.500 23C12 28 12 32 13.500 36"/><path d="M39 4.5Q39 11 45.5 11Q39 11 39 17.5Q39 11 32.5 11Q39 11 39 4.5Z"/></svg><span>Соняшник, гарбуз і ядро</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17H33L37 40Q37.500 44 33.500 44H14.500Q10.500 44 11 40Z"/><path d="M15 17C15 9 18.500 5 24 5S33 9 33 17"/><path d="M21 11V11.100M27 11V11.100M24 14V14.100M24 8.500V8.600"/><path d="M13 29H35"/></svg><span>Класичне або солоне</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5H33C31.500 17 31.500 31 33 43H7C8.500 31 8.500 17 7 5Z"/><path d="M7.500 10H32.500M7.500 38H32.500"/><path d="M20 16C23.500 20 25.500 23.500 25.500 27C25.500 30.500 23.200 32.500 20 32.500S14.500 30.500 14.500 27C14.500 23.500 16.500 20 20 16Z"/><path d="M40 8Q40 14 46 14Q40 14 40 20Q40 14 34 14Q40 14 40 8Z"/></svg><span>Яскрава пачка, помітна на полиці</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 5H31M19.500 5V18L8.500 37C6.500 40.500 8.500 44 12.500 44H35.500C39.500 44 41.500 40.500 39.500 37L28.500 18V5"/><path d="M13.500 29H34.500"/><circle cx="20" cy="36" r="2"/><circle cx="28" cy="34.500" r="1.400"/></svg><span>Контроль якості у власній лабораторії</span></li></ul>
@@ -156,7 +156,7 @@ body{background:#FFD21F;color:#111}
 <script src="js/config.js?v=1797622300"></script>
 <script src="js/cart.js?v=1798500000"></script>
 <script src="js/loop.js?v=1798570000"></script>
-<script src="js/salt.js?v=1798700000"></script>
+<script src="js/salt.js?v=1798900000"></script>
 <script src="js/reveal.js?v=1798270000"></script>
 </body>
 </html>
