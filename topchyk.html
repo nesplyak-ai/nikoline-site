@@ -12,24 +12,30 @@ body{background:#DCDCDD;color:#222}
 .kf nav{display:flex;gap:18px;flex-wrap:wrap}.kf a:hover{color:#fff}
 .kh{background:radial-gradient(ellipse at center,#fff 0%,#E2E2E3 45%,#C9C9CA 100%);color:#222}
 .kbtn{display:inline-flex;background:#222;color:#fff;padding:16px 26px;font-weight:800;border-radius:2px;align-self:flex-start;font-family:Manrope}
-/* banner: the two new packs jump in, then sway from time to time; croutons float around them */
-.kbt{position:relative;background:radial-gradient(circle at 68% 48%,#fff 0,#E6E6E7 42%,#C6C6C8 100%);aspect-ratio:1493/640;max-height:max(520px,calc(100vh - 84px));width:100%}
-.kbt .wrap{position:static;display:flex;align-items:center;max-width:none;height:100%;min-height:0;padding:0 0 0 5vw;box-sizing:border-box}
-.kbt h1{font-size:5.6vw}.kbt p{font-size:max(15px,1.35vw);max-width:32vw;margin:1.4vw 0 2vw}
-.kbt-t{position:relative;z-index:2}
-.kbt .kbtn{font-size:max(16px,1.15vw);padding:max(15px,1.15vw) max(24px,1.9vw)}
-.kbt-p{position:absolute;left:44%;right:4%;top:0;bottom:0;display:block}
-.tp{position:absolute;left:50%;top:50%;height:86%;aspect-ratio:667/900;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r))}
-.tp-1{--x:-46%;--y:1%;--r:-6deg;z-index:2}.tp-2{--x:47%;--y:1%;--r:6deg;z-index:1}
-.tp .in{position:absolute;inset:0;transform-origin:50% 92%;animation:tpin .75s calc(.15s + var(--i)*.25s) cubic-bezier(.25,1.45,.45,1) both,tpjig 8s calc(3.2s + var(--i)*.35s) ease-in-out infinite}
-.kbt-p .tp img{width:100%;height:100%;margin:0;transform:none;filter:drop-shadow(0 22px 26px rgba(40,40,45,.35))}
+/* the whole picture is shown on wide monitors; it is only cut (from below) when the window is too low for it */
+.kban{background:#14161a}
+.kban>img{max-height:max(520px,calc(100vh - 84px));object-position:50% 0}
+/* live layers in the coordinates of the 1493x640 picture: loose croutons drift, the dark logo on the slate breathes,
+   the packs take turns (left to right): the pack lifts, ТОП and ЧИК pop, then «Сухарики» and the flavour plate */
+.lay{position:absolute;left:0;top:0;width:100%;aspect-ratio:1493/640;pointer-events:none}
+.lay>img{position:absolute;inset:0;width:100%;height:100%}
+.graf{opacity:0;animation:graf 7s ease-in-out infinite alternate}
+@keyframes graf{from{opacity:0}to{opacity:.6}}
+.bit{animation:bit 9s ease-in-out infinite alternate;--x:.35%;--y:-.9%}.bit.b2{--x:-.4%;--y:.8%;animation-duration:11s}.bit.b3{--x:.25%;--y:1%;animation-duration:7.5s}
+@keyframes bit{from{transform:translate(calc(var(--x)*-1),calc(var(--y)*-1))}to{transform:translate(var(--x),var(--y))}}
+.pp{position:absolute;transform:rotate(var(--r))}
+.pi{position:relative;filter:drop-shadow(0 .9vw 1vw rgba(0,0,0,.55));animation:pi 9s calc(.8s + var(--i)*1.5s) ease-in-out infinite}
+.pi img{position:absolute;height:auto}.pi .pb{position:static;display:block;width:100%}
+@keyframes pi{0%,24%,to{transform:none}5%{transform:translateY(-2.2%) scale(1.035) rotate(-1.4deg)}13%{transform:translateY(-1.6%) scale(1.03) rotate(1deg)}}
+.pl,.ps,.pf{animation:pop 9s calc(1s + var(--i)*1.5s) ease-in-out infinite;--s:1.09}
+.pl{transform-origin:50% 90%}.pl.c{transform-origin:50% 20%;animation-delay:calc(1.16s + var(--i)*1.5s)}
+.ps{--s:1.13;animation-delay:calc(1.4s + var(--i)*1.5s)}.pf{--s:1.14;animation-delay:calc(1.65s + var(--i)*1.5s)}
+@keyframes pop{0%,14%,to{transform:none}3.5%{transform:scale(var(--s))}6.5%{transform:scale(calc(1 + (var(--s) - 1)*.45))}9%{transform:scale(calc(1 + (var(--s) - 1)*.75))}}
+.kban .kbtn{background:#F4AE33;color:#1b1406}
+@media(min-width:801px){.kban .wrap{max-width:none;justify-content:center;padding:0 0 0 5vw}.kban h1{color:#fff;font-size:5.4vw}.kban p{color:#E4E4E6;font-size:max(13px,1.4vw);line-height:1.45;max-width:32vw;margin:1.4vw 0 2.2vw}.kban .kbtn{padding:max(13px,1.25vw) max(22px,2.1vw);font-size:max(15px,1.2vw)}}
+@media(max-width:800px){.kban>img{aspect-ratio:1.26;object-position:100% 0}.lay{width:185.14vw;left:-85.14vw}.kban .wrap{color:#fff}.kban h1{color:#fff}.kban p{color:#E4E4E6}}
+@media(prefers-reduced-motion:reduce){.graf,.bit,.pi,.pl,.ps,.pf{animation:none!important}}
 .nov{position:absolute;z-index:3;background:#E4002B;color:#fff;font:800 clamp(13px,1.25vw,22px)/1 Manrope,sans-serif;padding:.6em .9em;text-transform:uppercase;letter-spacing:.02em}
-.tp .nov{top:-1%;left:50%;transform:translateX(-50%)}
-.kbt .kbt-p img.cr{position:absolute;z-index:0;width:var(--w);height:auto;margin:0;filter:drop-shadow(0 12px 12px rgba(40,40,45,.25))}
-@keyframes tpin{from{opacity:0;transform:translateY(55%) scale(.7)}40%{opacity:1}to{opacity:1;transform:none}}
-@keyframes tpjig{0%,15%,to{transform:none}2%{transform:scale(1.03,.96)}5%{transform:translateY(-4%) rotate(-3deg)}8%{transform:rotate(3deg)}11%{transform:rotate(-1.5deg)}}
-@media(max-width:800px){.kbt{aspect-ratio:auto;max-height:none}.kbt .wrap{flex-direction:column;align-items:stretch;height:auto;padding:0 16px 36px}.kbt h1{font-size:46px}.kbt p{font-size:18px;max-width:none;margin:16px 0 22px}.kbt-p{order:-1;position:relative;left:auto;right:auto;height:74vw;max-height:560px;margin:0 -16px 18px}.tp{height:80%}}
-@media(prefers-reduced-motion:reduce){.tp .in{animation:none!important}}
 .kpk{color:#fff}
 .kpk a{--a:-4deg}.kpk a:nth-child(even){--a:4deg}
 .kloop .kpk b{font-size:clamp(18px,1.95vw,34px)}
@@ -79,16 +85,32 @@ body{background:#DCDCDD;color:#222}
 <a class="ktel" href="tel:+380969457955" aria-label="Зателефонувати: +38 (096) 945 79 55"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span class="t">+38 (096) 945 79 55</span></a>
 </div></header>
 <main class="k">
-<section class="kbt"><div class="wrap">
-<div class="kbt-t"><h1>Хрусткі<br>сухарики</h1>
-<p>Новий смак: телятина BBQ. Житньо-пшеничні сухарики з хліба власного виробництва.</p>
-<a class="kbtn" href="catalog.html#topchyk">Дивитись асортимент →</a></div>
-<div class="kbt-p">
-<img class="sd cr" src="img/p/top-cr-1.webp" width="499" height="261" alt="" style="left:1%;top:9%;--w:15%;--r:-12deg;--t:6s"><img class="sd cr" src="img/p/top-cr-2.webp" width="252" height="435" alt="" style="left:91%;top:8%;--w:7.5%;--r:10deg;--t:7s"><img class="sd cr" src="img/p/top-cr-3.webp" width="514" height="203" alt="" style="left:86%;top:82%;--w:14%;--r:-24deg;--t:5.5s"><img class="sd cr" src="img/p/top-cr-2.webp" width="252" height="435" alt="" style="left:3%;top:70%;--w:7%;--r:38deg;--t:6.5s">
-<span class="tp tp-1" style="--i:0"><span class="in"><img src="img/p/top-bbq-100g.webp?v=2" width="667" height="900" alt="Топчик зі смаком телятини BBQ, 100 г"><span class="nov">Новинка</span></span></span>
-<span class="tp tp-2" style="--i:1"><span class="in"><img src="img/p/top-krab-100g.webp" width="667" height="900" alt="Топчик зі смаком краба, 100 г"></span></span>
+<section class="kban">
+<img src="img/ph/brand-topchyk.webp" width="1493" height="640" alt="Чотири пачки сухариків Топчик на темному камені" fetchpriority="high">
+<div class="lay"><img class="graf" src="img/ph/top-graf.webp" alt=""><img class="bit b1" src="img/ph/top-bits-1.webp" alt=""><img class="bit b2" src="img/ph/top-bits-2.webp" alt="">
+<div class="pp" style="left:47.69%;top:30.08%;width:15.27%;--r:-12deg;--i:0"><div class="pi">
+<img class="pb" src="img/ph/top-krab-base.webp" width="656" height="797" alt="Топчик зі смаком краба, 35 г">
+<img class="ps" src="img/ph/top-krab-s.webp" alt="" style="left:24.25%;top:21.14%;width:27.79%"><img class="pl" src="img/ph/top-krab-t.webp" alt="" style="left:25.43%;top:26.21%;width:49.80%"><img class="pl c" src="img/ph/top-krab-c.webp" alt="" style="left:25.95%;top:39.37%;width:49.02%"><img class="pf" src="img/ph/top-krab-f.webp" alt="" style="left:48.23%;top:58.14%;width:26.08%">
+</div></div>
+<div class="pp" style="left:81.51%;top:37.42%;width:15.27%;--r:13deg;--i:3"><div class="pi">
+<img class="pb" src="img/ph/top-khrin-base.webp" width="656" height="797" alt="Топчик зі смаком холодцю та хрону, 35 г">
+<img class="ps" src="img/ph/top-khrin-s.webp" alt="" style="left:24.25%;top:21.14%;width:27.79%"><img class="pl" src="img/ph/top-khrin-t.webp" alt="" style="left:25.43%;top:26.21%;width:49.80%"><img class="pl c" src="img/ph/top-khrin-c.webp" alt="" style="left:25.95%;top:39.37%;width:49.02%"><img class="pf" src="img/ph/top-khrin-f.webp" alt="" style="left:42.33%;top:56.42%;width:42.73%">
+</div></div>
+<div class="pp" style="left:70.60%;top:23.67%;width:15.27%;--r:4.5deg;--i:2"><div class="pi">
+<img class="pb" src="img/ph/top-smetana-base.webp" width="656" height="797" alt="Топчик зі смаком сметани та зелені, 35 г">
+<img class="ps" src="img/ph/top-smetana-s.webp" alt="" style="left:24.25%;top:21.14%;width:27.79%"><img class="pl" src="img/ph/top-smetana-t.webp" alt="" style="left:25.43%;top:26.21%;width:49.80%"><img class="pl c" src="img/ph/top-smetana-c.webp" alt="" style="left:25.95%;top:39.37%;width:49.02%"><img class="pf" src="img/ph/top-smetana-f.webp" alt="" style="left:42.33%;top:56.42%;width:42.73%">
+</div></div>
+<div class="pp" style="left:59.48%;top:34.92%;width:15.27%;--r:-6deg;--i:1"><div class="pi">
+<img class="pb" src="img/ph/top-shynka-base.webp" width="656" height="797" alt="Топчик зі смаком шинки та сиру, 35 г">
+<img class="ps" src="img/ph/top-shynka-s.webp" alt="" style="left:24.25%;top:21.14%;width:27.79%"><img class="pl" src="img/ph/top-shynka-t.webp" alt="" style="left:25.43%;top:26.21%;width:49.80%"><img class="pl c" src="img/ph/top-shynka-c.webp" alt="" style="left:25.95%;top:39.37%;width:49.02%"><img class="pf" src="img/ph/top-shynka-f.webp" alt="" style="left:46.26%;top:57.07%;width:35.65%">
+</div></div>
+<img class="bit b3" src="img/ph/top-bits-3.webp" alt=""></div>
+<div class="wrap">
+<h1>Хрусткі<br>сухарики</h1>
+<p>Житньо-пшеничні сухарики з яскравими смаками. Зроблено з хліба власного виробництва.</p>
+<a class="kbtn" href="catalog.html#topchyk">Дивитись асортимент →</a>
 </div>
-</div></section>
+</section>
 
 <section class="kab" id="about">
 <div class="wrap">
