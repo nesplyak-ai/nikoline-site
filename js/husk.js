@@ -1,5 +1,5 @@
 // The Khrustunchyk boy cracks a seed: <div class="boy hb"><img><svg>…</svg></div>
-// The seed sits on the raised thumb, gets flicked, flies into the open mouth; crack, two halves of the husk fly out,
+// He tosses a seed out of his fist with a jerk of the hand, it flies into the open mouth; crack, two halves of the husk fly out,
 // he chews, blinks and smiles. Every seed makes him stronger: shoulders, chest and arms grow in three steps; after the
 // third one he flexes, breathes out and shrinks back, and it all starts again. The eyes follow the seed. The mouth is redrawn from a few numbers on every frame.
 // Runs only while the boy is on screen; with "reduce motion" the still smiling face stays.
@@ -30,12 +30,14 @@
     const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
     const pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x+1.,1.-a.y)*vec2(258.,307.);gl_Position=vec4(a,0.,1.);}'));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D t;uniform vec3 m;
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D t;uniform vec3 m;uniform float h;
       float w(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;float k=max(0.,1.-dot(d,d));return k*k*(3.-2.*k);}
       // swell across the arm only: n is the direction across it
       vec2 arm(vec2 p,vec2 c,vec2 n,float s){vec2 u=vec2(-n.y,n.x),d=p-c;float a=dot(d,u),b=dot(d,n);float k=w(vec2(a,b),vec2(0.),vec2(72.,88.));return -n*b*k*s;}
       void main(){
         vec2 p=v;
+        // the tossing hand: the forearm swings up from the elbow, the petals and the foot below stay
+        p.y+=h*smoothstep(158.,62.,p.x)*(1.-smoothstep(312.,346.,p.y));
         p+=arm(p,vec2(146.,244.),vec2(.4,.917),.44*m.x)+arm(p,vec2(367.,246.),vec2(-.4,.917),.44*m.y);
         p+=vec2(8.,5.)*m.x*w(p,vec2(172.,214.),vec2(56.,44.))+vec2(-8.,5.)*m.y*w(p,vec2(340.,216.),vec2(56.,44.));
         p.x-=(p.x-256.)*.29*m.z*w(p,vec2(256.,254.),vec2(150.,72.));
@@ -52,14 +54,14 @@
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic);
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
     [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
-    const um = gl.getUniformLocation(pr, 'm');
+    const um = gl.getUniformLocation(pr, 'm'), uh = gl.getUniformLocation(pr, 'h');
     let was = '';
-    muscles = (l, r, c) => {
-      const key = [l, r, c].map(x => x.toFixed(3)).join();
+    muscles = (l, r, c, h) => {
+      const key = [l, r, c, h].map(x => x.toFixed(3)).join();
       if (key === was) return;
-      was = key; gl.uniform3f(um, l, r, c); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      was = key; gl.uniform3f(um, l, r, c); gl.uniform1f(uh, h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
-    muscles(0, 0, 0);
+    muscles(0, 0, 0, 0);
     pic.after(cv); pic.style.opacity = 0;
     cv.addEventListener('webglcontextlost', () => { cv.remove(); pic.style.opacity = ''; muscles = () => {}; });
   };
@@ -86,7 +88,7 @@
   const blink = k => lids.forEach(r => r.setAttribute('transform', `translate(0 ${k * 24})`));
 
   // everything below is a function of the time since the start of the round, in seconds
-  const HAND = [33, 214], LIPS = [253, 171], FLY = .85, T0 = .9, T1 = T0 + FLY, CRACK = T1 + .22, SPIT = CRACK + .3, CHEW = SPIT + .25, DONE = CHEW + 1.5, ROUND = 5.8;
+  const HAND = [44, 256], LIPS = [253, 171], FLY = .85, T0 = .9, T1 = T0 + FLY, CRACK = T1 + .22, SPIT = CRACK + .3, CHEW = SPIT + .25, DONE = CHEW + 1.5, ROUND = 5.8;
   // strength after each seed; the last round is longer: flex, breathe out, shrink
   const LEVEL = [0, .45, .75, 1], FLEX = DONE + .9, BLOW = FLEX + 2.3, TOTAL = ROUND * 2 + BLOW + 2.4;
   const spring = k => k <= 0 ? 0 : 1 - Math.exp(-5 * k) * Math.cos(9 * k);
@@ -95,9 +97,10 @@
     const turn = Math.min(2, Math.floor(all / ROUND)), t = all - turn * ROUND, end = turn === 2;
     // seed
     const k = (t - T0) / FLY;
-    if (t < .15 || k >= 1) seed.style.display = 'none';
-    else if (k < 0) { const s = ease((t - .15) / .25), dip = t > T0 - .22 ? Math.sin(cl((t - T0 + .22) / .22) * Math.PI) * 4 : 0; put(seed, HAND[0], HAND[1] + dip, 8, s * .92, s); }
-    else put(seed, mix(HAND[0], LIPS[0], k), mix(HAND[1], LIPS[1], k) - 4 * 72 * k * (1 - k), 8 + 700 * k, k > .93 ? mix(.92, .5, (k - .93) / .07) : .92);
+    if (k < 0 || k >= 1) seed.style.display = 'none';
+    else put(seed, mix(HAND[0], LIPS[0], k), mix(HAND[1] - 12, LIPS[1], k) - 4 * 74 * k * (1 - k), -20 + 720 * k, k > .93 ? mix(.92, .5, (k - .93) / .07) : mix(.35, .92, cl(k / .1)));
+    // the hand: a small dip, a quick jerk up, back to rest
+    const q = t - T0, hand = q < -.34 || q > .6 ? 0 : q < -.08 ? -5 * ease((q + .34) / .26) : q < .05 ? mix(-5, 17, ease((q + .08) / .13)) : 17 * (1 - ease((q - .05) / .5));
     // eyes: to the hand, along the flight, to the husk, back
     let ex = 0, ey = 0;
     if (t < T0) { const s = ease((t - .25) / .3); ex = -4.6 * s; ey = 2.4 * s; }
@@ -123,7 +126,7 @@
     let lv = mix(LEVEL[turn], LEVEL[turn + 1], spring((t - DONE + .35) / 1.1));
     if (air > 0) lv = 1 - spring(air * .62) * 1;
     const f = end && t > FLEX && t < BLOW ? Math.sin((t - FLEX) / (BLOW - FLEX) * Math.PI) : 0, beat = Math.sin((t - FLEX) * 11);
-    muscles(lv + f * .22 * Math.max(0, beat), lv + f * .22 * Math.max(0, -beat), lv + f * .12);
+    muscles(lv + f * .22 * Math.max(0, beat), lv + f * .22 * Math.max(0, -beat), lv + f * .12, hand);
     folds.style.display = lv > .05 ? '' : 'none'; folds.setAttribute('opacity', cl(lv * 1.1 - .15) * .8);
     // husk
     pop.forEach((p, i) => {

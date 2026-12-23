@@ -12,6 +12,16 @@ body{background:#0397DC;color:#14264A}
 .kf{background:rgba(0,0,0,.35);color:#ddd;padding:28px 0;font-size:14px}
 .kf .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
 .kf nav{display:flex;gap:18px;flex-wrap:wrap}.kf a:hover{color:#fff}
+/* live banner, all in % of the 1493x640 picture: field, two back packs, two flowers in front of them, the front pack */
+.hs{position:relative;overflow:hidden;aspect-ratio:1493/640;width:100%;max-height:max(520px,calc(100vh - 84px))}
+.hs-s{position:absolute;left:0;top:30%;width:100%;aspect-ratio:1493/640;transform:translateY(-30%)}
+.hs-s img{position:absolute;height:auto}.hs-s .hs-bg{inset:0;width:100%;height:100%}
+.hk{transform-origin:50% 96%;filter:drop-shadow(0 10px 14px rgba(70,45,0,.28));animation:hk 4.6s ease-in-out infinite alternate}
+.hk-left{--a:-1.6deg;--b:1.1deg;--y:-1%}.hk-right{--a:1.5deg;--b:-1.1deg;--y:-1%;animation-duration:5.4s;animation-delay:-2s}.hk-front{--a:-.7deg;--b:.9deg;--y:-1.8%;animation-duration:3.8s;animation-delay:-1s}
+@keyframes hk{from{transform:rotate(var(--a))}to{transform:translateY(var(--y)) rotate(var(--b))}}
+.kban .wrap{z-index:1}
+@media(max-width:800px){.hs{aspect-ratio:1.06;max-height:none}.hs-s{height:100%;width:auto;top:0;left:87%;transform:translateX(-87%)}}
+@media(prefers-reduced-motion:reduce){.hk{animation:none}}
 .kban h1{color:#0397DC}
 .kban .kbtn{background:#0397DC;color:#fff}
 @media(max-width:800px){.kban{background:#FBF4E6}}
@@ -53,7 +63,14 @@ body{background:#0397DC;color:#14264A}
 </div></header>
 <main class="k">
 <section class="kban">
-<img src="img/ph/brand-hrustunchyk.webp" width="1493" height="640" alt="Три пачки насіння Хрустунчик на тлі соняшникового поля" fetchpriority="high">
+<div class="hs"><div class="hs-s">
+<img class="hs-bg" src="img/ph/hru-field.webp" width="1493" height="640" alt="" fetchpriority="high">
+<img class="hk hk-left" src="img/ph/hru-pack-left.webp" width="600" height="759" alt="Хрустунчик, класична пачка" style="left:48.29%;top:12.34%;width:20.09%">
+<img class="hk hk-right" src="img/ph/hru-pack-right.webp" width="720" height="866" alt="Хрустунчик MEGA" style="left:68.72%;top:7.81%;width:24.11%">
+<img class="hf" src="img/ph/hru-flower-left.webp" width="216" height="222" alt="" style="left:40.99%;top:55.31%;width:14.47%">
+<img class="hf" src="img/ph/hru-flower-right.webp" width="232" height="222" alt="" style="left:82.12%;top:59.53%;width:15.54%">
+<img class="hk hk-front" src="img/ph/hru-pack-front.webp" width="538" height="783" alt="Хрустунчик, класична пачка" style="left:60.31%;top:30.39%;width:18.02%">
+</div></div>
 <div class="wrap">
 <h1>Улюблене<br>насіння</h1>
 <p>Смажене насіння соняшника, яке знають з дитинства. Три пачки: класична, вигідна і велика MEGA.</p>
@@ -98,7 +115,7 @@ body{background:#0397DC;color:#14264A}
 <script src="js/data.js?v=1798900100"></script>
 <script src="js/config.js?v=1797622300"></script>
 <script src="js/cart.js?v=1798500000"></script>
-<script src="js/husk.js?v=1798900500"></script>
+<script src="js/husk.js?v=1798900600"></script>
 <script src="js/reveal.js?v=1798270000"></script>
 </body>
 </html>
