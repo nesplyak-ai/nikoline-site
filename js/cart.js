@@ -12,9 +12,12 @@ const draw = () => {
   const ids = Object.keys(cart), box = document.getElementById('cartItems');
   box.innerHTML = ids.length ? ids.map(id => {
     const p = NL.products.find(x => x.id === id); if (!p) return '';
-    return `<div class="ci"><img src="${p.img}" alt=""><div><b>${esc(NL.brand(p.brand).name)}</b> · ${esc(p.name)}, ${esc(p.w)}<br><span class="note">${p.block ? 'у блоці ' + p.block + ' шт.' : ''}${p.price ? (p.block ? ' · ' : '') + esc(p.price) + ' грн / бл.' : ''}</span><div class="cq"><button type="button" data-cq="-1" data-id="${id}" aria-label="Менше">−</button><input value="${cart[id]}" inputmode="numeric" data-cn="${id}" aria-label="Кількість блоків"><button type="button" data-cq="1" data-id="${id}" aria-label="Більше">+</button><span>бл.</span></div></div><button class="rm" data-rm="${id}">Прибрати</button></div>`;
+    return `<div class="ci"><img src="${esc(p.img)}" alt=""><div><b>${esc(NL.brand(p.brand).name)}</b> · ${esc(p.name)}, ${esc(p.w)}<br><span class="note">${p.block ? 'у блоці ' + p.block + ' шт.' : ''}${p.price ? (p.block ? ' · ' : '') + esc(p.price) + ' грн / бл.' : ''}</span><div class="cq"><button type="button" data-cq="-1" data-id="${id}" aria-label="Менше">−</button><input value="${cart[id]}" inputmode="numeric" data-cn="${id}" aria-label="Кількість блоків"><button type="button" data-cq="1" data-id="${id}" aria-label="Більше">+</button><span>бл.</span></div></div><button class="rm" data-rm="${id}">Прибрати</button></div>`;
   }).join('') : '<p class="empty">Поки порожньо. Додайте продукцію з каталогу.</p>';
-  document.getElementById('orderForm').hidden = !ids.length;
+  const num = v => parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')) || 0;
+  const list = ids.map(id => [NL.products.find(x => x.id === id), cart[id]]).filter(x => x[0]), sum = list.reduce((a, [p, n]) => a + num(p.price) * n, 0);
+  if (list.length) box.insertAdjacentHTML('beforeend', `<p class="csum">Разом: <b>${list.reduce((a, x) => a + x[1], 0)} бл.</b>${sum ? ` на суму <b>${sum.toLocaleString('uk-UA', { maximumFractionDigits: 2 })} грн</b>` : ''}</p>`);
+  document.getElementById('orderForm').hidden = !list.length;
   badge();
 };
 // перевірка форм: порожніми можуть бути лише поля без required; помилка показується під полем
@@ -61,16 +64,21 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.cn; if (id) { cart[id] = Math.max(1, parseInt(e.target.value) || 1); save(); draw(); } });
 document.addEventListener('nl:data', () => draw());
 document.addEventListener('keydown', e => { if (e.key === 'Escape') NLcart.close(); });
+// номер спроби: якщо відповідь загубилася і заявку надіслали ще раз, сервер не створить дубль
+const newRid = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+let rid = newRid(), sentItems = '';
 document.getElementById('orderForm').addEventListener('submit', e => {
   e.preventDefault();
   if (!NLvalid(e.target)) return;
-  const n = count(), g = id => document.getElementById(id).value.trim();
+  const g = id => document.getElementById(id).value.trim();
   const items = Object.keys(cart).map(id => { const p = NL.products.find(x => x.id === id); return p ? { brand: NL.brand(p.brand).name, name: p.name, w: p.w, blocks: cart[id], block: p.block, price: p.price } : null; }).filter(Boolean);
-  const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Надсилаю…'; document.getElementById('orderOk').innerHTML = '';
-  NLsend({ type: 'order', name: g('oName'), company: g('oCompany'), phone: g('oPhone'), city: g('oCity'), note: [g('oEmail') && 'Email: ' + g('oEmail'), g('oNote')].filter(Boolean).join('\n'), items, page: location.href }).then(ok => {
+  const n = items.reduce((a, i) => a + i.blocks, 0);
+  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Надсилаю…'; document.getElementById('orderOk').innerHTML = '';
+  const now = JSON.stringify(items); if (now !== sentItems) { rid = newRid(); sentItems = now; }
+  NLsend({ type: 'order', rid, name: g('oName'), company: g('oCompany'), phone: g('oPhone'), city: g('oCity'), note: [g('oEmail') && 'Email: ' + g('oEmail'), g('oNote')].filter(Boolean).join('\n'), items, page: location.href }).then(ok => {
     btn.disabled = false; btn.textContent = 'Надіслати заявку';
     if (ok === false) { document.getElementById('orderOk').innerHTML = '<div class="ok"><b>Немає підтвердження від сервера.</b><br>Ваше замовлення збережено в кошику. Спробуйте ще раз або зателефонуйте: +38 (096) 945 79 55.</div>'; return; }
-    cart = {}; save(); e.target.reset(); draw();
+    sentItems = ''; cart = {}; save(); e.target.reset(); draw();
     document.getElementById('orderOk').innerHTML = ok ? `<div class="ok"><b>Заявку надіслано: ${n} бл.</b><br>Менеджер зв'яжеться з вами найближчим часом.</div>` : `<div class="ok"><b>Заявку сформовано: ${n} бл.</b><br>Надсилання ще не підключене, це демонстрація.</div>`;
   });
 });
@@ -98,14 +106,15 @@ document.querySelectorAll('#fbForm,#orderForm').forEach(form => {
 {
   const ic = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   // on pages with the site header the button is already in the HTML (so the menu does not jump); elsewhere add it
-  document.querySelectorAll('[data-cart]').forEach(cb => { if (cb.closest('aside')) return; let b = cb.parentElement.querySelector('[data-user]'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'cartbtn userbtn'; b.dataset.user = ''; b.innerHTML = ic; cb.before(b); } b.classList.toggle('in', !!NL.client); b.title = NL.client ? (NL.client.name || NL.client.login) : 'Вхід для клієнтів'; b.setAttribute('aria-label', b.title); });
+  let ov;
+  const user = () => {
+  document.querySelectorAll('[data-cart]').forEach(cb => { if (cb.closest('aside')) return; let b = cb.parentElement.querySelector('[data-user]'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'cartbtn userbtn'; b.dataset.user = ''; b.innerHTML = ic; cb.before(b); } b.classList.toggle('in', !!(NL.client || NL.auth)); b.title = NL.client ? (NL.client.name || NL.client.login) : 'Вхід для клієнтів'; b.setAttribute('aria-label', b.title); });
+  if (ov) ov.remove();
   document.body.insertAdjacentHTML('beforeend', `<div class="lgn-ov" id="lgOv" hidden><div class="lgn" role="dialog" aria-modal="true" aria-labelledby="lgH"><button class="x" type="button" data-lgx aria-label="Закрити">×</button>${NL.client
     ? `<h3 id="lgH">Ви увійшли</h3><p class="lgn-who"><b>${esc(NL.client.name || NL.client.login)}</b><br><span class="note">Категорія цін: ${esc(NL.client.cat)}</span></p><button class="btn" type="button" id="lgOut">Вийти</button>`
+    : NL.auth ? `<h3 id="lgH">Вхід виконано</h3><p class="note">Завантажую ваші ціни…</p><button class="btn" type="button" id="lgOut">Вийти</button>`
     : `<h3 id="lgH">Вхід для клієнтів</h3><p class="note">Увійдіть, щоб бачити ваші ціни. Логін і пароль видає менеджер.</p><form id="lgF"><input name="l" placeholder="Логін" autocomplete="username" required><input name="p" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn" type="submit">Увійти</button><p class="lgn-err" id="lgErr"></p></form>`}</div></div>`);
-  const ov = document.getElementById('lgOv');
-  const open = () => { ov.hidden = false; const i = ov.querySelector('input'); i && i.focus(); }, close = () => { ov.hidden = true; };
-  document.addEventListener('click', e => { if (e.target.closest('[data-user]')) open(); else if (e.target.closest('[data-lgx]') || e.target === ov) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  ov = document.getElementById('lgOv');
   const out = document.getElementById('lgOut');
   if (out) out.onclick = () => { localStorage.removeItem('nl-auth'); location.reload(); };
   const f = document.getElementById('lgF');
@@ -114,9 +123,16 @@ document.querySelectorAll('#fbForm,#orderForm').forEach(form => {
     NL.login(f.l.value.trim(), f.p.value).then(r => {
       btn.disabled = false; btn.textContent = 'Увійти';
       if (r.ok) { localStorage.setItem('nl-auth', JSON.stringify({ login: r.login, token: r.token })); location.reload(); }
-      else err.textContent = r.off ? 'Вхід ще не підключено (демо-версія).' : r.err ? 'Немає зв’язку із сервером. Спробуйте ще раз.' : 'Невірний логін або пароль.';
+      else err.textContent = r.off ? 'Вхід ще не підключено (демо-версія).' : r.locked ? 'Забагато спроб. Спробуйте за 10 хвилин.' : r.err ? 'Немає зв’язку із сервером. Спробуйте ще раз.' : 'Невірний логін або пароль.';
     });
   };
+  };
+  user();
+  // ціни клієнта приходять після показу сторінки
+  document.addEventListener('nl:data', e => { if (e.detail.client) { const was = !ov.hidden; user(); ov.hidden = !was; } });
+  const open = () => { ov.hidden = false; const i = ov.querySelector('input'); i && i.focus(); }, close = () => { ov.hidden = true; };
+  document.addEventListener('click', e => { if (e.target.closest('[data-user]')) open(); else if (e.target.closest('[data-lgx]') || e.target === ov) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 }
 // header shrink on scroll
 const hd = document.querySelector('.hd');
@@ -151,7 +167,7 @@ document.querySelectorAll('.nav .dd').forEach(w => {
 document.querySelectorAll('[data-burg]').forEach(b => b.onclick = () => { const o = hd.classList.toggle('menu'); b.setAttribute('aria-expanded', o); });
 document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => hd && hd.classList.remove('menu')));
 // product card renderer, shared
-window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${p.img}" alt="${esc(((NL.brand(p.brand) || {}).name || '') + ' ' + p.name + (p.w ? ', ' + p.w : ''))}" loading="lazy"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
+window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${esc(p.img)}" alt="${esc(((NL.brand(p.brand) || {}).name || '') + ' ' + p.name + (p.w ? ', ' + p.w : ''))}" loading="lazy"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
 </div>
 <div class="cf"><dl><dt>Вага</dt><dd>${esc(p.w)}</dd>${p.block ? `<dt>У блоці</dt><dd>${p.block} шт.</dd>` : ''}${p.price ? `<dt>Ціна</dt><dd class="pr">${esc(p.price)} грн / бл.</dd>` : ''}</dl>
 <div class="add"><div class="st"><button type="button" data-d="-1" aria-label="Менше">−</button><input aria-label="Кількість блоків" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="Більше">+</button></div><button class="plus" data-add="${p.id}" title="Додати в замовлення">Додати</button></div></div></article>`;

@@ -7,7 +7,7 @@
 <title>NikoLine: панель керування</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="css/f/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1799050000">
+<link rel="stylesheet" href="css/site.css?v=1799200000">
 <style>
 body{background:#F4F5F8}
 .ah{background:var(--blue);color:#fff}
@@ -91,7 +91,7 @@ body{background:#F4F5F8}
 <header class="ah"><div class="wrap"><img src="img/l/nikoline.svg" alt="NikoLine"><b>Панель керування</b><span class="sp"><a href="index.html" target="_blank">Відкрити сайт ↗</a><button type="button" id="out" hidden>Вийти</button></span></div></header>
 <main class="wrap" id="app"><p class="note" style="margin-top:28px">Завантаження…</p></main>
 <script src="js/data.js?v=1799130000"></script>
-<script src="js/config.js?v=1799000000"></script>
+<script src="js/config.js?v=1799200000"></script>
 <script>
 {
 const app = document.getElementById('app'), SHEET = 'https://docs.google.com/spreadsheets/d/' + NL_CFG.sheet + '/edit';
@@ -114,7 +114,7 @@ const loginView = msg => {
   f.onsubmit = e => { e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Перевіряю…';
     NL.login(f.l.value.trim(), f.p.value).then(r => { b.disabled = false; b.textContent = 'Увійти';
       if (r.ok && r.admin) { localStorage.setItem('nl-auth', JSON.stringify({ login: r.login, token: r.token })); location.reload(); }
-      else document.getElementById('e').textContent = r.ok ? 'Цей логін не має прав адміністратора.' : r.err ? 'Немає зв’язку із сервером.' : 'Невірний логін або пароль.'; }); };
+      else document.getElementById('e').textContent = r.ok ? 'Цей логін не має прав адміністратора.' : r.locked ? 'Забагато спроб. Спробуйте за 10 хвилин.' : r.err ? 'Немає зв’язку із сервером.' : 'Невірний логін або пароль.'; }); };
 };
 
 let S = [], PM = 'pc';
@@ -263,7 +263,7 @@ const pdraw = () => {
 };
 const productsView = () => {
   const sec = document.getElementById('sec');
-  sec.innerHTML = `<div class="bar pbar"><button class="btn" id="psave">Зберегти зміни</button><input class="srch" id="pq" type="search" placeholder="Пошук: перо, краб, 110 г"><button class="btn2" id="pcol" title="Додати колонку цін для нової категорії клієнтів">+ Колонка цін</button><span class="dirty" id="pdirty" hidden>Є незбережені зміни</span></div>
+  sec.innerHTML = `<div class="bar pbar"><button class="btn" id="psave">Зберегти зміни</button><input class="srch" id="pq" type="search" placeholder="Знайти"><button class="btn2" id="pcol" title="Додати колонку цін для нової категорії клієнтів">+ Колонка цін</button><span class="dirty" id="pdirty" hidden>Є незбережені зміни</span></div>
   <div class="chips" id="pchips"></div>
   <p class="note">Тут усі товари каталогу. Порядок тут = порядок на сайті. Ціни бачать лише клієнти, які увійшли (кожна категорія клієнтів — своя колонка цін). Зняти «На сайті» = сховати товар, не видаляючи.</p>
   <div id="plist"><p class="note">Завантажую товари…</p></div>`;

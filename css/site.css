@@ -615,3 +615,5 @@ main.k{overflow-x:clip}
 .find input:focus::placeholder{opacity:0}
 .find:hover,.find:focus-within{box-shadow:0 0 0 1px var(--blue)}
 @media(max-width:720px){.find{width:100%}}
+.csum{margin:14px 0 0;font-size:15px}
+@media(max-width:350px){.kban h1{font-size:34px!important}}

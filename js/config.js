@@ -26,22 +26,22 @@ const SLIDES = [
 ];
 const NL_CACHE = 'nl-data-v1';
 NL.useSlides = list => { if (Array.isArray(list) && list.length) NL.slides = list.filter(s => s.show !== false); };
-if (!NL.auth) {
+{
   NL.useSlides(SLIDES);
   try { const c = JSON.parse(localStorage.getItem(NL_CACHE) || 'null'); if (c) { NL.useRows(c.rows || []); NL.useSlides(c.slides); } } catch (e) {}
 }
 // відповідь Apps Script
 window.NLapi = res => {
   try {
-    const was = [JSON.stringify(NL.products), JSON.stringify(NL.slides)];
+    const was = [JSON.stringify(NL.products), JSON.stringify(NL.slides)], had = !!NL.auth;
     NL.useRows(res.rows || []);
     NL.client = res.client || null;
     NL.useSlides(res.slides);
     // ціни клієнтів у копію не потрапляють: її пишемо лише для гостей
     if (!NL.auth) try { localStorage.setItem(NL_CACHE, JSON.stringify({ rows: res.rows, slides: res.slides })); } catch (e) {}
-    const detail = { products: was[0] !== JSON.stringify(NL.products), slides: was[1] !== JSON.stringify(NL.slides) };
-    if (detail.products || detail.slides) document.dispatchEvent(new CustomEvent('nl:data', { detail }));
+    const detail = { products: was[0] !== JSON.stringify(NL.products), slides: was[1] !== JSON.stringify(NL.slides), client: had };
     if (NL.auth && !NL.client) { localStorage.removeItem('nl-auth'); NL.auth = null; }
+    if (detail.products || detail.slides || detail.client) document.dispatchEvent(new CustomEvent('nl:data', { detail }));
   } catch (e) { console.warn('NikoLine: товари не прочитано', e); }
 };
 // відповідь Google Таблиці (запасний варіант, без цін)
@@ -52,10 +52,10 @@ window.NLsheet = res => {
   } catch (e) { console.warn('NikoLine: таблицю не прочитано', e); }
 };
 NL.q = o => Object.entries(o).filter(([, v]) => v).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
-if (NL_CFG.api && !NL.auth) {
-  const s = document.createElement('script'); s.async = true; s.src = NL_CFG.api + '?' + NL.q({ action: 'products', cb: 'NLapi' }); document.head.appendChild(s);
+if (NL_CFG.api && !(NL.auth && /admin/.test(location.pathname))) {
+  const s = document.createElement('script'); s.async = true; s.src = NL_CFG.api + '?' + NL.q({ action: 'products', cb: 'NLapi', login: NL.auth && NL.auth.login, token: NL.auth && NL.auth.token }); document.head.appendChild(s);
 }
-// клієнт, який увійшов, чекає на відповідь: йому потрібні його ціни
+// панель керування чекає на відповідь: їй треба знати, чи це адміністратор
 else if (NL_CFG.api) document.write('<script src="' + NL_CFG.api + '?' + NL.q({ action: 'products', cb: 'NLapi', login: NL.auth && NL.auth.login, token: NL.auth && NL.auth.token }) + '"><\/script>');
 else if (NL_CFG.sheet) document.write('<script src="https://docs.google.com/spreadsheets/d/' + NL_CFG.sheet + '/gviz/tq?tqx=out:json;responseHandler:NLsheet&headers=1&sheet=' + encodeURIComponent('Товари') + '"><\/script>');
 // заявки й повідомлення → Apps Script (таблиця + Telegram)
@@ -63,12 +63,7 @@ else if (NL_CFG.sheet) document.write('<script src="https://docs.google.com/spre
 window.NLsend = data => NL_CFG.api
   ? fetch(NL_CFG.api, { method: 'POST', signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign(data, NL.auth ? { login: NL.auth.login, token: NL.auth.token } : {})) }).then(r => r.text()).then(t => t.trim() === 'ok').catch(() => false)
   : Promise.resolve(null);
-// вхід клієнта (JSONP)
-NL.login = (login, password) => new Promise(ok => {
-  if (!NL_CFG.api) return ok({ ok: false, off: true });
-  const s = document.createElement('script'), t = setTimeout(() => ok({ ok: false, err: true }), 15000);
-  window.NLauthCb = r => { clearTimeout(t); s.remove(); ok(r); };
-  s.onerror = () => { clearTimeout(t); ok({ ok: false, err: true }); };
-  s.src = NL_CFG.api + '?' + NL.q({ action: 'login', cb: 'NLauthCb', login, password });
-  document.head.appendChild(s);
-});
+// вхід клієнта: пароль іде в тілі запиту, а не в адресі
+NL.login = (login, password) => !NL_CFG.api ? Promise.resolve({ ok: false, off: true })
+  : fetch(NL_CFG.api, { method: 'POST', signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'login', login, password }) })
+    .then(r => r.json()).catch(() => ({ ok: false, err: true }));
