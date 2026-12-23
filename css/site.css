@@ -621,3 +621,24 @@ main.k{overflow-x:clip}
 .ab-z>.px-i{background-position:center 74%}
 .ab-z:before{background:linear-gradient(90deg,rgba(20,38,80,.72),rgba(20,38,80,.22) 55%,rgba(20,38,80,0) 85%)}
 @media(max-width:720px){.ab-z:before{background:linear-gradient(180deg,rgba(20,38,80,.15),rgba(20,38,80,.72))}.ab-z>.px-i{background-position:62% 74%}}
+/* about, «Що ми виробляємо»: clean photo with one big word; veil, text and logos come on hover, focus or tap */
+.dv{container-type:inline-size;cursor:default}
+.dv:before,.dv:hover:before{background:linear-gradient(180deg,rgba(10,16,32,.8) 0%,rgba(10,16,32,.62) 45%,rgba(10,16,32,.76) 100%);opacity:0;transition:opacity .45s}
+.dvw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:800 16cqw/1.02 Rubik,Manrope,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.65),0 4px 22px rgba(0,0,0,.75),0 0 60px rgba(0,0,0,.5);pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.dvw.dk{color:#24140A;text-shadow:0 0 3px rgba(255,240,205,.9),0 0 14px rgba(255,238,200,.95),0 0 34px rgba(255,236,195,.9)}
+.dv-w1{font-size:20cqw}.dv-w4{font-size:27cqw}
+.dvd{flex:1;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.dv.on:before,.dv:focus-within:before{opacity:1}
+.dv.on .dvw,.dv:focus-within .dvw{opacity:0;transform:scale(1.06)}
+.dv.on .dvd,.dv:focus-within .dvd{opacity:1;transform:none;pointer-events:auto}
+@media(hover:hover){
+.dv:hover:before{opacity:1}
+.dv:hover .dvw{opacity:0;transform:scale(1.06)}
+.dv:hover .dvd{opacity:1;transform:none;pointer-events:auto}
+}
+@media(hover:none){
+.dv{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dv:after{content:"+";position:absolute;right:14px;bottom:14px;width:38px;height:38px;display:grid;place-items:center;font:500 26px/1 Rubik,sans-serif;color:#fff;background:var(--blue)}
+.dv.on:after{content:"×"}
+}
+@media(prefers-reduced-motion:reduce){.dvw,.dvd,.dv:before{transition:none!important}}
