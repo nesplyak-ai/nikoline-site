@@ -15,6 +15,7 @@ body{background:#0F6B3C;color:#FFFFFF}
 .bk{display:grid;grid-template-columns:repeat(3,1fr)}
 .bk>div{padding:44px 40px;min-height:240px;display:flex;flex-direction:column;gap:10px;font-family:Manrope}
 .sb{font:900 60px/1 Rubik,Manrope,sans-serif}
+.bk b{font-size:22px}
 .ab2{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.14)}
 .ab2>div{padding:56px 48px}
 .ab2 h2{font-size:clamp(32px,4vw,52px);line-height:1;font-weight:900;text-transform:uppercase;margin:0 0 20px}
@@ -26,7 +27,15 @@ body{background:#0F6B3C;color:#FFFFFF}
 .kf{background:rgba(0,0,0,.35);color:#ddd;padding:28px 0;font-size:14px}
 .kf .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
 .kf nav{display:flex;gap:18px;flex-wrap:wrap}.kf a:hover{color:#fff}
-@media(max-width:800px){.hero{min-height:0;padding-top:28px;padding-bottom:28px;grid-template-columns:1fr}.hero .pk{max-height:320px}.bk{grid-template-columns:1fr}.bk>div{padding:24px 20px;min-height:0}.sb{font-size:44px}.ab2{grid-template-columns:1fr}.ab2>div{padding:32px 20px}}
+@media(max-width:800px){.hero{min-height:0;padding-top:28px;padding-bottom:28px;grid-template-columns:1fr}.hero .pk{max-height:320px}.bk>div{padding:22px 12px;min-height:150px;gap:6px}.bk b{font-size:17px}.bk span:last-child{font-size:13px;line-height:1.35}.sb{font-size:40px}.ab2{grid-template-columns:1fr}.ab2>div{padding:32px 20px}}
+/* white strip with small piles of every pasta shape; each one sways a little */
+.piles{background:#fff;display:flex;flex-wrap:wrap;justify-content:center;padding:clamp(22px,2.4vw,44px) 2vw}
+.piles div{flex:0 0 calc(100%/7);aspect-ratio:1.25;display:grid;place-items:center}
+.piles img{width:calc(var(--w)*.86);height:auto;animation:pile var(--t) ease-in-out infinite alternate}
+.piles div:nth-child(even) img{animation-delay:-3s}
+@keyframes pile{from{transform:translateY(4%) rotate(calc(var(--r)*-1))}to{transform:translateY(-4%) rotate(var(--r))}}
+@media(max-width:800px){.piles div{flex-basis:25%}}
+@media(prefers-reduced-motion:reduce){.piles img{animation:none}}
 .kas{background:#E2262B;color:#fff}
 .kas .go{background:#fff;color:#E2262B}
 </style>
@@ -66,11 +75,21 @@ body{background:#0F6B3C;color:#FFFFFF}
 <div class="pks"><img class="pk" src="img/p/nikolini-makarony-900g.webp" alt="Nikolini" style="transform:rotate(-7deg)"></div>
 </section>
 
-<section class="bk"><div style="background:rgba(0,0,0,.18)"><span class="sb">8</span><b style="font-size:22px">форм пасти</b><span style="opacity:.8">від павутинки до гребінця</span></div><div style="background:#E2262B;color:#fff"><span class="sb">900</span><b style="font-size:22px">г</b><span style="opacity:.8">у кожній пачці</span></div><div style="background:rgba(255,255,255,.12)"><span class="sb">10</span><b style="font-size:22px">пачок</b><span style="opacity:.8">у блоці</span></div></section>
+<section class="bk"><div style="background:#008D40;color:#fff"><span class="sb">8</span><b>форм пасти</b><span style="opacity:.9">від павутинки до гребінця</span></div><div style="background:#fff;color:#0F6B3C"><span class="sb">900</span><b>г</b><span style="opacity:.9">у кожній пачці</span></div><div style="background:#E2262B;color:#fff"><span class="sb">10</span><b>пачок</b><span style="opacity:.9">у блоці</span></div></section>
 
 <section class="ab2" id="about">
 <div><h2>Італійський характер</h2><p>Nikolini — паста для тих, хто любить італійську кухню. Класичні форми, щільна текстура і рівне варіння: соус тримається на кожній макаронині.</p></div>
 <div><ul><li>Класичні італійські форми</li><li>Щільна текстура</li><li>Рівне варіння</li><li>Контроль якості у власній лабораторії</li></ul></div>
+</section>
+
+<section class="piles" aria-label="Форми пасти Nikolini">
+<div><img src="img/p/pile-mushlia.webp" width="315" height="241" alt="Паста Nikolini, мушля" loading="lazy" style="--w:76%;--t:5.5s;--r:4deg"></div>
+<div><img src="img/p/pile-hramofon.webp" width="367" height="270" alt="Паста Nikolini, грамофон" loading="lazy" style="--w:89%;--t:7s;--r:-4deg"></div>
+<div><img src="img/p/pile-hrebinets.webp" width="345" height="270" alt="Паста Nikolini, гребінець" loading="lazy" style="--w:84%;--t:6.2s;--r:3deg"></div>
+<div><img src="img/p/pile-rizhka.webp" width="306" height="244" alt="Паста Nikolini, ріжка" loading="lazy" style="--w:74%;--t:5s;--r:-5deg"></div>
+<div><img src="img/p/pile-pero.webp" width="348" height="205" alt="Паста Nikolini, перо" loading="lazy" style="--w:84%;--t:6.6s;--r:3deg"></div>
+<div><img src="img/p/pile-spiral.webp" width="381" height="241" alt="Паста Nikolini, спіраль" loading="lazy" style="--w:92%;--t:7.4s;--r:-3deg"></div>
+<div><img src="img/p/pile-pavutynka.webp" width="375" height="231" alt="Паста Nikolini, павутинка" loading="lazy" style="--w:91%;--t:5.8s;--r:4deg"></div>
 </section>
 
 <a class="kas" id="range" href="catalog.html#nikolini"><span class="wrap"><b>Уся лінійка Nikolini</b><span class="go">Дивитись асортимент →</span></span></a>
