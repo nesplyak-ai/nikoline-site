@@ -12,7 +12,7 @@ window.NL = {
   // [brand, cat, name, weight, units per block, image, on home page]
   rows: [
     ['vip','seeds','Насіння соняшника','110 г',20,'hq-vip-nasinnia'],
-    ['vip','seeds','Насіння соняшника MEGA','180 г',12,'hq-vip-nasinnia',1],
+    ['vip','seeds','Насіння соняшника MEGA','180 г',12,'hq-vip-nasinnia-mega',1],
     ['vip','seeds','Насіння соняшника солоне','100 г',20,'hq-vip-solone'],
     ['vip','seeds','Насіння солоне MEGA','160 г',12,'hq-vip-solone-mega'],
     ['vip','seeds','Ядро соняшника','60 г',12,'hq-vip-yadro-60g'],

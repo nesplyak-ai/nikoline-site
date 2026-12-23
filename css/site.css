@@ -604,3 +604,6 @@ main.k{overflow-x:clip}
 .bgi.wait{opacity:0}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-group(*){animation-duration:.18s}
+/* card facts: «У блоці» and «20 шт.» stay on one line in narrow cards */
+.card dt,.card dd:not(.pr){white-space:nowrap}
+@media(min-width:721px) and (max-width:1500px){.card dl{font-size:13.5px;gap:2px 8px}}
