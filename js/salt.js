@@ -1,7 +1,7 @@
 // Salt shower for the Khrustyk seed: <div class="boy salt"><svg class="shk"><div class="bd"><img class="a"><img class="b"></div></div>
 // A big shaker dips in from the top edge and pours white crystals. Most run down the sides of the seed, some slide over
 // its front and stick for a while; all land on a flat bed of salt, like on the green pack. The seed sways, eyes closed.
-// Runs only while the block is on screen; with "reduce motion" only the still bed of salt is drawn.
+// Starts once the whole block has been scrolled into view, runs while it is on screen and starts over on the next visit; with "reduce motion" only the still bed of salt is drawn.
 document.querySelectorAll('.salt').forEach(box => {
   const seed = box.querySelector('.a'), body = box.querySelector('.bd'), shaker = box.querySelector('.shk');
   const layer = cls => { const cv = document.createElement('canvas'); cv.className = cls; cv.setAttribute('aria-hidden', 'true'); box.append(cv); return cv.getContext('2d'); };
@@ -131,12 +131,21 @@ document.querySelectorAll('.salt').forEach(box => {
   const init = () => {
     shape(); size(); paint();
     if (still) return;
-    let last = 0, on = false, raf = 0, vis = false, w0 = innerWidth;
+    let last = 0, on = false, raf = 0, vis = false, ready = false, w0 = innerWidth;
+    const block = box.closest('section') || box;
     const loop = t => { const dt = Math.min(.034, (t - last) / 1000 || 0); last = t; step(dt); paint(); raf = on ? requestAnimationFrame(loop) : 0; };
-    const run = () => { on = vis && !document.hidden; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-    new IntersectionObserver(e => { vis = e[e.length - 1].isIntersecting; run(); }, { threshold: .1 }).observe(box);
+    const run = () => { on = vis && ready && !document.hidden; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    // the bottom edge of the block is on screen; a block taller than the screen (phones) counts from the seed itself
+    const check = () => {
+      if (ready || !vis) return;
+      const el = block.offsetHeight <= innerHeight - 84 ? block : box;
+      if (el.getBoundingClientRect().bottom <= innerHeight + 2) { ready = true; run(); }
+    };
+    const reset = () => { ready = false; time = due = 0; salt = []; step(0); paint(); };
+    new IntersectionObserver(e => { vis = e[e.length - 1].isIntersecting; if (vis) check(); else if (ready) reset(); run(); }, { threshold: .1 }).observe(box);
+    addEventListener('scroll', check, { passive: true });
     document.addEventListener('visibilitychange', run);
-    addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; salt = []; size(); paint(); } });
+    addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; salt = []; size(); paint(); } check(); });
   };
   seed.loading = 'eager';
   if (seed.complete && seed.naturalWidth) init(); else seed.addEventListener('load', init, { once: true });
