@@ -12,8 +12,32 @@ body{background:#FFD21F;color:#111}
 .kf nav{display:flex;gap:18px;flex-wrap:wrap}.kf a:hover{color:#fff}
 .kh{background:#FFD21F;color:#111}
 .kbtn{display:inline-flex;background:#111;color:#FFD21F;padding:16px 26px;font-weight:800;border-radius:2px;align-self:flex-start;font-family:Manrope}
-/* temporary banner made of packs, until the drawn one arrives (then use .kban as on vip.html) */
-.kbt{background:radial-gradient(circle at 72% 55%,#FFF07A 0,#FFD21F 46%,#FBB800 100%)}
+/* banner: Vasyl's background + three live packs. On load they jump in one by one and smile,
+   then every few seconds they wiggle, blink and grin again. The mouth is a separate layer over a pack without a mouth */
+.kbt{position:relative;background:#FFC903 url(img/ph/brand-hrustyk.webp) center/cover;aspect-ratio:1493/640;max-height:max(520px,calc(100vh - 84px));width:100%}
+.kbt .wrap{position:static;display:flex;align-items:center;max-width:none;height:100%;min-height:0;padding:0 0 0 5vw;box-sizing:border-box}
+.kbt h1{font-size:5.6vw}.kbt p{font-size:max(15px,1.35vw);max-width:32vw;margin:1.4vw 0 2vw}
+.kbt-t{position:relative;z-index:2}
+.kbt .kbtn{font-size:max(16px,1.15vw);padding:max(15px,1.15vw) max(24px,1.9vw)}
+.kbt-p{position:absolute;left:44%;right:6.5%;top:0;bottom:0;display:block}
+.hp{position:absolute;left:50%;top:50%;height:var(--h);aspect-ratio:var(--w)/900;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r))}
+.hp-classic{--h:84%;--x:0%;--y:0%;--r:0deg}
+.hp-solone{--h:71%;--x:-66%;--y:4%;--r:-10deg}
+.hp-harbuz{--h:71%;--x:71%;--y:4%;--r:10deg}
+.hp .in{position:absolute;inset:0;transform-origin:50% 92%;animation:hpin .75s calc(.15s + var(--i)*.22s) cubic-bezier(.25,1.45,.45,1) both,hpjig 7s calc(3.2s + var(--i)*.28s) ease-in-out infinite}
+.kbt-p .hp img{position:absolute;left:0;top:0;width:100%;height:auto;margin:0;transform:none;z-index:auto;filter:none}
+.kbt-p .hp img:first-child{filter:drop-shadow(0 22px 26px rgba(120,60,0,.35))}
+.kbt-p .hp .mo{transform-origin:50% 45%;animation:hpsmile .7s calc(.95s + var(--i)*.22s) cubic-bezier(.3,1.7,.5,1) both,hpgrin 7s calc(3.2s + var(--i)*.28s) ease-in-out infinite}
+.hp svg{position:absolute;inset:0;width:100%;height:100%}
+.lid{transform:scaleY(0);transform-origin:0 -34px;animation:hpblink 3.5s calc(2.2s + var(--i)*.5s) linear infinite}
+@keyframes hpin{from{opacity:0;transform:translateY(55%) scale(.7)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes hpsmile{from{transform:scale(.42,.12)}to{transform:none}}
+@keyframes hpjig{0%,17%,to{transform:none}2%{transform:scale(1.04,.95)}5%{transform:translateY(-6%) rotate(-4deg) scale(.98,1.03)}8%{transform:translateY(0) rotate(4deg)}10.5%{transform:rotate(-3deg)}13%{transform:rotate(2deg)}15%{transform:rotate(-1deg)}}
+@keyframes hpgrin{0%,24%,to{transform:none}2%{transform:scale(.7,.45)}6%,18%{transform:scale(1.2,1.34)}}
+@keyframes hpblink{0%,5%,to{transform:scaleY(0)}1.5%,3.5%{transform:scaleY(1)}}
+@media(max-width:800px){.kbt{aspect-ratio:auto;max-height:none;background:#FFC903}.kbt .wrap{flex-direction:column;align-items:stretch;height:auto;padding:0 16px 36px}.kbt h1{font-size:46px}.kbt p{font-size:18px;max-width:none;margin:16px 0 22px}.kbt-p{order:-1;position:relative;left:auto;right:auto;height:86vw;max-height:460px;margin:0 -16px 26px;background:url(img/ph/brand-hrustyk.webp) 73% 50%/cover}
+.hp-classic{--h:80%}.hp-solone,.hp-harbuz{--h:64%}.hp-solone{--x:-52%}.hp-harbuz{--x:57%}}
+@media(prefers-reduced-motion:reduce){.hp .in,.kbt-p .hp .mo,.lid{animation:none}}
 .kpk{color:#fff}
 .kpk a{--a:-4deg}.kpk a:nth-child(even){--a:4deg}
 .t-r{background:radial-gradient(circle at 50% 62%,#F0483C 0,#C8171F 75%)}
@@ -67,7 +91,23 @@ body{background:#FFD21F;color:#111}
 <div class="kbt-t"><h1>Веселе<br>насіння</h1>
 <p>Смажене насіння соняшника й гарбуза та солоне ядро в яскравій пачці, яка піднімає настрій.</p>
 <a class="kbtn" href="catalog.html#hrustyk">Дивитись асортимент →</a></div>
-<div class="kbt-p"><img src="img/p/hru-solone.webp" width="711" height="900" alt="Хрустик солоне"><img src="img/p/hru-classic.webp" width="592" height="900" alt="Хрустик класичне"><img src="img/p/hru-harbuz.webp" width="661" height="900" alt="Хрустик гарбуз"></div>
+<div class="kbt-p">
+<span class="hp hp-solone" style="--w:711;--i:1"><span class="in">
+<img src="img/p/hru-solone-f.webp" width="711" height="900" alt="Хрустик солоне">
+<img class="mo" src="img/p/hru-solone-m.webp" width="123" height="77" alt="" style="left:36.85%;top:59.44%;width:17.30%">
+<svg viewBox="0 0 711 900" aria-hidden="true"><g transform="translate(307 492) rotate(9)"><g class="lid"><ellipse rx="23" ry="33" fill="#23252a"/><path d="M-20 6Q0 20 20 6" fill="none" stroke="#777" stroke-width="3.500" stroke-linecap="round"/></g></g><g transform="translate(367 505) rotate(9)"><g class="lid"><ellipse rx="23" ry="33" fill="#23252a"/><path d="M-20 6Q0 20 20 6" fill="none" stroke="#777" stroke-width="3.500" stroke-linecap="round"/></g></g></svg>
+</span></span>
+<span class="hp hp-harbuz" style="--w:661;--i:2"><span class="in">
+<img src="img/p/hru-harbuz-f.webp" width="661" height="900" alt="Хрустик гарбуз">
+<img class="mo" src="img/p/hru-harbuz-m.webp" width="156" height="95" alt="" style="left:35.70%;top:62.78%;width:23.60%">
+<svg viewBox="0 0 661 900" aria-hidden="true"><g transform="translate(291 518) rotate(9)"><g class="lid"><ellipse rx="27" ry="39" fill="#E3C47C"/><path d="M-24 6Q0 23 24 6" fill="none" stroke="#4a3a1c" stroke-width="3.500" stroke-linecap="round"/></g></g><g transform="translate(365 534) rotate(9)"><g class="lid"><ellipse rx="27" ry="39" fill="#E3C47C"/><path d="M-24 6Q0 23 24 6" fill="none" stroke="#4a3a1c" stroke-width="3.500" stroke-linecap="round"/></g></g></svg>
+</span></span>
+<span class="hp hp-classic" style="--w:592;--i:0"><span class="in">
+<img src="img/p/hru-classic-f.webp" width="592" height="900" alt="Хрустик класичне">
+<img class="mo" src="img/p/hru-classic-m.webp" width="124" height="84" alt="" style="left:36.82%;top:60.89%;width:20.95%">
+<svg viewBox="0 0 592 900" aria-hidden="true"><g transform="translate(265 505) rotate(9)"><g class="lid"><ellipse rx="23" ry="33" fill="#23252a"/><path d="M-20 6Q0 20 20 6" fill="none" stroke="#777" stroke-width="3.500" stroke-linecap="round"/></g></g><g transform="translate(325 518) rotate(9)"><g class="lid"><ellipse rx="23" ry="33" fill="#23252a"/><path d="M-20 6Q0 20 20 6" fill="none" stroke="#777" stroke-width="3.500" stroke-linecap="round"/></g></g></svg>
+</span></span>
+</div>
 </div></section>
 
 <section class="kab" id="about">
