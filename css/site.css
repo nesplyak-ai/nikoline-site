@@ -424,11 +424,13 @@ body:not(.rdy)>footer,body:not(.rdy) #brands~section,body:not(.rdy) #range~secti
 .fm:hover .fm-go,.fm:focus-visible .fm-go{color:#fff}
 .fm-road{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}
 .fm-truck{transform:translateX(75px)}
-.fm-pick{border:0;padding:0;margin:0 0 6px;display:grid;grid-template-columns:1fr 1fr;min-width:0}
+.fm-pick{border:0;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;min-width:0}
 .fm-pick legend{padding:0;margin-bottom:10px;font-weight:800}
 .fm-pick label{position:relative;cursor:pointer}
-.of .fm-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
-.fm-pick span{display:flex;align-items:center;height:100%;box-sizing:border-box;min-height:48px;padding:8px 14px;font-size:15px;font-weight:700;line-height:1.25;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.fm-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.fm-pick span{display:flex;flex-direction:column;justify-content:space-between;gap:12px;height:100%;box-sizing:border-box;padding:18px 16px 14px;transition:background .2s,color .2s;font-size:15px;font-weight:700;line-height:1.25;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.fm-pick svg{display:block;width:100%;max-width:150px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fm-pick input:hover+span{background:rgba(255,255,255,.1)}
 .fm-pick input:checked+span{background:#fff;color:var(--blue2)}
 .fm-pick input:focus-visible+span{outline:2px solid #F5B800;outline-offset:-2px}
 @media(prefers-reduced-motion:no-preference){
