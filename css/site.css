@@ -548,3 +548,6 @@ main.k{overflow-x:clip}
 .kbt-p img:nth-child(2){position:relative;z-index:1;width:43%}
 .kbt-p img:nth-child(3){transform:rotate(11deg) translateY(5%);margin-left:-9%}
 @media(max-width:800px){.kbt .wrap{grid-template-columns:1fr;min-height:0;padding-top:28px;padding-bottom:36px}.kbt-p{order:-1}}
+
+/* the VIP crown is light, so the logo looks right a little above the middle (as in the catalogue heading) */
+.kbr .w[src*="w-vip"],.dv .lg img.w-vip,.klogo[src*="vip"]{translate:0 -8.5%}

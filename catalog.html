@@ -3,7 +3,7 @@
 <head>
 <title>Каталог продукції NikoLine: насіння, сухарики, макарони, хліб оптом</title>
 <meta name="description" content="Повний каталог NikoLine: насіння соняшника й гарбуза, сухарики й грінки, макарони, борошно, хліб. Оберіть кількість блоків і надішліть заявку менеджеру.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798600000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798800000">
 <style>
 .bt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:40px;background:rgba(30,58,118,.1)}
 .bt button{aspect-ratio:1;border:0;padding:18%;display:grid;place-items:center;position:relative;transition:filter .2s}
@@ -77,7 +77,7 @@ let b = 'all', q = '';
 const GH = { vip: '#1C1C1E', hrustyk: '#FFD500', hrustunchyk: '#0397DC', topchyk: 'radial-gradient(ellipse at center, #fff 0%, #E2E2E3 45%, #C9C9CA 100%)', mel: '#E3000F', nikolini: '#008D40', torhlib: '#703B00' };
 const fb = document.getElementById('fb'), list = document.getElementById('list');
 const tiles = () => {
-  fb.innerHTML = `<button type="button" class="all${b === 'all' ? ' on' : ''}" data-b="all"><img src="img/l/nikoline-ship.svg" alt=""><span class="t">Уся продукція</span></button>` + NL.brands.map(x => `<button type="button" data-b="${x.id}" class="lt${x.id === b ? ' on' : ''}" aria-label="${x.name}" title="${x.name}"><img class="m" src="img/l/tab-${x.id}-mt.webp" alt=""><img class="c" src="img/l/tab-${x.id}-c.webp?v=2" alt=""></button>`).join('');
+  fb.innerHTML = `<button type="button" class="all${b === 'all' ? ' on' : ''}" data-b="all"><img src="img/l/nikoline-ship.svg" alt=""><span class="t">Уся продукція</span></button>` + NL.brands.map(x => `<button type="button" data-b="${x.id}" class="lt${x.id === b ? ' on' : ''}" aria-label="${x.name}" title="${x.name}"><img class="m" src="img/l/tab-${x.id}-mt.webp?v=3" alt=""><img class="c" src="img/l/tab-${x.id}-c.webp?v=3" alt=""></button>`).join('');
 };
 const draw = () => {
   tiles();

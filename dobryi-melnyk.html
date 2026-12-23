@@ -3,7 +3,7 @@
 <head>
 <title>Добрий Мельник: макарони й борошно | NikoLine</title>
 <meta name="description" content="Добрий Мельник від NikoLine. Вісім форм макаронів і пшеничне борошно вищого ґатунку. Добрі продукти для щоденної домашньої кухні.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798700000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798800000">
 <style>
 body{background:#F6EACB;color:#7A1A12}
 .k{font-family:Rubik,Manrope,sans-serif}
@@ -15,6 +15,12 @@ body{background:#F6EACB;color:#7A1A12}
 /* heading and text stay in the sky above the windmills, the button sits at the bottom on the field.
    The whole picture is shown on wide monitors; it is only cut (from below) when the window is too low for it */
 .kban>img{max-height:max(520px,calc(100vh - 84px));object-position:50% 0}
+/* live layers of the same size and crop as the picture: clouds drift, the miller winks */
+.kban>.wink,.kban>.cl{position:absolute;left:0;top:0;pointer-events:none}
+.kban>.cl{animation:cl 13s ease-in-out infinite alternate;--d:2.6%}.kban>.cl2{animation-duration:17s;--d:2%}.kban>.cl3{animation-duration:21s;--d:2.4%}
+@keyframes cl{to{transform:translateX(var(--d))}}
+@media(max-width:800px){.kban>.cl1,.kban>.cl2{--d:-5%}.kban>.cl3{--d:5%}}
+@media(prefers-reduced-motion:reduce){.kban>.cl{animation:none}}
 .kban h1{color:#C8171F}.kban p{color:#5A120C}
 @media(min-width:801px){.kban .wrap{max-width:none;padding:2.4vw 0 3vw 5vw}.kban h1{font-size:4.8vw}.kban p{font-size:max(13px,1.35vw);line-height:1.4;max-width:32.5vw;margin:1vw 0 0}.kban .kbtn{margin-top:auto;padding:max(13px,1.25vw) max(22px,2.1vw);font-size:max(15px,1.2vw)}}
 @media(max-width:800px){.kban>img{object-position:91% 0}}
@@ -60,7 +66,11 @@ body{background:#F6EACB;color:#7A1A12}
 </div></header>
 <main class="k">
 <section class="kban">
-<img src="img/ph/brand-mel.webp?v=2" width="1493" height="640" alt="Добрий Мельник у вишиванці та солом'яному брилі серед пшеничного поля з млинами" fetchpriority="high">
+<img src="img/ph/brand-mel.webp?v=3" width="1493" height="640" alt="Добрий Мельник у вишиванці та солом'яному брилі серед пшеничного поля з млинами" fetchpriority="high">
+<img class="cl cl1" src="img/ph/mel-cloud-1.webp" width="1493" height="640" alt="">
+<img class="cl cl2" src="img/ph/mel-cloud-2.webp" width="1493" height="640" alt="">
+<img class="cl cl3" src="img/ph/mel-cloud-3.webp" width="1493" height="640" alt="">
+<img class="wink" src="img/ph/mel-wink.svg" width="1493" height="640" alt="">
 <div class="wrap">
 <h1>Макарони<br>й борошно</h1>
 <p>Вісім форм макаронів і борошно вищого ґатунку для щоденної домашньої кухні.</p>
@@ -89,12 +99,12 @@ body{background:#F6EACB;color:#7A1A12}
 </div></section>
 </main>
 <nav class="kbr" style="background:#C8261E" aria-label="Інші бренди NikoLine">
-<a href="vip.html" aria-label="VIP" title="VIP"><img class="w" src="img/l/w-vip.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-vip-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="khrustyk.html" aria-label="Хрустик" title="Хрустик"><img class="w" src="img/l/w-hrustyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-hrustyk-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="hrustunchyk.html" aria-label="Хрустунчик" title="Хрустунчик"><img class="w" src="img/l/w-hrustunchyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-hrustunchyk-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="topchyk.html" aria-label="Топчик" title="Топчик"><img class="w" src="img/l/w-topchyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-topchyk-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="nikolini.html" aria-label="Nikolini" title="Nikolini"><img class="w" src="img/l/w-nikolini.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-nikolini-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="torhlib.html" aria-label="Торговицький хліб" title="Торговицький хліб"><img class="w" src="img/l/w-torhlib.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-torhlib-c.webp?v=2" alt="" loading="lazy"></a>
+<a href="vip.html" aria-label="VIP" title="VIP"><img class="w" src="img/l/w-vip.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-vip-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="khrustyk.html" aria-label="Хрустик" title="Хрустик"><img class="w" src="img/l/w-hrustyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-hrustyk-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="hrustunchyk.html" aria-label="Хрустунчик" title="Хрустунчик"><img class="w" src="img/l/w-hrustunchyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-hrustunchyk-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="topchyk.html" aria-label="Топчик" title="Топчик"><img class="w" src="img/l/w-topchyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-topchyk-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="nikolini.html" aria-label="Nikolini" title="Nikolini"><img class="w" src="img/l/w-nikolini.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-nikolini-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="torhlib.html" aria-label="Торговицький хліб" title="Торговицький хліб"><img class="w" src="img/l/w-torhlib.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-torhlib-c.webp?v=3" alt="" loading="lazy"></a>
 </nav>
 <footer class="kf"><div class="wrap"><span>Добрий Мельник: бренд NikoLine · <a href="tel:+380969457955">+38 (096) 945 79 55</a></span><nav><a href="index.html">Головна</a><a href="catalog.html">Каталог</a><a href="about.html">Про компанію</a><a href="distribution.html">Дистрибуція</a></nav></div></footer>
 <script src="js/data.js?v=1798550000"></script>

@@ -3,7 +3,7 @@
 <head>
 <title>Хрустик: насіння соняшника й гарбуза | NikoLine</title>
 <meta name="description" content="Хрустик від NikoLine: смажене насіння соняшника й гарбуза, солоне ядро. Пачки від 40 до 180 г, акція «Шукай гроші». Замовлення оптом від виробника.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798700000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css?v=1798800000">
 <style>
 body{background:#FFD21F;color:#111}
 .k{font-family:Rubik,Manrope,sans-serif}
@@ -45,12 +45,20 @@ body{background:#FFD21F;color:#111}
 .t-o{background:radial-gradient(circle at 50% 62%,#FFC46B 0,#F28C1B 75%);color:#111}
 .t-g{background:radial-gradient(circle at 50% 62%,#3DB45F 0,#137A35 75%)}
 .kab{background:radial-gradient(circle at 50% 50%,#CBE94A 0,#A5CD16 60%,#93BC0C 100%);color:#16210A}
-.kab .boy{width:min(100%,300px);margin:0 auto;display:block;filter:drop-shadow(0 26px 26px rgba(30,50,0,.35));animation:hop 2.6s ease-in-out infinite alternate}
-@keyframes hop{from{transform:rotate(-5deg)}to{transform:translateY(-14px) rotate(5deg)}}
-@media(prefers-reduced-motion:reduce){.kab .boy{animation:none}}
-@media(max-width:800px){.kab .sd{display:none}.kab .boy{width:min(52vw,220px)}}
+/* salt shower: js/salt.js moves the seed, the shaker and the crystals */
+.kab .wrap{padding-top:28px;padding-bottom:60px}
+.kab .boy{position:relative;width:min(100%,260px);margin:0 auto;padding-top:128px}
+.shk{position:absolute;left:0;top:0;width:78px;height:auto;transform:translateX(118px) rotate(-8deg);z-index:1}
+.bd{position:relative;transform-origin:50% 95%}
+.bd img{display:block;width:100%;height:auto}.bd .a{filter:drop-shadow(0 22px 20px rgba(30,50,0,.3))}
+.bd .b{position:absolute;inset:0;opacity:0}.bd.on .b{opacity:1}
+.kab canvas{z-index:2}
+@media(max-width:1100px){.kab .sd:nth-of-type(2){display:none}}
+@media(max-width:800px){.kab .sd{display:none}.kab .boy{width:min(50vw,210px);padding-top:104px}.shk{width:62px}}
 .kas{background:#FFD21F;color:#111}
 .kas .go{background:#111;color:#FFD21F}
+/* brand strip: black logos on the brand yellow */
+.kbr{border-top:0}.kbr .w{filter:brightness(0)}.kbr a:nth-child(n){box-shadow:inset 1px 0 0 rgba(17,17,17,.16)!important}.kbr a:first-child{box-shadow:none!important}
 .kbuy{color:#FFD21F;background:linear-gradient(90deg,rgba(17,17,17,.84),rgba(17,17,17,.3)),url(img/ph/bg-nasinnia.webp) center/cover}
 .kbuy .kbtn{background:#FFD21F;color:#111}
 </style>
@@ -108,7 +116,10 @@ body{background:#FFD21F;color:#111}
 <svg class="sd" style="left:2%;top:12%;width:26px;--r:-28deg;--t:6s" viewBox="0 0 40 76" aria-hidden="true"><path d="M20 1C31 16 39 34 39 50C39 66 31 75 20 75S1 66 1 50C1 34 9 16 20 1Z" fill="#2B2B2B"/><path d="M20 8C16 28 15 52 18 72M25 14C28 32 29 52 26 70M13 20C8 36 8 54 12 68" fill="none" stroke="#8d8d8d" stroke-width="2.2" stroke-linecap="round"/><path d="M8 38C7 48 8 56 11 62" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></svg><svg class="sd" style="left:30%;top:84%;width:30px;--r:40deg;--t:7s" viewBox="0 0 40 76" aria-hidden="true"><path d="M20 1C31 16 39 34 39 50C39 66 31 75 20 75S1 66 1 50C1 34 9 16 20 1Z" fill="#2B2B2B"/><path d="M20 8C16 28 15 52 18 72M25 14C28 32 29 52 26 70M13 20C8 36 8 54 12 68" fill="none" stroke="#8d8d8d" stroke-width="2.2" stroke-linecap="round"/><path d="M8 38C7 48 8 56 11 62" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></svg><svg class="sd" style="left:39%;top:8%;width:24px;--r:18deg;--t:5.5s" viewBox="0 0 40 76" aria-hidden="true"><path d="M20 1C31 16 39 34 39 50C39 66 31 75 20 75S1 66 1 50C1 34 9 16 20 1Z" fill="#2B2B2B"/><path d="M20 8C16 28 15 52 18 72M25 14C28 32 29 52 26 70M13 20C8 36 8 54 12 68" fill="none" stroke="#8d8d8d" stroke-width="2.2" stroke-linecap="round"/><path d="M8 38C7 48 8 56 11 62" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></svg><svg class="sd" style="left:62%;top:10%;width:30px;--r:-35deg;--t:6.5s" viewBox="0 0 40 76" aria-hidden="true"><path d="M20 1C31 16 39 34 39 50C39 66 31 75 20 75S1 66 1 50C1 34 9 16 20 1Z" fill="#2B2B2B"/><path d="M20 8C16 28 15 52 18 72M25 14C28 32 29 52 26 70M13 20C8 36 8 54 12 68" fill="none" stroke="#8d8d8d" stroke-width="2.2" stroke-linecap="round"/><path d="M8 38C7 48 8 56 11 62" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></svg><svg class="sd" style="left:66%;top:82%;width:24px;--r:65deg;--t:7.5s" viewBox="0 0 40 76" aria-hidden="true"><path d="M20 1C31 16 39 34 39 50C39 66 31 75 20 75S1 66 1 50C1 34 9 16 20 1Z" fill="#2B2B2B"/><path d="M20 8C16 28 15 52 18 72M25 14C28 32 29 52 26 70M13 20C8 36 8 54 12 68" fill="none" stroke="#8d8d8d" stroke-width="2.2" stroke-linecap="round"/><path d="M8 38C7 48 8 56 11 62" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></svg><svg class="sd" style="left:94%;top:76%;width:32px;--r:24deg;--t:6s" viewBox="0 0 40 76" aria-hidden="true"><path d="M20 1C31 16 39 34 39 50C39 66 31 75 20 75S1 66 1 50C1 34 9 16 20 1Z" fill="#2B2B2B"/><path d="M20 8C16 28 15 52 18 72M25 14C28 32 29 52 26 70M13 20C8 36 8 54 12 68" fill="none" stroke="#8d8d8d" stroke-width="2.2" stroke-linecap="round"/><path d="M8 38C7 48 8 56 11 62" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></svg><svg class="sd" style="left:95%;top:10%;width:22px;--r:-50deg;--t:5s" viewBox="0 0 40 76" aria-hidden="true"><path d="M20 1C31 16 39 34 39 50C39 66 31 75 20 75S1 66 1 50C1 34 9 16 20 1Z" fill="#2B2B2B"/><path d="M20 8C16 28 15 52 18 72M25 14C28 32 29 52 26 70M13 20C8 36 8 54 12 68" fill="none" stroke="#8d8d8d" stroke-width="2.2" stroke-linecap="round"/><path d="M8 38C7 48 8 56 11 62" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></svg><svg class="sd" style="left:4%;top:86%;width:22px;--r:75deg;--t:7s" viewBox="0 0 40 76" aria-hidden="true"><path d="M20 1C31 16 39 34 39 50C39 66 31 75 20 75S1 66 1 50C1 34 9 16 20 1Z" fill="#2B2B2B"/><path d="M20 8C16 28 15 52 18 72M25 14C28 32 29 52 26 70M13 20C8 36 8 54 12 68" fill="none" stroke="#8d8d8d" stroke-width="2.2" stroke-linecap="round"/><path d="M8 38C7 48 8 56 11 62" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></svg>
 <div class="wrap">
 <div class="tx"><h2>Насінина з характером</h2><p>Усміхнена насінина на пачці одразу каже: Хрустик для гарного настрою. Його беруть у дорогу, на прогулянку, на футбол і в компанію друзів.</p></div>
-<img src="img/p/hru-mascot.webp" width="364" height="561" alt="Весела насінина Хрустик" class="boy" loading="lazy">
+<div class="boy salt">
+<svg class="shk" viewBox="0 0 80 118" aria-hidden="true"><g fill="#fff" stroke="#16210A" stroke-width="4" stroke-linejoin="round"><path d="M15 4H65Q72 4 71 12L62 78H18L9 12Q8 4 15 4Z"/><path d="M17 84H63Q62 114 40 114Q18 114 17 84Z"/><rect x="12" y="74" width="56" height="12" rx="6"/></g><path d="M58 16L53 60" stroke="#16210A" stroke-width="4" stroke-linecap="round" opacity=".28"/><g fill="#16210A"><circle cx="29" cy="94" r="2.800"/><circle cx="40" cy="94" r="2.800"/><circle cx="51" cy="94" r="2.800"/><circle cx="34" cy="104" r="2.800"/><circle cx="46" cy="104" r="2.800"/></g></svg>
+<div class="bd"><img class="a" src="img/p/hru-mascot.webp" width="364" height="561" alt="Весела насінина Хрустик під солоним душем"><img class="b" src="img/p/hru-mascot-b.webp" width="364" height="561" alt=""></div>
+</div>
 <ul class="ics"><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5C27 13 33 22 33 31C33 39 27.500 44 20 44S7 39 7 31C7 22 13 13 20 5Z"/><path d="M20 14C17.500 21 17 30 19 37M26 21C27.500 26 27.500 32 25.500 37M13.500 23C12 28 12 32 13.500 36"/><path d="M39 4.5Q39 11 45.5 11Q39 11 39 17.5Q39 11 32.5 11Q39 11 39 4.5Z"/></svg><span>Соняшник, гарбуз і ядро</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17H33L37 40Q37.500 44 33.500 44H14.500Q10.500 44 11 40Z"/><path d="M15 17C15 9 18.500 5 24 5S33 9 33 17"/><path d="M21 11V11.100M27 11V11.100M24 14V14.100M24 8.500V8.600"/><path d="M13 29H35"/></svg><span>Класичне або солоне</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5H33C31.500 17 31.500 31 33 43H7C8.500 31 8.500 17 7 5Z"/><path d="M7.500 10H32.500M7.500 38H32.500"/><path d="M20 16C23.500 20 25.500 23.500 25.500 27C25.500 30.500 23.200 32.500 20 32.500S14.500 30.500 14.500 27C14.500 23.500 16.500 20 20 16Z"/><path d="M40 8Q40 14 46 14Q40 14 40 20Q40 14 34 14Q40 14 40 8Z"/></svg><span>Яскрава пачка, помітна на полиці</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 5H31M19.500 5V18L8.500 37C6.500 40.500 8.500 44 12.500 44H35.500C39.500 44 41.500 40.500 39.500 37L28.500 18V5"/><path d="M13.500 29H34.500"/><circle cx="20" cy="36" r="2"/><circle cx="28" cy="34.500" r="1.400"/></svg><span>Контроль якості у власній лабораторії</span></li></ul>
 </div></section>
 
@@ -132,19 +143,20 @@ body{background:#FFD21F;color:#111}
 <a class="kbtn" href="distribution.html">Умови співпраці →</a>
 </div></section>
 </main>
-<nav class="kbr" style="background:#111" aria-label="Інші бренди NikoLine">
-<a href="vip.html" aria-label="VIP" title="VIP"><img class="w" src="img/l/w-vip.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-vip-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="hrustunchyk.html" aria-label="Хрустунчик" title="Хрустунчик"><img class="w" src="img/l/w-hrustunchyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-hrustunchyk-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="topchyk.html" aria-label="Топчик" title="Топчик"><img class="w" src="img/l/w-topchyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-topchyk-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="dobryi-melnyk.html" aria-label="Добрий Мельник" title="Добрий Мельник"><img class="w" src="img/l/w-mel.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-mel-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="nikolini.html" aria-label="Nikolini" title="Nikolini"><img class="w" src="img/l/w-nikolini.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-nikolini-c.webp?v=2" alt="" loading="lazy"></a>
-<a href="torhlib.html" aria-label="Торговицький хліб" title="Торговицький хліб"><img class="w" src="img/l/w-torhlib.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-torhlib-c.webp?v=2" alt="" loading="lazy"></a>
+<nav class="kbr" style="background:#FFD21F" aria-label="Інші бренди NikoLine">
+<a href="vip.html" aria-label="VIP" title="VIP"><img class="w" src="img/l/w-vip.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-vip-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="hrustunchyk.html" aria-label="Хрустунчик" title="Хрустунчик"><img class="w" src="img/l/w-hrustunchyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-hrustunchyk-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="topchyk.html" aria-label="Топчик" title="Топчик"><img class="w" src="img/l/w-topchyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-topchyk-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="dobryi-melnyk.html" aria-label="Добрий Мельник" title="Добрий Мельник"><img class="w" src="img/l/w-mel.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-mel-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="nikolini.html" aria-label="Nikolini" title="Nikolini"><img class="w" src="img/l/w-nikolini.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-nikolini-c.webp?v=3" alt="" loading="lazy"></a>
+<a href="torhlib.html" aria-label="Торговицький хліб" title="Торговицький хліб"><img class="w" src="img/l/w-torhlib.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-torhlib-c.webp?v=3" alt="" loading="lazy"></a>
 </nav>
 <footer class="kf"><div class="wrap"><span>Хрустик: бренд NikoLine · <a href="tel:+380969457955">+38 (096) 945 79 55</a></span><nav><a href="index.html">Головна</a><a href="catalog.html">Каталог</a><a href="about.html">Про компанію</a><a href="distribution.html">Дистрибуція</a></nav></div></footer>
 <script src="js/data.js?v=1798550000"></script>
 <script src="js/config.js?v=1797622300"></script>
 <script src="js/cart.js?v=1798500000"></script>
 <script src="js/loop.js?v=1798570000"></script>
+<script src="js/salt.js?v=1798700000"></script>
 <script src="js/reveal.js?v=1798270000"></script>
 </body>
 </html>

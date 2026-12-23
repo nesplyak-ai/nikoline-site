@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1493" height="640" viewBox="0 0 1493 640">
+<!-- Dobryi Melnyk winks: lies exactly over brand-mel.webp. a = half closed, b = closed -->
+<style>g.a,g.b{opacity:0;animation:a 6s 1.6s linear infinite}g.b{animation-name:b}
+@keyframes a{0%,1.2%{opacity:1}1.3%,10%{opacity:0}10.1%,11.2%{opacity:1}11.3%,to{opacity:0}}
+@keyframes b{0%,1.2%{opacity:0}1.3%,10%{opacity:1}10.1%,to{opacity:0}}
+@media(prefers-reduced-motion:reduce){g.a,g.b{animation:none}}</style>
+<defs><linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#FDD29D"/><stop offset="1" stop-color="#FDD6A0"/></linearGradient></defs>
+<g transform="translate(940 140) scale(.125)" stroke-linecap="round" stroke-linejoin="round">
+<g class="a"><path d="M694 372Q770 340 838 384Q872 420 876 500Q790 440 690 500Z" fill="url(#s)"/><path d="M684 508Q780 446 872 512" fill="none" stroke="#4A1C17" stroke-width="15"/><path d="M700 380Q770 335 838 392" fill="none" stroke="#4A1C17" stroke-width="7"/></g>
+<g class="b"><path d="M688 374Q740 340 800 356Q868 384 878 470L880 560Q884 650 850 650Q790 590 728 556Q690 548 640 546Q640 528 686 522Q676 430 688 374Z" fill="url(#s)"/>
+<path d="M648 548Q756 462 874 604Q764 500 648 548Z" fill="#4A1C17" stroke="#4A1C17" stroke-width="9"/><path d="M860 582L902 584M846 562L890 548" fill="none" stroke="#4A1C17" stroke-width="8"/>
+<path d="M712 452Q780 424 846 476" fill="none" stroke="#4A1C17" stroke-width="7"/><path d="M700 590Q760 588 806 640" fill="none" stroke="#C98A4B" stroke-width="6"/></g>
+</g></svg>
