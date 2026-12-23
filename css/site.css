@@ -642,3 +642,16 @@ main.k{overflow-x:clip}
 .dv.on:after{content:"×"}
 }
 @media(prefers-reduced-motion:reduce){.dvw,.dvd,.dv:before{transition:none!important}}
+/* home, «Продукція»: the last cell leads to the catalog; the number of products always fills whole rows */
+.more{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px 18px;color:#fff;background:var(--blue);border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s;container-type:inline-size}
+.more:hover,.more:focus-visible{background:var(--blue2)}
+.more b{font:700 clamp(17px,12.5cqw,28px)/1.15 Rubik,Manrope,sans-serif}
+.more span{font-size:15px;opacity:.9}
+.more img{width:62cqw;max-width:170px;height:auto;margin-bottom:12px;transform-origin:50% 90%;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.more:hover img{transform:translateX(6px) rotate(-4deg)}
+.more svg{width:56px;height:28px;margin-top:12px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.more:hover svg{transform:translateX(10px)}
+@media(max-width:1180px) and (min-width:901px){#pop .card:nth-child(n+8){display:none}}
+@media(max-width:900px) and (min-width:601px){#pop .card:nth-child(n+9){display:none}}
+@media(max-width:600px){.more{padding:16px 14px}.more span{font-size:13px}.more svg{margin-top:6px}}
+@media(max-width:345px){.card .cf{flex-direction:column;align-items:stretch;gap:0;padding:0}.card dl{margin:6px 8px}}

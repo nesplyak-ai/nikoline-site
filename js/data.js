@@ -66,7 +66,7 @@ window.NL = {
     ['nikolini','pasta','Макарони «Гребінець»','900 г',10,'nikolini-hrebinets'],
     ['nikolini','pasta','Макарони «Ріжка гладка»','900 г',10,'nikolini-rizhka-hladka'],
     ['nikolini','pasta','Макарони «Павутинка»','900 г',10,'nikolini-pavutynka'],
-    ['torhlib','bread','Хліб «Дует»','650 г','','hlib-duet'],
+    ['torhlib','bread','Хліб «Дует»','650 г','','hlib-duet',1],
     ['torhlib','bread','Хліб «Житній»','650 г','','hlib-zhytnii'],
     ['torhlib','bread','Хліб «Міський» різаний','450 г','','hlib-miskyi'],
     ['torhlib','bread','Батон «Молочний»','400 г','','hlib-baton-molochnyi'],

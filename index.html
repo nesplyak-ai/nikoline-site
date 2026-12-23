@@ -3,7 +3,7 @@
 <head>
 <title>NikoLine: насіння соняшника, сухарики, макарони, хліб оптом від виробника</title>
 <meta name="description" content="Виробник NikoLine: насіння соняшника й гарбузове, солоне насіння, сухарики й грінки, макарони, борошно та хліб. Оптові поставки по Західній Україні, замовлення онлайн.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="css/f/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/l/nikoline-slogan-text.svg" as="image" media="(min-width:861px)"><link rel="preload" href="img/l/nikoline-text.svg" as="image" media="(max-width:860px)"><link rel="preload" href="img/l/nikoline-ship.svg" as="image"><link rel="stylesheet" href="css/site.css?v=1799220000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="css/f/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/l/nikoline-slogan-text.svg" as="image" media="(min-width:861px)"><link rel="preload" href="img/l/nikoline-text.svg" as="image" media="(max-width:860px)"><link rel="preload" href="img/l/nikoline-ship.svg" as="image"><link rel="stylesheet" href="css/site.css?v=1799310000">
 <!-- SEO -->
 <link rel="canonical" href="https://new.nikoline.com.ua/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -145,9 +145,17 @@ const play = () => { if (!still && !auto) auto = setInterval(() => go(cur + 1), 
 if (document.readyState === 'complete') play(); else addEventListener('load', play);
 const stop = () => { still = true; if (auto) { clearInterval(auto); auto = null; } };
 ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => document.getElementById('brands').addEventListener(ev, stop, { passive: true }));
+// 9 товарів + плитка «уся продукція»: спершу по одному від кожного бренду, потім решта позначених «На головній»
 const pop = () => {
-document.getElementById('pop').innerHTML = NL.products.filter(p => p.top).slice(0, 8).map(NLcard).join('');
-document.querySelector('.sec .lnk[href="catalog.html"]').textContent = 'Увесь каталог: ' + NL.products.length + ' позицій →';
+  const seen = new Set(), first = [], rest = [];
+  NL.products.filter(p => p.top).forEach(p => { (seen.has(p.brand) ? rest : first).push(p); seen.add(p.brand); });
+  const show = first.concat(rest), n = NL.products.length;
+  // позначено менше дев'яти: добираємо іншими, щоб не лишалося порожніх клітинок
+  if (show.length < 9) show.push(...NL.products.filter(p => !p.top).sort((x, y) => seen.has(x.brand) - seen.has(y.brand)).slice(0, 9 - show.length));
+  const word = n % 10 === 1 && n % 100 !== 11 ? 'позиція' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 'позиції' : 'позицій';
+  document.getElementById('pop').innerHTML = show.slice(0, 9).map(NLcard).join('') +
+    `<a class="more" href="catalog.html"><img src="img/l/nikoline-ship.svg" alt=""><b>Дивитись усю продукцію</b><span>${n} ${word} у каталозі</span><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h43M35 3l10 9-10 9"/></svg></a>`;
+  document.querySelector('.sec .lnk[href="catalog.html"]').textContent = 'Увесь каталог: ' + n + ' ' + word + ' →';
 };
 pop();
 // свіжі дані з таблиці прийшли після показу сторінки
