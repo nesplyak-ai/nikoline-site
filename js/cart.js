@@ -167,7 +167,7 @@ document.querySelectorAll('.nav .dd').forEach(w => {
 document.querySelectorAll('[data-burg]').forEach(b => b.onclick = () => { const o = hd.classList.toggle('menu'); b.setAttribute('aria-expanded', o); });
 document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => hd && hd.classList.remove('menu')));
 // product card renderer, shared
-window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${esc(p.img)}" alt="${esc(((NL.brand(p.brand) || {}).name || '') + ' ' + p.name + (p.w ? ', ' + p.w : ''))}" loading="lazy"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
+window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${esc(p.img)}" alt="${esc(p.name + ' ' + ((NL.brand(p.brand) || {}).name || '') + (p.w ? ', ' + p.w : ''))}" loading="lazy"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
 </div>
 <div class="cf"><dl><dt>Вага</dt><dd>${esc(p.w)}</dd>${p.block ? `<dt>У блоці</dt><dd>${p.block} шт.</dd>` : ''}${p.price ? `<dt>Ціна</dt><dd class="pr">${esc(p.price)} грн / бл.</dd>` : ''}</dl>
 <div class="add"><div class="st"><button type="button" data-d="-1" aria-label="Менше">−</button><input aria-label="Кількість блоків" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="Більше">+</button></div><button class="plus" data-add="${p.id}" title="Додати в замовлення">Додати</button></div></div></article>`;
