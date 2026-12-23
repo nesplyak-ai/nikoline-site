@@ -607,3 +607,11 @@ main.k{overflow-x:clip}
 /* card facts: «У блоці» and «20 шт.» stay on one line in narrow cards */
 .card dt,.card dd:not(.pr){white-space:nowrap}
 @media(min-width:721px) and (max-width:1500px){.card dl{font-size:13.5px;gap:2px 8px}}
+/* catalog search: thin blue frame, magnifier on the left, the faint word disappears on click */
+.find{display:flex;align-items:center;gap:10px;width:300px;max-width:100%;height:48px;padding:0 14px;box-sizing:border-box;border:1px solid var(--blue);border-radius:2px;background:#fff;color:var(--blue);cursor:text;transition:box-shadow .2s}
+.find svg{flex:none}
+.find input{flex:1;width:100%;border:0;outline:0;background:none;padding:0;height:100%;font:inherit;font-size:16px;color:var(--ink)}
+.find input::placeholder{color:var(--blue);opacity:.5;transition:opacity .15s}
+.find input:focus::placeholder{opacity:0}
+.find:hover,.find:focus-within{box-shadow:0 0 0 1px var(--blue)}
+@media(max-width:720px){.find{width:100%}}
