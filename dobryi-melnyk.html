@@ -12,10 +12,11 @@ body{background:#F6EACB;color:#7A1A12}
 .kf nav{display:flex;gap:18px;flex-wrap:wrap}.kf a:hover{color:#fff}
 .kh{background:#F6EACB;color:#7A1A12}
 .kbtn{display:inline-flex;background:#D3141C;color:#fff;padding:16px 26px;font-weight:800;border-radius:2px;align-self:flex-start;font-family:Manrope}
-/* the text stays in the sky: everything scales with the picture, so it ends above the windmills */
-.kban>img{max-height:820px;object-position:50% 0}
+/* heading and text stay in the sky above the windmills, the button sits at the bottom on the field.
+   The whole picture is shown on wide monitors; it is only cut (from below) when the window is too low for it */
+.kban>img{max-height:max(520px,calc(100vh - 84px));object-position:50% 0}
 .kban h1{color:#C8171F}.kban p{color:#5A120C}
-@media(min-width:801px){.kban .wrap{max-width:none;padding:2.4vw 0 0 5vw}.kban h1{font-size:4.7vw}.kban p{font-size:max(13px,1.35vw);line-height:1.4;max-width:33vw;margin:1vw 0 1.5vw}.kban .kbtn{padding:max(10px,1.05vw) max(18px,1.8vw);font-size:max(14px,1.1vw)}}
+@media(min-width:801px){.kban .wrap{max-width:none;padding:2.4vw 0 3vw 5vw}.kban h1{font-size:4.8vw}.kban p{font-size:max(13px,1.35vw);line-height:1.4;max-width:32.5vw;margin:1vw 0 0}.kban .kbtn{margin-top:auto;padding:max(13px,1.25vw) max(22px,2.1vw);font-size:max(15px,1.2vw)}}
 @media(max-width:800px){.kban>img{object-position:91% 0}}
 /* sun rays from the flour bag */
 .kab{color:#fff;background:repeating-conic-gradient(from 0deg at 50% 58%,rgba(0,82,150,.2) 0 4deg,rgba(0,82,150,0) 4deg 8deg),radial-gradient(circle at 50% 58%,#0B86CC 0,#0878BC 50%,#0567A6 100%)}
@@ -24,7 +25,7 @@ body{background:#F6EACB;color:#7A1A12}
 @media(max-width:1300px){.kab .sd{display:none}}
 .kpk{color:#fff}
 .t-r{background:radial-gradient(circle at 50% 62%,#EE4A3E 0,#C8171F 75%)}
-.t-y{background:radial-gradient(circle at 50% 62%,#FFF0A0 0,#FFCF1F 75%);color:#7A1A12}
+.t-w{background:#fff;color:#C8171F}.t-w span{color:#5A120C}
 .kas{background:#F6EACB;color:#C8171F}
 .kas .go{background:#D3141C;color:#fff}
 .kf{background:#7A1A12;color:#F6EACB}
@@ -58,7 +59,7 @@ body{background:#F6EACB;color:#7A1A12}
 </div></header>
 <main class="k">
 <section class="kban">
-<img src="img/ph/brand-mel.webp" width="1493" height="730" alt="Добрий Мельник у вишиванці та солом'яному брилі серед пшеничного поля з млинами" fetchpriority="high">
+<img src="img/ph/brand-mel.webp?v=2" width="1493" height="640" alt="Добрий Мельник у вишиванці та солом'яному брилі серед пшеничного поля з млинами" fetchpriority="high">
 <div class="wrap">
 <h1>Макарони<br>й борошно</h1>
 <p>Вісім форм макаронів і борошно вищого ґатунку для щоденної домашньої кухні.</p>
@@ -76,7 +77,7 @@ body{background:#F6EACB;color:#7A1A12}
 
 <section class="kpk" aria-label="Продукти Добрий Мельник">
 <a class="t-r" style="--a:-3deg" href="catalog.html#mel"><b>Борошно</b><span>2 кг, вищий ґатунок</span><img src="img/p/mel-n-boroshno-2.webp" width="551" height="900" alt="Добрий Мельник Борошно, 2 кг, вищий ґатунок" loading="lazy"></a>
-<a class="t-y" style="--a:4deg" href="catalog.html#mel"><b>Макарони</b><span>8 форм, пачка 0,9 кг</span><img src="img/p/mel-n-pasta.webp" width="598" height="900" alt="Добрий Мельник Макарони, 8 форм, пачка 0,9 кг" loading="lazy"></a>
+<a class="t-w" style="--a:4deg" href="catalog.html#mel"><b>Макарони</b><span>8 форм, пачка 0,9 кг</span><img src="img/p/mel-n-pasta.webp" width="598" height="900" alt="Добрий Мельник Макарони, 8 форм, пачка 0,9 кг" loading="lazy"></a>
 <a class="t-r" style="--a:3deg" href="catalog.html#mel"><b>Борошно</b><span>5 кг, вищий ґатунок</span><img src="img/p/mel-n-boroshno-5.webp" width="551" height="900" alt="Добрий Мельник Борошно, 5 кг, вищий ґатунок" loading="lazy"></a>
 </section>
 
