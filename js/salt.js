@@ -40,7 +40,7 @@ document.querySelectorAll('.salt').forEach(box => {
     chips.sort((p, q) => p.y - q.y).forEach(p => draw(p.f < .42 ? back : bed, p));
   };
   const size = () => {
-    const b = box.getBoundingClientRect(), over = b.width * .62;
+    const b = box.getBoundingClientRect(), over = b.width * .75;
     dpr = Math.min(2, devicePixelRatio || 1);
     W = b.width + over * 2; H = b.height + 30;
     for (const x of [back, c]) {
