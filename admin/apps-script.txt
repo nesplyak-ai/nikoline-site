@@ -41,12 +41,27 @@ function clientBy_(login, check) {
   return clients_().find(c => c.login.toLowerCase() === login && check(c)) || null;
 }
 
+// вхід: після 10 невдалих спроб цей логін блокується на 10 хвилин (хто вже увійшов, працює далі)
+function login_(login, password) {
+  login = String(login || '').trim().slice(0, 100);
+  const cache = CacheService.getScriptCache(), key = 'fail:' + Utilities.base64EncodeWebSafe(login.toLowerCase(), Utilities.Charset.UTF_8).slice(0, 200);
+  const n = Number(cache.get(key)) || 0;
+  if (n >= 10) return { ok: false, locked: true };
+  const c = clientBy_(login, c => c.pass !== '' && c.pass === String(password || ''));
+  if (!c) { cache.put(key, String(n + 1), 600); Utilities.sleep(800); return { ok: false }; }
+  cache.remove(key);
+  return { ok: true, login: c.login, token: token_(c.login, c.pass), name: c.name, cat: c.cat, admin: isAdmin_(c) };
+}
+// текст від відвідувача: обмежена довжина, і таблиця ніколи не сприйме його як формулу
+function txt_(v, max) {
+  const s = String(v == null ? '' : v).slice(0, max || 200);
+  return /^\s*[=+\-@]/.test(s) ? "'" + s : s;
+}
+
 function doGet(e) {
   const q = e.parameter || {};
   if (q.action === 'login') {
-    const c = clientBy_(q.login, c => c.pass === String(q.password || ''));
-    Utilities.sleep(c ? 0 : 800);
-    return out_(e, c ? { ok: true, login: c.login, token: token_(c.login, c.pass), name: c.name, cat: c.cat, admin: isAdmin_(c) } : { ok: false });
+    return out_(e, login_(q.login, q.password));
   }
   // products
   const client = q.token ? clientBy_(q.login, c => token_(c.login, c.pass) === q.token) : null;
@@ -127,11 +142,23 @@ function admin_(d) {
 }
 
 function doPost(e) {
-  const d = JSON.parse(e.postData.contents || '{}');
+  let d;
+  try { d = JSON.parse(e.postData.contents || '{}') || {}; } catch (err) { return json_({ ok: false, error: 'Неправильний запит' }); }
+  if (d.action === 'login') return json_(login_(d.login, d.password));
   if (d.action) {
     try { return admin_(d); }
     catch (err) { console.error(err); return json_({ ok: false, error: 'Помилка сервера: ' + (err && err.message || err) }); }
   }
+  // захист від спаму: потрібен справжній телефон, у заявці є товари, не більше 100 повідомлень за 10 хвилин на весь сайт
+  const list = Array.isArray(d.items) ? d.items.slice(0, 300) : [];
+  if (d.website || String(d.phone || '').replace(/\D/g, '').length < 10 || (d.type === 'order' && !list.length)) return json_({ ok: false, error: 'Заповніть форму' });
+  const cache = CacheService.getScriptCache(), slot = 'posts:' + Math.floor(Date.now() / 600000), sent = Number(cache.get(slot)) || 0;
+  if (sent >= 100) return json_({ ok: false, error: 'Забагато повідомлень' });
+  cache.put(slot, String(sent + 1), 900);
+  // повторне надсилання тієї самої заявки (напр. через поганий інтернет) не створює дубль
+  const rid = /^[\w-]{8,60}$/.test(String(d.rid || '')) ? 'rid:' + d.rid : '';
+  if (rid && cache.get(rid)) return ContentService.createTextOutput('ok');
+
   const ss = SS_();
   let sh = ss.getSheetByName(ORDERS_SHEET);
   if (!sh) {
@@ -142,11 +169,16 @@ function doPost(e) {
   // клієнт підтверджується токеном, щоб не можна було підписатися чужим логіном
   const client = d.login && d.token ? clientBy_(d.login, c => token_(c.login, c.pass) === d.token) : null;
   const num = s => parseFloat(String(s || '').replace(/\s/g, '').replace(',', '.')) || 0;
-  const items = (d.items || []).map(i => `${i.brand} · ${i.name}, ${i.w} — ${i.blocks} бл.${i.block ? ' × ' + i.block + ' шт.' : ''}${client && i.price ? ' × ' + i.price + ' грн' : ''}`);
-  const blocks = (d.items || []).reduce((a, i) => a + (Number(i.blocks) || 0), 0);
-  const sum = client ? (d.items || []).reduce((a, i) => a + num(i.price) * (Number(i.blocks) || 0), 0) : 0;
+  // ціну беремо з таблиці, а не з браузера клієнта
+  const price = client ? prices_(client.cat) : {};
+  const rows = list.map(i => ({ brand: String(i.brand || '').slice(0, 60), name: String(i.name || '').slice(0, 120), w: String(i.w || '').slice(0, 30), block: Number(i.block) || '', blocks: Math.min(99999, Math.max(1, Math.floor(Number(i.blocks)) || 1)) }));
+  rows.forEach(i => { i.price = price[key_(i.brand, i.name, i.w)] || ''; });
+  const items = rows.map(i => `${i.brand} · ${i.name}, ${i.w} — ${i.blocks} бл.${i.block ? ' × ' + i.block + ' шт.' : ''}${i.price ? ' × ' + i.price + ' грн' : ''}`);
+  const blocks = rows.reduce((a, i) => a + i.blocks, 0);
+  const sum = Math.round(rows.reduce((a, i) => a + num(i.price) * i.blocks, 0) * 100) / 100;
   const type = d.type === 'order' ? 'Заявка' : 'Зворотний зв\'язок';
-  sh.appendRow([new Date(), type, d.name || '', d.company || '', "'" + (d.phone || ''), d.city || '', d.note || '', items.join('\n'), blocks || '', 'Нова', client ? client.login + ' (' + client.cat + ')' : '', sum || '']);
+  sh.appendRow([new Date(), type, txt_(d.name), txt_(d.company), "'" + String(d.phone || '').slice(0, 40), txt_(d.city), txt_(d.note, 3000), txt_(items.join('\n'), 40000), blocks || '', 'Нова', client ? client.login + ' (' + client.cat + ')' : '', sum || '']);
+  if (rid) cache.put(rid, '1', 21600);
 
   const msg = [
     (d.type === 'order' ? '🛒 Нова заявка з сайту' : '✉️ Повідомлення з сайту'),
@@ -158,8 +190,17 @@ function doPost(e) {
     d.note ? `Коментар: ${d.note}` : '',
     items.length ? '\n' + items.join('\n') + `\n\nРазом: ${blocks} бл.` + (sum ? `, ${sum} грн` : '') : ''
   ].filter(Boolean).join('\n');
-  sendTelegram_(msg);
+  // заявка вже в таблиці: збій Telegram не має показати клієнту помилку
+  try { sendTelegram_(msg); } catch (err) { console.error(err); }
   return ContentService.createTextOutput('ok');
+}
+
+function key_(brand, name, w) { return [brand, name, w].map(x => String(x).trim().toLowerCase()).join('|'); }
+function prices_(cat) {
+  const v = SS_().getSheetByName(PRODUCTS_SHEET).getDataRange().getDisplayValues();
+  const c = v[0].findIndex(h => String(h).trim().toLowerCase() === ('ціна: ' + cat).toLowerCase()), o = {};
+  if (c >= 0) v.slice(1).forEach(r => { o[key_(r[0], r[2], r[3])] = r[c]; });
+  return o;
 }
 
 function sendTelegram_(text) {
@@ -167,7 +208,7 @@ function sendTelegram_(text) {
   const token = p.getProperty('TG_TOKEN'), chat = p.getProperty('TG_CHAT');
   if (!token || !chat) return;
   chat.split(',').forEach(id => UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'post', payload: { chat_id: id.trim(), text: text }, muteHttpExceptions: true
+    method: 'post', payload: { chat_id: id.trim(), text: text.length > 4000 ? text.slice(0, 3900) + '\n… повний список у таблиці' : text }, muteHttpExceptions: true
   }));
 }
 
