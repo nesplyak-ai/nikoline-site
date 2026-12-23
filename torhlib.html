@@ -5,30 +5,49 @@
 <meta name="description" content="Торговицький хліб від NikoLine. Свіжий хліб і хлібобулочні вироби власної пекарні. Печемо щодня за традиційними рецептами.">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="css/f/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/site.css?v=1799050000">
 <style>
-body{background:#6E3B0B;color:#FFF3DC}
+body{background:#FBF1DE;color:#4A2608}
 .k{font-family:Rubik,Manrope,sans-serif}
-.kh{background:#6E3B0B;color:#FFF3DC}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:600px;gap:24px}
-.hero h1{font-size:clamp(46px,6.6vw,92px);line-height:.95;font-weight:900;margin:0;text-transform:uppercase}
-.hero .pks{display:flex;justify-content:center;align-items:center}
-.hero .pk{width:auto;max-width:70%;max-height:520px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.3))}
-.bk{display:grid;grid-template-columns:repeat(3,1fr)}
-.bk>div{padding:44px 40px;min-height:240px;display:flex;flex-direction:column;gap:10px;font-family:Manrope}
-.sb{font:900 60px/1 Rubik,Manrope,sans-serif}
-.ab2{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.14)}
-.ab2>div{padding:56px 48px}
-.ab2 h2{font-size:clamp(32px,4vw,52px);line-height:1;font-weight:900;text-transform:uppercase;margin:0 0 20px}
-.ab2 p{font:17px/1.6 Manrope,sans-serif;margin:0;opacity:.92}
-.ab2 ul{list-style:none;margin:0;padding:0;font-family:Manrope}
-.ab2 li{padding:18px 0 18px 44px;border-bottom:1px solid rgba(127,127,127,.35);position:relative;font-size:19px;font-weight:700}
-.ab2 li:before{content:"";position:absolute;left:0;top:19px;width:26px;height:26px;background:#E8B04A;clip-path:polygon(14% 52%,0 66%,38% 100%,100% 24%,86% 10%,38% 70%)}
-.kbtn{display:inline-flex;background:#E8B04A;color:#3A1E05;padding:16px 26px;font-weight:800;border-radius:2px;align-self:flex-start;font-family:Manrope}
-.kf{background:rgba(0,0,0,.35);color:#ddd;padding:28px 0;font-size:14px}
+.kf{background:#3A1E05;color:#E9D3B0;padding:28px 0;font-size:14px}
 .kf .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
 .kf nav{display:flex;gap:18px;flex-wrap:wrap}.kf a:hover{color:#fff}
-@media(max-width:800px){.hero{min-height:0;padding-top:28px;padding-bottom:28px;grid-template-columns:1fr}.hero .pk{max-height:320px}.bk{grid-template-columns:1fr}.bk>div{padding:24px 20px;min-height:0}.sb{font-size:44px}.ab2{grid-template-columns:1fr}.ab2>div{padding:32px 20px}}
+.kh{background:#703C00;color:#FFF3DC}
+.kbtn{display:inline-flex;background:#E8B04A;color:#3A1E05;padding:16px 26px;font-weight:800;border-radius:2px;align-self:flex-start;font-family:Manrope}
+/* the whole picture is shown on wide monitors; it is only cut (from below) when the window is too low for it */
+.kban>img{max-height:max(520px,calc(100vh - 84px));object-position:50% 0}
+/* steam, window light and flour dust (js/steam.js), same coordinates as the picture */
+.steam{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1493/640;pointer-events:none}
+/* the bakery behind the text goes into warm shade, so the text sits on a calm background */
+@media(min-width:801px){.kban:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(48,23,3,.9) 0,rgba(48,23,3,.8) 26%,rgba(48,23,3,.42) 42%,rgba(48,23,3,0) 58%)}
+.kban .wrap{z-index:1;max-width:none;padding:2.8vw 0 3vw 5vw}.kban h1{font-size:4.8vw}.kban p{font-size:max(13px,1.35vw);line-height:1.45;max-width:31vw;margin:1.3vw 0 0}.kban .kbtn{margin-top:auto;padding:max(13px,1.25vw) max(22px,2.1vw);font-size:max(15px,1.2vw)}.kban h1{color:#FFF3DC}.kban p{color:#F6E3C2}}
+@media(max-width:800px){.kban>img{object-position:93% 0}.steam{width:220.08vw;left:-111.68vw}.kban h1{color:#703C00;font-size:min(46px,11.4vw)}}
+.bk{display:grid;grid-template-columns:repeat(3,1fr)}
+.bk>div{padding:44px 40px;min-height:220px;display:flex;flex-direction:column;gap:10px;font-family:Manrope}
+.sb{font:900 clamp(34px,3.9vw,60px)/1 Rubik,Manrope,sans-serif}.bk b{font-size:22px}
+@media(max-width:800px){.bk{grid-template-columns:1fr}.bk>div{padding:24px 20px;min-height:0}.sb{font-size:44px}}
+/* story on flour-cream; the loaf photo is multiplied into it, so it keeps its own soft shadow */
+.kab{--bgi:#FBF1DE;color:#4A2608;background:radial-gradient(circle at 50% 50%,#FFFAF0 0,#FBF1DE 45%,#F3E0BE 100%)}
+.kab h2{color:#703C00}.kab .ic{color:#B8761A}
+.kab .wrap{grid-template-columns:1fr minmax(260px,480px) 1fr}
+.kab .boy{mix-blend-mode:multiply;animation:rise 8s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes rise{from{transform:scale(.975)}to{transform:scale(1.02)}}
+@media(max-width:1100px){.kab .wrap{grid-template-columns:minmax(240px,42%) 1fr}}
+@media(max-width:800px){.kab .wrap{grid-template-columns:1fr}}
+/* carousel as on the other brand pages, but with smaller tiles */
+.kloop{--n:6}
+.kloop .kpk a{display:flex;flex-direction:column;align-items:center;text-align:center;height:auto;aspect-ratio:1/1.06;padding:clamp(16px,1.6vw,30px) 10px clamp(14px,1.4vw,26px);color:#4A2608}
+.kloop .kpk b{font-size:clamp(15px,1.3vw,24px);line-height:1.1;white-space:normal}
+.kloop .kpk span{font-size:clamp(13px,.95vw,17px);margin-top:4px;color:#8A5A22}
+.kloop .kpk img{width:var(--s);height:auto;max-height:none;margin:auto;filter:none;mix-blend-mode:multiply}
+.kloop .b0{background:#FFFDF8}.kloop .b1{background:#F8E9CB}.kloop .b2{background:#F1D9A8}
+.klar{color:#703C00}
+@media(max-width:1200px){.kloop{--n:4}}
+@media(max-width:800px){.kloop{--n:2.5}.kloop .kpk a{height:auto;aspect-ratio:1/1.12;padding:16px 8px 12px}.kloop .kpk b{font-size:15px;min-height:0;display:block}.kloop .kpk span{font-size:13px;margin-top:3px}.kloop .kpk img{margin:auto}}
+/* round logo in the top right corner of the slide */
+.blogo{position:absolute;right:3vw;top:2.2vw;width:clamp(84px,11.5vw,230px);height:auto;filter:drop-shadow(0 8px 18px rgba(48,23,3,.35))}
+@media(prefers-reduced-motion:reduce){.kab .boy{animation:none}}
 .kas{background:#E8B04A;color:#3A1E05}
-.kas .go{background:#3A1E05;color:#E8B04A}
+.kas .go{background:#3A1E05;color:#FFF3DC}
+.kbuy{color:#FFF3DC;background:linear-gradient(90deg,rgba(58,30,5,.92),rgba(58,30,5,.4)),url(img/ph/bg-khlib.webp) center/cover}
 </style>
 <!-- SEO -->
 <link rel="canonical" href="https://new.nikoline.com.ua/torhlib.html">
@@ -53,34 +72,55 @@ body{background:#6E3B0B;color:#FFF3DC}
 <body>
 <header class="kh"><div class="wrap">
 <a class="kback" href="index.html" aria-label="На головну NikoLine"><span class="ar" aria-hidden="true">←</span><i class="ship" aria-hidden="true"></i><span class="t">На головну</span></a>
-<img class="klogo" src="img/l/torhlib.webp" alt="Торговицький хліб">
+<img class="klogo" src="img/l/gh-torhlib.webp" width="360" height="360" alt="Торговицький хліб">
 <a class="ktel" href="tel:+380969457955" aria-label="Зателефонувати: +38 (096) 945 79 55"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span class="t">+38 (096) 945 79 55</span></a>
 </div></header>
 <main class="k">
-<section class="wrap hero">
-<div style="display:flex;flex-direction:column;gap:24px;padding:48px 0">
+<section class="kban">
+<img src="img/ph/brand-torhlib.webp" width="1493" height="640" alt="Свіжий хліб і булочки з маком на столі в пекарні" fetchpriority="high">
+<canvas class="steam" aria-hidden="true"></canvas>
+<span><img class="blogo" src="img/l/torhlib.webp" width="700" height="699" alt=""></span>
+<div class="wrap">
 <h1>Хліб<br>із Торговиці</h1>
-<p style="margin:0;font-size:20px;max-width:480px;font-family:Manrope">Свіжий хліб і хлібобулочні вироби власної пекарні. Печемо щодня за традиційними рецептами.</p>
+<p>Свіжий хліб і хлібобулочні вироби власної пекарні. Печемо щодня за традиційними рецептами.</p>
 <a class="kbtn" href="catalog.html#torhlib">Дивитись асортимент →</a>
 </div>
-<div class="pks"><img class="pk" src="img/l/torhlib.webp" alt="Торговицький хліб" style="max-height:380px;transform:none;filter:none"></div>
 </section>
 
-<section class="bk"><div style="background:rgba(0,0,0,.18)"><span class="sb">Щодня</span><b style="font-size:22px">свіжа випічка</b><span style="opacity:.8">з печі до полиці</span></div><div style="background:#E8B04A;color:#3A1E05"><span class="sb">Власна</span><b style="font-size:22px">пекарня</b><span style="opacity:.8">у селі Торговиця</span></div><div style="background:rgba(255,255,255,.12)"><span class="sb">Традиційні</span><b style="font-size:22px">рецепти</b><span style="opacity:.8">простий склад без зайвого</span></div></section>
+<section class="bk"><div style="background:#703C00;color:#FFF3DC"><span class="sb">Щодня</span><b style="font-size:22px">свіжа випічка</b><span style="opacity:.8">з печі до полиці</span></div><div style="background:#E8B04A;color:#3A1E05"><span class="sb">Власна</span><b style="font-size:22px">пекарня</b><span style="opacity:.8">у селі Торговиця</span></div><div style="background:#4A2608;color:#FFF3DC"><span class="sb">Традиційні</span><b style="font-size:22px">рецепти</b><span style="opacity:.8">простий склад без зайвого</span></div></section>
 
-<section class="ab2" id="about">
-<div><h2>Справжній смак хліба</h2><p>Торговицький хліб печемо з борошна вищого ґатунку за перевіреними рецептами. Той самий хліб іде на сухарики Топчик, тож ми відповідаємо за його якість від тіста до полиці.</p></div>
-<div><ul><li>Борошно вищого ґатунку</li><li>Щоденна випічка</li><li>Власна доставка до магазинів</li><li>Контроль якості у власній лабораторії</li></ul></div>
-</section>
+<section class="kab" id="about">
+<div class="wrap">
+<div class="tx"><h2>Справжній смак хліба</h2><p>Торговицький хліб печемо з борошна вищого ґатунку за перевіреними рецептами. Той самий хліб іде на сухарики Топчик, тож ми відповідаємо за його якість від тіста до полиці.</p></div>
+<img class="boy" src="img/p/torh-loaf.webp" width="750" height="631" alt="Круглий хліб «Смачний»" loading="lazy">
+<ul class="ics"><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 45V15"/><path d="M24 15C20 12 20 7 24 3C28 7 28 12 24 15Z"/><path d="M24 24C18 24 14.500 20.500 14.500 15C20 15 24 18.500 24 24ZM24 24C30 24 33.500 20.500 33.500 15C28 15 24 18.500 24 24Z"/><path d="M24 34C18 34 14.500 30.500 14.500 25C20 25 24 28.500 24 34ZM24 34C30 34 33.500 30.500 33.500 25C28 25 24 28.500 24 34Z"/></svg><span>Борошно вищого ґатунку</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 33C5 24 13 19 24 19S43 24 43 33C43 37 40 39 36 39H12C8 39 5 37 5 33Z"/><path d="M15 23L18 30M23 21L26 28M31 21L34 28"/><path d="M17 13C14 10 20 8 17 5M24 13C21 10 27 8 24 5M31 13C28 10 34 8 31 5"/></svg><span>Щоденна випічка</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H29V35H3ZM29 19H37L45 27V35H29"/><circle cx="12" cy="36" r="4" fill="var(--bgi)"/><circle cx="36" cy="36" r="4" fill="var(--bgi)"/><path d="M34 19V27H45"/></svg><span>Власна доставка до магазинів</span></li><li><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 5H31M19.500 5V18L8.500 37C6.500 40.500 8.500 44 12.500 44H35.500C39.500 44 41.500 40.500 39.500 37L28.500 18V5"/><path d="M13.500 29H34.500"/><circle cx="20" cy="36" r="2"/><circle cx="28" cy="34.500" r="1.400"/></svg><span>Контроль якості у власній лабораторії</span></li></ul>
+</div></section>
+
+<section class="kloop" aria-label="Хліб і випічка"><div class="kpk">
+<a class="b0" href="catalog.html#torhlib"><b>«Дует»</b><span>650 г</span><img src="img/p/torh-duet.webp" width="520" height="354" alt="Хліб «Дует», 650 г" loading="lazy" style="--s:81%"></a>
+<a class="b1" href="catalog.html#torhlib"><b>Хала</b><span>450 г</span><img src="img/p/torh-khala.webp" width="520" height="315" alt="Хала, 450 г" loading="lazy" style="--s:80%"></a>
+<a class="b2" href="catalog.html#torhlib"><b>Булочка з маком</b><span>100 г</span><img src="img/p/torh-bulochka-mak.webp" width="459" height="450" alt="Булочка з маком, 100 г" loading="lazy" style="--s:54%"></a>
+<a class="b0" href="catalog.html#torhlib"><b>«Селянський»</b><span>550 г</span><img src="img/p/torh-selianskyi.webp" width="520" height="319" alt="Хліб «Селянський», 550 г" loading="lazy" style="--s:78%"></a>
+<a class="b1" href="catalog.html#torhlib"><b>Ромашка</b><span>400 г</span><img src="img/p/torh-romashka.webp" width="520" height="408" alt="Ромашка, 400 г" loading="lazy" style="--s:73%"></a>
+<a class="b2" href="catalog.html#torhlib"><b>«Бородінський»</b><span>300 г</span><img src="img/p/torh-borodinskyi.webp" width="520" height="421" alt="Хліб «Бородінський», 300 г" loading="lazy" style="--s:67%"></a>
+<a class="b0" href="catalog.html#torhlib"><b>Плетенка</b><span>350 г</span><img src="img/p/torh-pletenka.webp" width="520" height="341" alt="Плетенка, 350 г" loading="lazy" style="--s:79%"></a>
+<a class="b1" href="catalog.html#torhlib"><b>«Бездріжджовий»</b><span>500 г</span><img src="img/p/torh-bezdrizhdzhovyi.webp" width="520" height="388" alt="Хліб «Бездріжджовий», 500 г" loading="lazy" style="--s:69%"></a>
+<a class="b2" href="catalog.html#torhlib"><b>Рогалик з вишнею</b><span>50 г</span><img src="img/p/torh-rohalyk-vyshnia.webp" width="520" height="440" alt="Рогалик з вишнею, 50 г" loading="lazy" style="--s:64%"></a>
+<a class="b0" href="catalog.html#torhlib"><b>Багет</b><span>300 г</span><img src="img/p/torh-bahet.webp" width="520" height="250" alt="Багет, 300 г" loading="lazy" style="--s:95%"></a>
+<a class="b1" href="catalog.html#torhlib"><b>Колач</b><span>1 кг</span><img src="img/p/torh-kolach-velykyi.webp" width="496" height="520" alt="Колач, 1 кг" loading="lazy" style="--s:64%"></a>
+<a class="b2" href="catalog.html#torhlib"><b>«Формовий»</b><span>500 г</span><img src="img/p/torh-formovyi-bilyi.webp" width="520" height="462" alt="Хліб «Формовий», 500 г" loading="lazy" style="--s:68%"></a>
+<a class="b0" href="catalog.html#torhlib"><b>Ватрушка</b><span>100 г</span><img src="img/p/torh-bulochka-vatrushka.webp" width="520" height="429" alt="Ватрушка, 100 г" loading="lazy" style="--s:60%"></a>
+<a class="b1" href="catalog.html#torhlib"><b>«Міський»</b><span>450 г</span><img src="img/p/torh-miskyi.webp" width="520" height="305" alt="Хліб «Міський», 450 г" loading="lazy" style="--s:84%"></a>
+</div></section>
 
 <a class="kas" id="range" href="catalog.html#torhlib"><span class="wrap"><b>Уся лінійка «Торговицький хліб»</b><span class="go">Дивитись асортимент →</span></span></a>
 
-<section id="buy" class="sec"><div class="wrap row" style="margin:0 auto;align-items:center">
+<section id="buy" class="sec kbuy"><div class="wrap row" style="margin:0 auto;align-items:center">
 <h2 style="margin:0;font-size:40px;font-weight:900;text-transform:uppercase;max-width:680px">Торговицький хліб на ваших полицях</h2>
 <a class="kbtn" href="distribution.html">Умови співпраці →</a>
 </div></section>
 </main>
-<nav class="kbr" style="background:#6E3B0B" aria-label="Інші бренди NikoLine">
+<nav class="kbr" style="background:#703C00" aria-label="Інші бренди NikoLine">
 <a href="vip.html" aria-label="VIP" title="VIP"><img class="w" src="img/l/w-vip.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-vip-c.webp?v=3" alt="" loading="lazy"></a>
 <a href="khrustyk.html" aria-label="Хрустик" title="Хрустик"><img class="w" src="img/l/w-hrustyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-hrustyk-c.webp?v=3" alt="" loading="lazy"></a>
 <a href="hrustunchyk.html" aria-label="Хрустунчик" title="Хрустунчик"><img class="w" src="img/l/w-hrustunchyk.webp" alt="" loading="lazy"><img class="c" src="img/l/tab-hrustunchyk-c.webp?v=3" alt="" loading="lazy"></a>
@@ -92,6 +132,8 @@ body{background:#6E3B0B;color:#FFF3DC}
 <script src="js/data.js?v=1799060000"></script>
 <script src="js/config.js?v=1797622300"></script>
 <script src="js/cart.js?v=1799050000"></script>
+<script src="js/loop.js?v=1798570000"></script>
+<script src="js/steam.js?v=1799100000"></script>
 <script src="js/reveal.js?v=1799050000"></script>
 </body>
 </html>
