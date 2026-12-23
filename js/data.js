@@ -33,10 +33,10 @@ window.NL = {
     ['hrustunchyk','seeds','Насіння MEGA PACK','220 г',12,'hq-khrustunchyk-mega-220g',1],
     ['topchyk','snacks','Сухарики телятина BBQ','100 г','','top-bbq-100g'],
     ['topchyk','snacks','Сухарики краб','100 г','','top-krab-100g'],
-    ['topchyk','snacks','Сухарики краб, нова пачка','35 г','','top-krab-35g'],
-    ['topchyk','snacks','Сухарики шинка й сир, нова пачка','35 г','','top-shynka-syr-35g'],
-    ['topchyk','snacks','Сухарики сметана й зелень, нова пачка','35 г','','top-smetana-zelen-35g'],
-    ['topchyk','snacks','Сухарики холодець і хрін, нова пачка','35 г','','top-kholodets-khrin-35g'],
+    ['topchyk','snacks','Сухарики краб','35 г','','top-krab-35g'],
+    ['topchyk','snacks','Сухарики шинка й сир','35 г','','top-shynka-syr-35g'],
+    ['topchyk','snacks','Сухарики сметана й зелень','35 г','','top-smetana-zelen-35g'],
+    ['topchyk','snacks','Сухарики холодець і хрін','35 г','','top-kholodets-khrin-35g'],
     ['topchyk','snacks','Сухарики сметана й зелень','110 г',8,'hq-topchyk-smetana-zelen-110g',1],
     ['topchyk','snacks','Сухарики холодець і хрін','110 г',8,'hq-topchyk-kholodets-khrin-110g'],
     ['topchyk','snacks','Сухарики шинка й сир','110 г',12,'topchyk-shynka-syr-110g'],
@@ -106,6 +106,7 @@ window.NL = {
 };
 NL.slug = s => String(s).toLowerCase().replace(/[^a-z0-9а-яіїєґ]+/gi, '-').replace(/^-|-$/g, '');
 NL.src = v => { v = String(v || '').trim(); const g = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/); if (g) return 'https://lh3.googleusercontent.com/d/' + g[1]; return /^https?:/.test(v) ? v : 'img/p/' + v + '.webp'; };
-NL.build = () => { NL.products = NL.rows.map(r => ({ id: NL.slug(r[0] + '-' + r[2] + '-' + r[3]), brand: r[0], cat: r[1], name: r[2], w: r[3], block: r[4], img: NL.src(r[5]), top: !!r[6], price: r[7] || '' })); };
+// two packs may share a name and weight (old and new design): the second one gets its photo name in the id, so the cart keeps them apart
+NL.build = () => { const ids = new Set(), uid = r => { let id = NL.slug(r[0] + '-' + r[2] + '-' + r[3]); if (ids.has(id)) id += '-' + NL.slug(String(r[5])); ids.add(id); return id; }; NL.products = NL.rows.map(r => ({ id: uid(r), brand: r[0], cat: r[1], name: r[2], w: r[3], block: r[4], img: NL.src(r[5]), top: !!r[6], price: r[7] || '' })); };
 NL.build();
 NL.brand = id => NL.brands.find(b => b.id === id);
