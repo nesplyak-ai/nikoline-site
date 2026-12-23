@@ -27,6 +27,11 @@
 .srch{border:0;background:#F4F5F8;padding:13px 14px;font:inherit;font-size:16px;width:280px;border-radius:2px}
 @media(max-width:600px){.bt{margin-left:-16px;margin-right:-16px}.srch{width:100%}.gh{padding:14px 16px;margin:28px -16px 0}.gh:first-child{margin-top:0}.gh img{height:40px}.gh.g-torhlib img{height:60px}.gh.g-topchyk img{height:48px}.gh.g-vip img{transform:translateY(-4px)}.bt{margin-bottom:24px}.bt .all{font-size:11px;padding:10% 6%}}
 @media(max-width:800px){.bt{grid-template-columns:repeat(4,minmax(0,1fr))}.gh{grid-template-columns:1fr;text-align:center}.gh img{margin:0 auto}.gh .c:last-child{text-align:center}}
+/* смужка бренду: зверху округлені кути, а знизу колір заходить двома кутиками на свій блок товарів */
+.gh{--r:24px;position:relative;border-radius:var(--r) var(--r) 0 0}
+.gh:after{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(100% - 1px);height:calc(var(--r) + 1px);background:inherit;pointer-events:none;
+--m:radial-gradient(circle at 100% 100%,transparent calc(var(--r) - .5px),#000 calc(var(--r) + .5px)) 0 0/var(--r) 100% no-repeat,radial-gradient(circle at 0 100%,transparent calc(var(--r) - .5px),#000 calc(var(--r) + .5px)) 100% 0/var(--r) 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+@media(max-width:600px){.gh{--r:18px}}
 </style>
 <!-- SEO -->
 <link rel="canonical" href="https://new.nikoline.com.ua/catalog.html">
