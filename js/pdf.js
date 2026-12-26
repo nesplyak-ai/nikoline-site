@@ -172,8 +172,10 @@ window.NLpdf = (() => {
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-pdf]'); if (!b || b.disabled) return;
   const t = b.querySelector('span'), was = t.textContent;
+  document.dispatchEvent(new CustomEvent('nl:pdf', { detail: 'start' })); // книжка на сторінці (js/book.js) гортається, поки готується файл
   b.disabled = true; t.textContent = 'Готуємо каталог…';
   try { await NLpdf.save(p => { t.textContent = `Готуємо каталог… ${Math.round(p * 100)}%`; }); t.textContent = was; }
   catch (err) { console.warn('NikoLine: PDF не створено', err); t.textContent = 'Не вдалося, спробуйте ще раз'; setTimeout(() => { t.textContent = was; }, 4000); }
   b.disabled = false;
+  document.dispatchEvent(new CustomEvent('nl:pdf', { detail: 'end' }));
 });

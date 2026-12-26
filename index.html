@@ -3,7 +3,7 @@
 <head>
 <title>NikoLine: насіння соняшника, сухарики, макарони, хліб оптом від виробника</title>
 <meta name="description" content="Виробник NikoLine: насіння соняшника й гарбузове, солоне насіння, сухарики й грінки, макарони, борошно та хліб. Оптові поставки по Західній Україні, замовлення онлайн.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="css/f/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/l/nikoline-slogan-text.svg" as="image" media="(min-width:861px)"><link rel="preload" href="img/l/nikoline-text.svg" as="image" media="(max-width:860px)"><link rel="preload" href="img/l/nikoline-ship.svg" as="image"><link rel="stylesheet" href="css/site.css?v=1799330000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="css/f/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/l/nikoline-slogan-text.svg" as="image" media="(min-width:861px)"><link rel="preload" href="img/l/nikoline-text.svg" as="image" media="(max-width:860px)"><link rel="preload" href="img/l/nikoline-ship.svg" as="image"><link rel="stylesheet" href="css/site.css?v=1799500000">
 <!-- SEO -->
 <link rel="canonical" href="https://new.nikoline.com.ua/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -46,7 +46,12 @@
 <div class="grid" id="pop"></div>
 </div></section>
 
-<section class="sec" id="why" style="padding-top:0"><div class="wrap">
+<section class="kat" id="katalog"><div class="wrap kat-w"><div class="kat-t"><h2 class="h2">Увесь асортимент у&nbsp;одному каталозі</h2>
+<p>Погортайте його тут, збережіть на телефон або роздрукуйте на А4 для своїх покупців.</p>
+<button type="button" class="btn" data-pdf><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5L17.5 10M4 20.5h16"/></svg><span data-nt-off>Завантажити каталог (PDF)</span></button>
+<p class="kat-n">Збирається з товарів, які зараз є на сайті, тож завжди актуальний.</p></div>
+<div class="kat-b" data-nt-off></div></div></section>
+<section class="sec" id="why"><div class="wrap">
 <div class="row"><h2 class="h2">Чому NikoLine</h2><a class="lnk" href="about.html">Про компанію →</a></div>
 <div class="why" data-why></div>
 </div></section>
@@ -85,7 +90,7 @@
 <div class="col"><b>Сайт</b><a href="index.html#brands">Бренди</a><a href="catalog.html">Продукція</a><a href="about.html">Про компанію</a><a href="distribution.html">Дистрибуція</a><a href="index.html#contacts">Контакти</a></div>
 </div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
 <script src="js/data.js?v=1799410000"></script>
-<script src="js/config.js?v=1799410000"></script>
+<script src="js/config.js?v=1799500000"></script>
 <script src="js/why.js?v=1799400000"></script>
 <script src="js/texts.js?v=1799400000"></script>
 <script src="js/cart.js?v=1799400000"></script>
@@ -164,6 +169,8 @@ document.addEventListener('nl:data', e => { if (e.detail.products) pop(); if (e.
 }
 document.getElementById('fbForm').onsubmit = e => { e.preventDefault(); const f = e.target, o = document.getElementById('fbOk'); o.textContent = ''; if (!NLvalid(f)) return; NLsend({ type: 'feedback', name: f.n.value.trim(), phone: f.p.value.trim(), note: 'Email: ' + f.e.value.trim() + '\n' + f.m.value.trim(), page: location.href }).then(ok => { if (ok === false) { o.textContent = 'Не вдалося надіслати. Зателефонуйте нам, будь ласка.'; return; } f.reset(); o.textContent = ok ? 'Дякуємо! Менеджер зв\'яжеться з вами.' : 'Дякуємо! Надсилання ще не підключене, це демонстрація.'; }); };
 </script>
+<script src="js/pdf.js?v=1799500000"></script>
+<script src="js/book.js?v=1799500000"></script>
 <script src="js/reveal.js?v=1799400000"></script>
 </body>
 </html>
