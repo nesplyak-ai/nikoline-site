@@ -33,13 +33,15 @@ window.NLpdf = (() => {
     g.drawImage(i, x + (w - dw) / 2, y + (h - dh) * py, dw, dh);
   };
   const jpg = (c, q = .86) => { const d = c.toDataURL('image/jpeg', q); c.width = c.height = 0; return d; };
-  // синє поле обкладинки з хвилями: одна й та сама правильна синусоїда, зсунута на рівний крок, тож гребені не перетинаються
-  const sea = (h, y0) => {
-    const [c, g] = canvas(GW, h, 200, BLUE), amp = 8, gap = 15;
-    [.10, .095, .09, .085].forEach((a, n) => {
-      const y = y0 + n * gap, crest = x => y - amp * Math.sin(x / GW * Math.PI * 2 * 1.15 + .5 - n * .8);
-      g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= GW; x += .5) g.lineTo(x, crest(x)); g.lineTo(GW, h); g.closePath();
-      const l = g.createLinearGradient(0, y - amp, 0, y + 62); l.addColorStop(0, `rgba(255,255,255,${a * 1.7})`); l.addColorStop(1, 'rgba(255,255,255,0)');
+  // синє поле обкладинки з хвилями як у шапці сайту (js/cart.js): темні й світлі смуги по черзі, кожна тане донизу.
+  // Крок між хвилями не менший за суму їхніх висот, тож гребені не перетинаються
+  const sea = (h, y0, n) => {
+    const [c, g] = canvas(GW, h, 220, BLUE);
+    // [довжина хвилі, висота, рівень гребеня, зсув, колір, сила, згасання], мм
+    [[210, 11, 0, .2, '16,34,96', .20, 26], [170, 9, 20, 2.3, '175,203,255', .24, 24], [240, 12, 41, 4.3, '16,34,96', .19, 30], [185, 9.5, 62.5, 1.1, '175,203,255', .20, 30], [230, 11, 83, 3.2, '16,34,96', .15, 40]].slice(0, n).forEach(([len, amp, dy, ph, rgb, a, fade]) => {
+      const y = y0 + dy;
+      g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= GW; x += .5) g.lineTo(x, y + amp * Math.sin(x / len * Math.PI * 2 + ph)); g.lineTo(GW, h); g.closePath();
+      const l = g.createLinearGradient(0, y - amp, 0, y + amp + fade); l.addColorStop(0, `rgba(${rgb},${a})`); l.addColorStop(1, `rgba(${rgb},0)`);
       g.fillStyle = l; g.fill();
     });
     return [c, g];
@@ -77,18 +79,18 @@ window.NLpdf = (() => {
 
     // обкладинка
     {
-      const h = H - 2 * M, [c, g] = sea(h, 118), C = GW / 2;
-      const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 47, 34, 94, 32);
+      const h = H - 2 * M, [c, g] = sea(h, 115, 4), C = GW / 2;
+      const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 36, 36, 72, 24);
       // білі логотипи брендів: рядами по 4
-      const bw = 40, rows = Math.ceil(brands.length / 4), top = h - 44 - rows * 27;
+      const bw = 40, rows = Math.ceil(brands.length / 4), top = h - 35 - rows * 27;
       for (let i = 0; i < brands.length; i++) {
         const r = Math.floor(i / 4), inRow = Math.min(4, brands.length - r * 4), x = C - inRow * bw / 2 + (i % 4) * bw, y = top + r * 27, id = brands[i].b.id;
         const im = await load('img/l/w-' + id + '.webp'); if (im) { const [mw, mh] = { torhlib: [30, 18], topchyk: [30, 17], vip: [30, 15] }[id] || [30, 14]; contain(g, im, x + (bw - mw) / 2, y + (20 - mh) / 2, mw, mh); }
         brands[i].link = [M + x, M + y, bw, 20];
       }
       put(c, M, M, GW, h, .92);
-      text('Каталог продукції', W / 2, 106, 'rk', 30, '#FFFFFF', { align: 'center' });
-      text(MONTHS[day.getMonth()] + ' ' + day.getFullYear(), W / 2, 115, 'm5', 12, '#FFFFFF', { align: 'center' });
+      text('Каталог продукції', W / 2, 98, 'rk', 28, '#FFFFFF', { align: 'center' });
+      text(MONTHS[day.getMonth()] + ' ' + day.getFullYear(), W / 2, 107, 'm5', 12, '#FFFFFF', { align: 'center' });
       const y = H - M - 13;
       text(phone.text, M + 12, y, 'm5', 11, '#FFFFFF'); text(site, W - M - 12, y, 'm5', 11, '#FFFFFF', { align: 'right' });
       doc.link(M + 10, y - 6, 60, 10, { url: 'tel:+' + phone.tel }); doc.link(W - M - 60, y - 6, 50, 10, { url });
@@ -137,8 +139,8 @@ window.NLpdf = (() => {
     // остання сторінка: як замовити
     {
       doc.addPage();
-      const h = H - 2 * M, [c, g] = sea(h, 176), C = GW / 2;
-      const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 35, 34, 70, 24);
+      const h = H - 2 * M, [c, g] = sea(h, 170, 5), C = GW / 2;
+      const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 28, 38, 56, 19);
       put(c, M, M, GW, h, .92);
       const l1 = 'Для замовлення телефонуйте', l2 = 'або оформіть заявку на сайті';
       text(l1, W / 2, 106, 'rk', 17, '#FFFFFF', { align: 'center' }); let lw = doc.getTextWidth(l1);
