@@ -665,53 +665,16 @@ main.k{overflow-x:clip}
 .ct-pic:hover .ct-pin{transform:translate(-50%,calc(-100% - 19px))}
 .ct-osm{position:absolute;right:0;bottom:0;padding:3px 7px;font-size:11px;color:#4B5B80;background:rgba(255,255,255,.75);text-decoration:none}
 
-/* живий каталог (js/book.js): книжка гортається й гойдається на хвилях */
-.kat{position:relative;overflow:hidden;background:linear-gradient(#EEF2F8,#CBDAF3 78%);color:var(--ink);isolation:isolate}
-main.sec>.kat{margin:64px 0 -64px}
-.kat-w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;min-height:620px;padding-top:56px;padding-bottom:0}
-.kat-t{position:relative;z-index:3;padding-bottom:120px}
-.kat-t .h2{font-size:44px;line-height:1.08}
-.kat-t p{margin:18px 0 28px;font-size:18px;max-width:26em}
-.kat-t .btn{font-size:16px;font-variant-numeric:tabular-nums}.kat-t .btn:disabled{opacity:.9;cursor:default}
-.kat-t .kat-n{margin:16px 0 0;font-size:14px;color:var(--ink)}
-.kat-sea{position:absolute;left:0;right:0;height:200px;pointer-events:none}
-.kat-sea.back{bottom:110px;z-index:0}.kat-sea.front{bottom:-60px;z-index:2}
-.kat-sea.back:after{content:"";position:absolute;left:0;right:0;top:100%;height:200px;background:#8FA9D8}
-.kat-sea i{position:absolute;inset:0;width:calc(100% + var(--p));background-size:var(--p) 100%;background-repeat:repeat-x;animation:nlPgWave var(--t) linear infinite;animation-play-state:paused}
-.kat-sea i.r{animation-direction:reverse}.kat.go .kat-sea i{animation-play-state:running}
-.kat-b{position:relative;align-self:end;padding-bottom:92px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.book{position:relative;width:min(100%,680px);aspect-ratio:420/297;margin:0 auto;cursor:pointer;transform-origin:50% 90%;transition:translate 1.1s cubic-bezier(.45,.05,.3,1);animation:nlBoat 6s ease-in-out infinite;animation-play-state:paused}
-.kat.go .book{animation-play-state:running}
-.book.c0{translate:-25% 0}.book.c1{translate:25% 0}
-@keyframes nlBoat{0%,100%{transform:rotate(-1.4deg) translateY(0)}50%{transform:rotate(1.4deg) translateY(9px)}}
-.lf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%;transform:perspective(2200px) rotateY(0);transition:transform var(--ft,1.1s) cubic-bezier(.45,.05,.3,1)}
-.lf.on{transform:perspective(2200px) rotateY(-180deg)}
-.lf .f{position:absolute;inset:0;overflow:hidden;background:#fff;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 14px 34px rgba(11,21,48,.22)}
-.lf .f.k{transform:rotateY(180deg)}
-.lf .f:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,21,48,.26),rgba(11,21,48,.05) 7%,transparent 16%)}
-.lf .f.k:after{background:linear-gradient(270deg,rgba(11,21,48,.26),rgba(11,21,48,.05) 7%,transparent 16%)}
-.lf .f:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:#0B1530;opacity:0}
-.lf.fl .f:before{animation:nlLeaf var(--ft,1.1s) ease-in-out}
-@keyframes nlLeaf{50%{opacity:.28}}
-.pg{position:absolute;inset:0;container-type:inline-size;color:#0B1530;line-height:1.2}
-.pc{background:#4A6CB0;color:#fff;text-align:center}
-.pc .pw{position:absolute;left:0;width:100%;bottom:0;height:56%}
-.pc .lg{position:absolute;left:33%;width:34%;top:16%;height:auto}
-.pc b{position:absolute;left:0;right:0;top:31%;font:700 7.2cqw/1.15 Rubik,Manrope,sans-serif}
-.pc span{position:absolute;left:0;right:0;top:36.6%;font-size:3.2cqw}
-.pc .bl{position:absolute;left:9%;right:9%;top:59%;display:flex;flex-wrap:wrap;justify-content:center;gap:4cqw 5cqw}
-.pc .bl img{width:15cqw;height:8cqw;object-fit:contain}
-.pe b{top:33%}
-.pb .ph{height:16.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 4.8cqw}
-.pb .ph img{height:7.4cqw;max-width:24cqw;object-fit:contain;object-position:0 50%}.pb .ph span{font-size:2.7cqw;font-weight:600}
-.pgr{display:grid;grid-template-columns:repeat(4,1fr);padding:1.6cqw 4.8cqw 0}
-.pgr>div{border-bottom:1px solid #D9DDE6;padding:1.4cqw 1.6cqw 1.2cqw;display:flex;flex-direction:column}
-.pgr>div:not(:nth-child(4n+1)){border-left:1px solid #D9DDE6}
-.pgr i{display:block;height:24cqw}.pgr i img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
-.pgr b{font-size:2.05cqw;font-weight:800;margin-top:1.2cqw;height:5cqw;overflow:hidden}.pgr em{font-style:normal;font-size:2.2cqw;font-weight:800;color:var(--blue)}
-.pgr.br i{height:14cqw}
-.pgr.big{grid-template-columns:1fr 1fr}.pgr.big i{height:44cqw}.pgr.big b{font-size:3cqw;height:4cqw}.pgr.big em{font-size:3cqw}
-.pgr.big>div:nth-child(odd){border-left:0}.pgr.big>div:nth-child(even){border-left:1px solid #D9DDE6}
-.kat-nav{position:absolute;right:0;bottom:14px;z-index:4;display:flex}
-.kat-nav button{width:48px;height:48px;border:0;background:#fff;color:var(--blue2);font-size:20px;font-weight:800;border-radius:0}.kat-nav button+button{border-left:1px solid var(--line)}.kat-nav button:hover{background:var(--soft)}
-@media(max-width:900px){.kat-w{grid-template-columns:minmax(0,1fr);gap:28px;min-height:0;padding-top:40px}.kat-t{padding-bottom:0}.kat-t .h2{font-size:30px}.kat-t p{font-size:16px;margin:12px 0 20px}.kat-t .btn{width:100%;justify-content:center}.kat-b{padding-bottom:104px}main.sec>.kat{margin:40px 0 -40px}.kat-nav{right:50%;translate:50% 0;bottom:18px}.kat-sea.front{bottom:-50px}.kat-sea.back{bottom:80px}}
+/* кнопка «Завантажити каталог» з маленькою обкладинкою (js/pdf.js); при наведенні обкладинка відкривається */
+.pdfb{display:inline-flex;align-items:stretch;min-height:64px;padding:0;border:1px solid var(--blue);border-radius:2px;background:#fff;color:var(--ink);text-align:left;line-height:1.25}
+.pdfb .cv{position:relative;width:34px;height:46px;margin:8px 0 8px 14px;flex:none;align-self:center;background:linear-gradient(var(--line) 0 0) 8px 9px/18px 2px no-repeat,linear-gradient(var(--line) 0 0) 8px 15px/18px 2px no-repeat,linear-gradient(var(--line) 0 0) 8px 21px/12px 2px no-repeat,#fff;box-shadow:0 0 0 1px var(--line),2px 2px 0 1px var(--soft),0 5px 10px rgba(11,21,48,.18)}
+.pdfb .cv svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 50%;transition:transform .45s cubic-bezier(.45,.05,.3,1)}
+.pdfb .cv:after{content:"";position:absolute;left:7px;top:10px;width:20px;height:13.6px;background:#fff;-webkit-mask:url(../img/l/nikoline-ship.svg) center/contain no-repeat;mask:url(../img/l/nikoline-ship.svg) center/contain no-repeat;transition:opacity .2s}
+.pdfb .tt{display:flex;flex-direction:column;justify-content:center;padding:0 18px 0 14px;min-width:190px}
+.pdfb .tt span{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.pdfb .tt small{font-size:13px;color:var(--mute)}
+.pdfb .ar{width:56px;display:grid;place-items:center;background:var(--blue);color:#fff;transition:background .2s}
+.pdfb:hover .ar{background:var(--blue2)}.pdfb .ar svg{transition:transform .25s}.pdfb:hover .ar svg{transform:translateY(3px)}
+@media(hover:hover){.pdfb:hover .cv svg{transform:perspective(160px) rotateY(-52deg)}.pdfb:hover .cv:after{opacity:0}}
+.pdfb:disabled{cursor:default}.pdfb:disabled .ar svg{animation:nlDl .8s ease-in-out infinite alternate}@keyframes nlDl{to{transform:translateY(5px)}}
+.row .rr{display:flex;align-items:center;gap:28px}
+@media(max-width:600px){.pdfb{width:100%}.pdfb .tt{flex:1}.row .rr{width:100%;flex-direction:column;align-items:flex-start;gap:14px}}
