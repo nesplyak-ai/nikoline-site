@@ -59,7 +59,7 @@ window.NLpdf = (() => {
       const blankF = (first - ban - hf * Math.min(rf, Math.ceil(n / cols))) / H;
       const last = left - (pages - 1) * cols * rn, blankN = left ? (next - hn * Math.ceil(last / cols)) / H : 0;
       const hole = (cols - n % cols) % cols / cols;
-      const cost = pages * 1.1 + blankF * 3 + blankN * 1.6 + hole * .5 + cols * .16 + (cols > 4 && rf > 2 ? 3 : 0) + Math.max(0, 1 - hf / ideal) * 4;
+      const cost = pages * 1.1 + blankF * 3 + blankN * 1.6 + hole * 1.6 + cols * .16 + (cols > 4 && rf > 2 ? 3 : 0) + Math.max(0, 1 - hf / ideal) * 4;
       if (!best || cost < best.cost) best = { cost, cols, rf, rn, hf, hn, ban };
     }
     return best;
