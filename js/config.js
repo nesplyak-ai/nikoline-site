@@ -49,6 +49,7 @@ window.NLapi = res => {
     NL.useTexts(res.texts);
     // ціни клієнтів у копію не потрапляють: її пишемо лише для гостей
     if (!NL.auth) try { localStorage.setItem(NL_CACHE, JSON.stringify({ rows: res.rows, slides: res.slides })); } catch (e) {}
+    NL.fresh = true; document.dispatchEvent(new CustomEvent('nl:fresh')); // PDF-каталог (js/pdf.js) чекає на свіжі товари
     const detail = { products: was[0] !== JSON.stringify(NL.products), slides: was[1] !== JSON.stringify(NL.slides), client: had };
     if (NL.auth && !NL.client) { localStorage.removeItem('nl-auth'); NL.auth = null; }
     if (detail.products || detail.slides || detail.client) document.dispatchEvent(new CustomEvent('nl:data', { detail }));

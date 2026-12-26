@@ -12,6 +12,9 @@
 .bt button:hover span,.bt button.on span{opacity:.85}
 .bt button.on{box-shadow:none}
 .bt button.lt{padding:0;background:none}.bt button.lt img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;transition:opacity .25s}.bt button.lt img.c{opacity:0}.bt button.lt.on img.c,.bt button.lt:hover img.c{opacity:1}
+.cntrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-20px 0 20px}.cntrow .note{margin:0}
+.pdfb{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:0;border-radius:2px;background:var(--blue);color:#fff;font:inherit;font-size:15px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .2s}.pdfb:hover{background:var(--blue2)}.pdfb:disabled{opacity:.75;cursor:default}
+@media(max-width:600px){.cntrow{margin:-8px 0 16px;flex-direction:column-reverse;align-items:stretch}.pdfb{justify-content:center}}
 .soon{padding:28px 0;color:var(--mute)}
 
 .bt .all{background:var(--blue);color:#fff;font-weight:800;font-size:16px;line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12%;padding:14% 12%}
@@ -64,7 +67,7 @@
 <main class="sec"><div class="wrap">
 <div class="row"><div><h1 class="h2">Каталог продукції<span class="sr" data-seo>: насіння, сухарики, макарони, борошно, хліб оптом</span></h1><p class="note" style="margin:8px 0 0">Оберіть кількість блоків і додайте в замовлення. Ціни менеджер надішле у відповідь на заявку.</p></div><label class="find"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Знайти" aria-label="Знайти товар" autocomplete="off" enterkeyhint="search"></label></div>
 <div class="bt" id="fb"></div>
-<p class="note" id="cnt"></p>
+<div class="cntrow"><p class="note" id="cnt"></p><button type="button" class="pdfb" data-pdf><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5L17.5 10M4 20.5h16"/></svg><span data-nt-off>Завантажити каталог (PDF)</span></button></div>
 <div id="list"></div>
 </div></main>
 <footer class="ft" id="ft"><div class="wrap fg">
@@ -73,7 +76,7 @@
 <div class="col"><b>Сайт</b><a href="index.html#brands">Бренди</a><a href="catalog.html">Продукція</a><a href="about.html">Про компанію</a><a href="distribution.html">Дистрибуція</a><a href="index.html#contacts">Контакти</a></div>
 </div><div class="wrap fb2"><span>© 2026 NikoLine</span><span>Усі права захищено</span></div></footer>
 <script src="js/data.js?v=1799410000"></script>
-<script src="js/config.js?v=1799410000"></script>
+<script src="js/config.js?v=1799420000"></script>
 <script src="js/texts.js?v=1799400000"></script>
 <script src="js/cart.js?v=1799400000"></script>
 <script>
@@ -110,6 +113,7 @@ draw();
 document.addEventListener('nl:data', e => { if (e.detail.products) draw(); });
 }
 </script>
+<script src="js/pdf.js?v=1799420000"></script>
 <script src="js/reveal.js?v=1799400000"></script>
 </body>
 </html>
