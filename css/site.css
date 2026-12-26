@@ -667,14 +667,20 @@ main.k{overflow-x:clip}
 
 /* кнопка «Завантажити каталог» з маленькою обкладинкою (js/pdf.js); при наведенні обкладинка відкривається */
 .pdfb{display:inline-flex;align-items:stretch;min-height:64px;padding:0;border:1px solid var(--blue);border-radius:2px;background:#fff;color:var(--ink);text-align:left;line-height:1.25}
-.pdfb .cv{position:relative;width:34px;height:46px;margin:8px 0 8px 14px;flex:none;align-self:center;background:linear-gradient(var(--line) 0 0) 8px 9px/18px 2px no-repeat,linear-gradient(var(--line) 0 0) 8px 15px/18px 2px no-repeat,linear-gradient(var(--line) 0 0) 8px 21px/12px 2px no-repeat,#fff;box-shadow:0 0 0 1px var(--line),2px 2px 0 1px var(--soft),0 5px 10px rgba(11,21,48,.18)}
+.pdfb .cv{position:relative;width:34px;height:46px;margin:8px 0 8px 8px;flex:none;align-self:center;background:linear-gradient(var(--line) 0 0) 8px 9px/18px 2px no-repeat,linear-gradient(var(--line) 0 0) 8px 15px/18px 2px no-repeat,linear-gradient(var(--line) 0 0) 8px 21px/12px 2px no-repeat,#fff;box-shadow:0 0 0 1px var(--line),2px 2px 0 1px var(--soft),0 5px 10px rgba(11,21,48,.18)}
 .pdfb .cv svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 50%;transition:transform .45s cubic-bezier(.45,.05,.3,1)}
 .pdfb .cv:after{content:"";position:absolute;left:7px;top:10px;width:20px;height:13.6px;background:#fff;-webkit-mask:url(../img/l/nikoline-ship.svg) center/contain no-repeat;mask:url(../img/l/nikoline-ship.svg) center/contain no-repeat;transition:opacity .2s}
 .pdfb .tt{display:flex;flex-direction:column;justify-content:center;padding:0 18px 0 14px;min-width:190px}
 .pdfb .tt span{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.pdfb .tt small{font-size:13px;color:var(--mute)}
 .pdfb .ar{width:56px;display:grid;place-items:center;background:var(--blue);color:#fff;transition:background .2s}
-.pdfb:hover .ar{background:var(--blue2)}.pdfb .ar svg{transition:transform .25s}.pdfb:hover .ar svg{transform:translateY(3px)}
-@media(hover:hover){.pdfb:hover .cv svg{transform:perspective(160px) rotateY(-52deg)}.pdfb:hover .cv:after{opacity:0}}
-.pdfb:disabled{cursor:default}.pdfb:disabled .ar svg{animation:nlDl .8s ease-in-out infinite alternate}@keyframes nlDl{to{transform:translateY(5px)}}
-.row .rr{display:flex;align-items:center;gap:28px}
-@media(max-width:600px){.pdfb{width:100%}.pdfb .tt{flex:1}.row .rr{width:100%;flex-direction:column;align-items:flex-start;gap:14px}}
+.pdfb:hover .ar{background:var(--blue2)}
+/* стрілка двічі підстрибує, а обкладинка трохи відхиляється, щоб кнопку помітили; тоді пауза */
+.pdfb .ar svg{overflow:visible}.pdfb .ar .dn{animation:nlHop 3.4s ease-in-out infinite}
+@keyframes nlHop{0%,46%,100%{transform:translateY(0)}8%{transform:translateY(-5px)}17%{transform:translateY(2.5px)}26%{transform:translateY(-3.5px)}35%{transform:translateY(1.5px)}}
+.pdfb .cv svg{animation:nlPeek 3.4s ease-in-out infinite}@keyframes nlPeek{0%,50%,100%{transform:perspective(160px) rotateY(0)}20%{transform:perspective(160px) rotateY(-24deg)}}
+@media(hover:hover){.pdfb:hover .cv svg{animation:none;transform:perspective(160px) rotateY(-52deg)}.pdfb:hover .cv:after{opacity:0}}
+.pdfb:disabled{cursor:default}.pdfb:disabled .ar .dn{animation:nlDl .8s ease-in-out infinite alternate}@keyframes nlDl{to{transform:translateY(5px)}}
+.row .rr{display:flex;align-items:center;gap:28px}.row .rr .find{margin:0}
+.pdfend{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:48px;padding:28px 32px;background:var(--soft)}.pdfend b{font:700 24px/1.2 Rubik,Manrope,sans-serif}.pdfend p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:1080px){.pdfend{flex-wrap:wrap}}
+@media(max-width:600px){.pdfb{width:100%}.pdfb .tt{flex:1}.row .rr{width:100%;flex-direction:column;align-items:stretch;gap:14px}.pdfend{margin:28px -16px 0;padding:24px 16px}.pdfend b{font-size:20px}}
