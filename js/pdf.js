@@ -143,11 +143,11 @@ window.NLpdf = (() => {
       const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 28, 38, 56, 19);
       put(c, M, M, GW, h, .92);
       const l1 = 'Для замовлення телефонуйте', l2 = 'або оформіть заявку на сайті';
-      text(l1, W / 2, 106, 'rk', 17, '#FFFFFF', { align: 'center' }); let lw = doc.getTextWidth(l1);
-      text(l2, W / 2, 114.5, 'rk', 17, '#FFFFFF', { align: 'center' }); lw = Math.max(lw, doc.getTextWidth(l2));
-      doc.setDrawColor('#FFFFFF'); doc.setLineWidth(.25); doc.line(W / 2 - lw / 2, 122, W / 2 + lw / 2, 122); // риска на ширину напису
-      text(phone.text, W / 2, 134, 'rk', 17, '#FFFFFF', { align: 'center' }); doc.link(60, 126, 90, 11, { url: 'tel:+' + phone.tel });
-      text(site, W / 2, 142.5, 'rk', 17, '#FFFFFF', { align: 'center' }); doc.link(60, 137, 90, 9, { url });
+      text(l1, W / 2, 125, 'rk', 17, '#FFFFFF', { align: 'center' }); let lw = doc.getTextWidth(l1);
+      text(l2, W / 2, 133.5, 'rk', 17, '#FFFFFF', { align: 'center' }); lw = Math.max(lw, doc.getTextWidth(l2));
+      doc.setDrawColor('#FFFFFF'); doc.setLineWidth(.25); doc.line(W / 2 - lw / 2, 140.5, W / 2 + lw / 2, 140.5); // риска на ширину напису
+      text(phone.text, W / 2, 148.5, 'm5', 12, '#FFFFFF', { align: 'center' }); doc.link(70, 143.5, 70, 6.5, { url: 'tel:+' + phone.tel });
+      text(site, W / 2, 154.8, 'm5', 12, '#FFFFFF', { align: 'center' }); doc.link(70, 150.2, 70, 6.5, { url });
       text('Асортимент станом на ' + day.toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' }), W / 2, H - M - 12, 'm5', 9, '#FFFFFF', { align: 'center' });
     }
     loaded.clear();
