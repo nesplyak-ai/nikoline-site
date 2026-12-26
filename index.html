@@ -3,7 +3,7 @@
 <head>
 <title>NikoLine: насіння соняшника, сухарики, макарони, хліб оптом від виробника</title>
 <meta name="description" content="Виробник NikoLine: насіння соняшника й гарбузове, солоне насіння, сухарики й грінки, макарони, борошно та хліб. Оптові поставки по Західній Україні, замовлення онлайн.">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="css/f/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/l/nikoline-slogan-text.svg" as="image" media="(min-width:861px)"><link rel="preload" href="img/l/nikoline-text.svg" as="image" media="(max-width:860px)"><link rel="preload" href="img/l/nikoline-ship.svg" as="image"><link rel="stylesheet" href="css/site.css?v=1799550000">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="css/f/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/l/nikoline-slogan-text.svg" as="image" media="(min-width:861px)"><link rel="preload" href="img/l/nikoline-text.svg" as="image" media="(max-width:860px)"><link rel="preload" href="img/l/nikoline-ship.svg" as="image"><link rel="stylesheet" href="css/site.css?v=1799560000">
 <!-- SEO -->
 <link rel="canonical" href="https://new.nikoline.com.ua/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -88,7 +88,7 @@
 <script src="js/config.js?v=1799510000"></script>
 <script src="js/why.js?v=1799400000"></script>
 <script src="js/texts.js?v=1799400000"></script>
-<script src="js/cart.js?v=1799400000"></script>
+<script src="js/cart.js?v=1799560000"></script>
 <script>
 {
 const T = document.getElementById('track'), tabs = document.getElementById('tabs');
@@ -138,7 +138,8 @@ tabs.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; co
 T.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 const start = () => { T.style.scrollSnapType = 'none'; T.scrollLeft = pos(N); T.style.scrollSnapType = ''; mark(); };
 const keep = () => { if (!moving) { const k = N + ((cur % N) + N) % N; T.scrollLeft = pos(k); mark(); } };
-start(); addEventListener('resize', keep);
+// on phones the address bar hides while scrolling and also fires «resize»: react to a new width only
+let W = innerWidth; start(); addEventListener('resize', () => { if (innerWidth !== W) { W = innerWidth; keep(); } });
 // autoplay: slide shows ~3 s, then a slow 1.1 s move, stops for good once the visitor interacts
 // it waits for the pictures, so a slow connection never sees half-loaded slides moving
 let auto = null, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,8 +155,8 @@ const pop = () => {
   // позначено менше дев'яти: добираємо іншими, щоб не лишалося порожніх клітинок
   if (show.length < 9) show.push(...NL.products.filter(p => !p.top).sort((x, y) => seen.has(x.brand) - seen.has(y.brand)).slice(0, 9 - show.length));
   const word = n % 10 === 1 && n % 100 !== 11 ? 'позиція' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 'позиції' : 'позицій';
-  document.getElementById('pop').innerHTML = show.slice(0, 9).map(NLcard).join('') +
-    `<a class="more" href="catalog.html"><img src="img/l/nikoline-ship.svg" alt=""><b>Дивитись усю продукцію</b><span>${n} ${word} у каталозі</span><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h43M35 3l10 9-10 9"/></svg></a>`;
+  NLfill(document.getElementById('pop'), show.slice(0, 9).map(NLcard).join('') +
+    `<a class="more" href="catalog.html"><img src="img/l/nikoline-ship.svg" alt=""><b>Дивитись усю продукцію</b><span>${n} ${word} у каталозі</span><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h43M35 3l10 9-10 9"/></svg></a>`);
   document.querySelector('.sec .lnk[href="catalog.html"]').textContent = 'Увесь каталог: ' + n + ' ' + word + ' →';
 };
 pop();

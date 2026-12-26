@@ -144,15 +144,15 @@ if (hd) {
   hd.insertAdjacentHTML('afterbegin', '<div class="hd-waves" aria-hidden="true">' + L.map(w => `<i class="${w[7]}" style="--p:${w[0]}px;--t:${(w[6] / 1.15).toFixed(1)}s"></i>`).join('') + '</div>');
   const wv = hd.firstElementChild;
   [...wv.children].forEach((el, i) => { el.style.backgroundImage = wave(...L[i].slice(0, 6)); });
-  const place = () => { const l = hd.querySelector('.logo:not([style*="none"])') && [...hd.querySelectorAll('.logo')].find(e => e.offsetWidth); if (!l) return; const r = l.getBoundingClientRect(), h = hd.getBoundingClientRect(); wv.style.setProperty('--mx', (r.left - h.left + r.width / 2) + 'px'); wv.style.setProperty('--mw', (r.width * 0.85 + 60) + 'px'); };
-  addEventListener('resize', place); addEventListener('scroll', () => requestAnimationFrame(place), { passive: true }); addEventListener('load', place); place();
+  const place = () => { const l = [...hd.querySelectorAll('.logo')].find(e => e.offsetWidth); if (!l) return; const r = l.getBoundingClientRect(), h = hd.getBoundingClientRect(); wv.style.setProperty('--mx', (r.left - h.left + r.width / 2) + 'px'); wv.style.setProperty('--mw', (r.width * 0.85 + 60) + 'px'); };
+  addEventListener('resize', place); addEventListener('load', place); place();
   // the same waves, very faint, on the white page background (behind all blocks; cards and tables keep their own white)
   // [period, amplitude, crest y (of 120), colour, opacity, fade, seconds, direction, band top, band height]
   const B = [[1100, 22, 40, '#4A6CB0', .13, 28, 80, '', '70px', '240px'], [820, 19, 44, '#4A6CB0', .10, 26, 64, 'r', '190px', '230px'], [1300, 26, 42, '#4A6CB0', .09, 28, 96, '', '330px', '260px'], [950, 20, 44, '#4A6CB0', .08, 26, 72, 'r', '480px', '240px'], [1200, 24, 42, '#4A6CB0', .08, 28, 88, '', '640px', '260px']];
   document.body.insertAdjacentHTML('afterbegin', '<div class="pg-waves" aria-hidden="true">' + B.map(w => `<i class="${w[7]}" style="--p:${w[0]}px;--t:${(w[6] / 1.15).toFixed(1)}s;top:${w[8]};height:${w[9]}"></i>`).join('') + '</div>');
   [...document.body.firstElementChild.children].forEach((el, i) => { el.style.backgroundImage = wave(...B[i].slice(0, 6)); });
 }
-const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 70) hd.classList.add('compact'); else if (c && y < 10) hd.classList.remove('compact'); };
+const onS = () => { if (!hd) return; const y = scrollY, c = hd.classList.contains('compact'); if (!c && y > 70) hd.classList.add('compact'); else if (c && y <= 46) hd.classList.remove('compact'); }; // 46 = 96 − 50: no gap under the small header
 addEventListener('scroll', onS, { passive: true }); onS();
 // «Бренди» dropdown: markup is in each page's HTML, same order as the home slider (NL.brands); the button itself leads nowhere, only the brands do
 document.querySelectorAll('.nav .dd').forEach(w => {
@@ -167,10 +167,16 @@ document.querySelectorAll('.nav .dd').forEach(w => {
 document.querySelectorAll('[data-burg]').forEach(b => b.onclick = () => { const o = hd.classList.toggle('menu'); b.setAttribute('aria-expanded', o); });
 document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => hd && hd.classList.remove('menu')));
 // product card renderer, shared
-window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${esc(p.img)}" alt="${esc(p.name + ' ' + ((NL.brand(p.brand) || {}).name || '') + (p.w ? ', ' + p.w : ''))}" loading="lazy"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
+window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${esc(p.img)}" alt="${esc(p.name + ' ' + ((NL.brand(p.brand) || {}).name || '') + (p.w ? ', ' + p.w : ''))}" loading="lazy" decoding="async"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
 </div>
 <div class="cf"><dl><dt>Вага</dt><dd>${esc(p.w)}</dd>${p.block ? `<dt>У блоці</dt><dd>${p.block} шт.</dd>` : ''}${p.price ? `<dt>Ціна</dt><dd class="pr">${esc(p.price)} грн / бл.</dd>` : ''}</dl>
 <div class="add"><div class="st"><button type="button" data-d="-1" aria-label="Менше">−</button><input aria-label="Кількість блоків" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="Більше">+</button></div><button class="plus" data-add="${p.id}" title="Додати в замовлення">Додати</button></div></div></article>`;
+// fresh data redraws a list the visitor may be scrolling: unchanged cards keep their nodes, so pictures do not blink
+window.NLfill = (el, html) => {
+  const old = new Map([...el.querySelectorAll('.card')].map(c => [c.nlHtml, c]));
+  el.innerHTML = html;
+  el.querySelectorAll('.card').forEach(c => { const h = c.outerHTML, o = old.get(h); if (o) { old.delete(h); c.replaceWith(o); } else c.nlHtml = h; });
+};
 document.addEventListener('click', e => {
   const d = e.target.closest('[data-d]');
   if (d) { const i = d.closest('.add').querySelector('input'); i.value = Math.max(1, (parseInt(i.value) || 1) + +d.dataset.d); return; }
@@ -181,7 +187,8 @@ document.addEventListener('click', e => {
 // light parallax: .px > .px-i layer drifts slower than the page
 (() => {
   const els = [...document.querySelectorAll('.px')];
-  if (!els.length) return; // works even with system animations off (owner's request: always on, very light)
+  if (!els.length || CSS.supports('animation-timeline: view()')) return; // css/site.css moves the photo itself
+  // works even with system animations off (owner's request: always on, very light)
   let tk = false;
   const run = () => {
     tk = false;

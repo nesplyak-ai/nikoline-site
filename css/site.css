@@ -15,13 +15,17 @@ button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .wrap{max-width:1360px;margin:0 auto;padding:0 32px}
 /* header */
-.hd{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;transition:height .25s}
+/* fixed, not sticky: the header shrinks on scroll, and in the flow that would pull the whole page along (a visible jerk) */
+.hd{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--blue);color:#fff}
+.hd+*{margin-top:96px}
 .hd .wrap{display:flex;align-items:center;gap:32px;height:96px;transition:height .25s}
-.hd .logo{height:54px;transition:height .25s}
-.hd .logo.small{display:none}
+/* the two logos lie on top of each other and cross-fade when the header shrinks */
+.hd .wrap>a:first-child{display:grid;align-items:center;justify-items:start}
+.hd .logo{grid-area:1/1;height:54px;transform-origin:0 50%;transition:opacity .25s,transform .25s}
+.hd .logo.small{height:28px;opacity:0;transform:scale(1.3)}
 .hd.compact .wrap{height:50px}
 .hd.compact .cartbtn,.hd.compact .burg{width:38px;height:38px}
-.hd.compact .logo.big{display:none}.hd.compact .logo.small{display:block;height:28px}
+.hd.compact .logo.big{opacity:0;transform:scale(.77)}.hd.compact .logo.small{opacity:1;transform:none}
 .nav{display:flex;flex-wrap:wrap;gap:28px;font-weight:600;font-size:15px;margin-left:auto}
 .nav a{position:relative;color:#E4EAF6;padding:6px 0;border-bottom:1px solid transparent;transition:color .25s}.nav a:hover,.nav a.on{color:#fff;border-color:#fff}
 .tools{display:flex;align-items:center;gap:18px;font-weight:700;font-size:14px}
@@ -171,7 +175,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:860px){
 .wrap{padding:0 16px}
 .hd .wrap{height:64px;gap:12px}.hd.compact .wrap{height:52px;gap:12px}
-.hd .logo.big{display:none}.hd .logo.small,.hd.compact .logo.small{display:block;height:24px}
+.hd+*{margin-top:64px}
+.hd .logo.big{display:none}.hd .logo.small{height:24px;opacity:1;transform:none}
 .burg{display:grid}
 .tools{margin-left:auto;gap:10px}
 .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--blue2);flex-direction:column;gap:0;padding:6px 16px 14px;font-size:17px;margin:0;box-shadow:0 12px 24px rgba(0,0,0,.18)}
@@ -254,9 +259,8 @@ html{scroll-padding-top:72px}
 .hd .wrap{position:relative;z-index:1}
 .nav{isolation:isolate}
 .hd-waves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(ellipse var(--mw,300px) 80% at var(--mx,160px) 50%,rgba(0,0,0,.28) 55%,#000 100%);mask-image:radial-gradient(ellipse var(--mw,300px) 80% at var(--mx,160px) 50%,rgba(0,0,0,.28) 55%,#000 100%)}
-.hd-waves i{position:absolute;inset:0;image-rendering:auto;will-change:background-position;background-repeat:repeat-x;background-size:var(--p) 100%;animation:nlWave var(--t) linear infinite}
+.hd-waves i{position:absolute;top:0;bottom:0;left:0;width:calc(100% + var(--p));will-change:transform;background-repeat:repeat-x;background-size:var(--p) 100%;animation:nlPgWave var(--t) linear infinite}
 .hd-waves i.r{animation-direction:reverse}
-@keyframes nlWave{from{background-position-x:0}to{background-position-x:calc(-1 * var(--p))}}
 @media(prefers-reduced-motion:reduce){.hd-waves i{animation:none}}
 /* faint waves on the white page background: blue at the top, fading to nothing further down */
 .pg-waves{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;animation:nlPgIn 1.8s ease-out both;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.75) 45%,transparent 97%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.75) 45%,transparent 97%)}
@@ -384,6 +388,8 @@ body:not(.rdy)>footer,body:not(.rdy) #brands~section,body:not(.rdy) #range~secti
 /* light parallax for factory photo (index #about, about hero) */
 .px{position:relative;overflow:hidden}
 .px>.px-i{position:absolute;left:0;right:0;top:-16%;bottom:-16%;background:center/cover no-repeat;will-change:transform;z-index:0}
+/* the browser itself moves the photo in step with the scroll; js/cart.js does it only where this is not supported */
+@supports(animation-timeline:view()){.px{view-timeline:--px block}.px>.px-i{animation:nlPx linear both;animation-timeline:--px}@keyframes nlPx{from{transform:translateY(10.6%)}to{transform:translateY(-10.6%)}}}
 .ab-hero:before{z-index:1}.ab-hero .wrap{z-index:2}
 /* scroll reveal (js/reveal.js, opt-in per page) */
 .rv-on .rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -684,3 +690,5 @@ main.k{overflow-x:clip}
 .pdfend{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:48px;padding:28px 32px;background:var(--soft)}.pdfend b{font:700 24px/1.2 Rubik,Manrope,sans-serif}.pdfend p{margin:6px 0 0;color:var(--mute)}
 @media(max-width:1080px){.pdfend{flex-wrap:wrap}}
 @media(max-width:600px){.pdfb{width:100%}.pdfb .tt{flex:1}.row .rr{width:100%;flex-direction:column;align-items:stretch;gap:14px}.pdfend{margin:28px -16px 0;padding:24px 16px}.pdfend b{font-size:20px}}
+/* the band sits under the product list: show it only once the list is there */
+body:not(.rdy) .pdfend{display:none}
