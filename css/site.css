@@ -680,7 +680,7 @@ main.k{overflow-x:clip}
 .pdfb .cv svg{animation:nlPeek 3.4s ease-in-out infinite}@keyframes nlPeek{0%,50%,100%{transform:perspective(160px) rotateY(0)}20%{transform:perspective(160px) rotateY(-24deg)}}
 @media(hover:hover){.pdfb:hover .cv svg{animation:none;transform:perspective(160px) rotateY(-52deg)}.pdfb:hover .cv:after{opacity:0}}
 .pdfb:disabled{cursor:default}.pdfb:disabled .ar .dn{animation:nlDl .8s ease-in-out infinite alternate}@keyframes nlDl{to{transform:translateY(5px)}}
-.row .rr{display:flex;align-items:center;gap:28px}.row .rr .find{margin:0}
+.row .rr{display:flex;align-items:center;gap:28px}.row .rr .find{margin:0;height:64px;padding:0 18px}
 .pdfend{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:48px;padding:28px 32px;background:var(--soft)}.pdfend b{font:700 24px/1.2 Rubik,Manrope,sans-serif}.pdfend p{margin:6px 0 0;color:var(--mute)}
 @media(max-width:1080px){.pdfend{flex-wrap:wrap}}
 @media(max-width:600px){.pdfb{width:100%}.pdfb .tt{flex:1}.row .rr{width:100%;flex-direction:column;align-items:stretch;gap:14px}.pdfend{margin:28px -16px 0;padding:24px 16px}.pdfend b{font-size:20px}}
