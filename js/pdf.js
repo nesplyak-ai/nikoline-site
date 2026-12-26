@@ -1,7 +1,7 @@
 // PDF-каталог: збирається у браузері з тих самих товарів, що й сторінка каталогу (NL.products).
 // Бібліотека jsPDF і шрифти завантажуються лише після натискання кнопки. Цін у файлі немає.
 window.NLpdf = (() => {
-  // нічого не заходить на крайні 10 мм аркуша: звичайні принтери там не друкують
+  // кольорові поля йдуть до краю аркуша, а логотипи, тексти й товари не ближче ніж 10 мм до нього (запас для друку)
   const W = 210, H = 297, M = 10, GW = W - 2 * M, FOOT = 18;
   const BLUE = '#4A6CB0', INK = '#0B1530', MUTE = '#5B6478', LINE = '#D9DDE6', SOFT = '#F4F5F8';
   const STRIP = { vip: ['#1C1C1E', '#E9C258'], hrustyk: ['#FFD500', '#1A1A18'], hrustunchyk: ['#0397DC', '#FFFFFF'], topchyk: ['#DADADB', '#2E2E2E'], mel: ['#E3000F', '#FFFFFF'], nikolini: ['#008D40', '#FFFFFF'], torhlib: ['#703B00', '#F3DDB0'] };
@@ -36,11 +36,11 @@ window.NLpdf = (() => {
   // синє поле обкладинки з хвилями як у шапці сайту (js/cart.js): темні й світлі смуги по черзі, кожна тане донизу.
   // Крок між хвилями не менший за суму їхніх висот, тож гребені не перетинаються
   const sea = (h, y0, n) => {
-    const [c, g] = canvas(GW, h, 220, BLUE);
+    const [c, g] = canvas(W, h, 220, BLUE);
     // [довжина хвилі, висота, рівень гребеня, зсув, колір, сила, згасання], мм
     [[210, 11, 0, .2, '16,34,96', .20, 26], [170, 9, 20, 2.3, '175,203,255', .24, 24], [240, 12, 41, 4.3, '16,34,96', .19, 30], [185, 9.5, 62.5, 1.1, '175,203,255', .20, 30], [230, 11, 83, 3.2, '16,34,96', .15, 40]].slice(0, n).forEach(([len, amp, dy, ph, rgb, a, fade]) => {
       const y = y0 + dy;
-      g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= GW; x += .5) g.lineTo(x, y + amp * Math.sin(x / len * Math.PI * 2 + ph)); g.lineTo(GW, h); g.closePath();
+      g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= W; x += .5) g.lineTo(x, y + amp * Math.sin(x / len * Math.PI * 2 + ph)); g.lineTo(W, h); g.closePath();
       const l = g.createLinearGradient(0, y - amp, 0, y + amp + fade); l.addColorStop(0, `rgba(${rgb},${a})`); l.addColorStop(1, `rgba(${rgb},0)`);
       g.fillStyle = l; g.fill();
     });
@@ -48,10 +48,10 @@ window.NLpdf = (() => {
   };
 
   // сітка бренду: по 4 в ряд (до 4 товарів: по 2), ряди діляться між сторінками порівну
-  const HEAD = 24, GAP = 3, TXT = 22;
+  const HEAD = 34, GAP = 3, TXT = 22;
   const plan = list => {
     const n = list.length, cols = n <= 4 ? 2 : 4, bread = list[0].cat === 'bread', pasta = list.some(p => p.cat === 'pasta');
-    const room = H - M - HEAD - GAP - FOOT, max = cols === 2 ? 2 : bread ? 5 : 3, all = Math.ceil(n / cols), pages = Math.ceil(all / max), rows = Math.ceil(all / pages);
+    const room = H - HEAD - GAP - FOOT, max = cols === 2 ? 2 : bread ? 5 : 3, all = Math.ceil(n / cols), pages = Math.ceil(all / max), rows = Math.ceil(all / pages);
     return { cols, rows, ch: Math.min(room / rows, cols === 2 ? 124 : bread ? 58 : pasta ? 104 : 88) };
   };
 
@@ -79,21 +79,21 @@ window.NLpdf = (() => {
 
     // обкладинка
     {
-      const h = H - 2 * M, [c, g] = sea(h, 115, 4), C = GW / 2;
-      const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 36, 36, 72, 24);
+      const [c, g] = sea(H, 125, 4), C = W / 2;
+      const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 36, 46, 72, 24);
       // білі логотипи брендів: рядами по 4
-      const bw = 40, rows = Math.ceil(brands.length / 4), top = h - 35 - rows * 27;
+      const bw = 40, rows = Math.ceil(brands.length / 4), top = H - 45 - rows * 27;
       for (let i = 0; i < brands.length; i++) {
         const r = Math.floor(i / 4), inRow = Math.min(4, brands.length - r * 4), x = C - inRow * bw / 2 + (i % 4) * bw, y = top + r * 27, id = brands[i].b.id;
         const im = await load('img/l/w-' + id + '.webp'); if (im) { const [mw, mh] = { torhlib: [30, 18], topchyk: [30, 17], vip: [30, 15] }[id] || [30, 14]; contain(g, im, x + (bw - mw) / 2, y + (20 - mh) / 2, mw, mh); }
-        brands[i].link = [M + x, M + y, bw, 20];
+        brands[i].link = [x, y, bw, 20];
       }
-      put(c, M, M, GW, h, .92);
+      put(c, 0, 0, W, H, .92);
       text('Каталог продукції', W / 2, 98, 'rk', 28, '#FFFFFF', { align: 'center' });
       text(MONTHS[day.getMonth()] + ' ' + day.getFullYear(), W / 2, 107, 'm5', 12, '#FFFFFF', { align: 'center' });
-      const y = H - M - 13;
-      text(phone.text, M + 12, y, 'm5', 11, '#FFFFFF'); text(site, W - M - 12, y, 'm5', 11, '#FFFFFF', { align: 'right' });
-      doc.link(M + 10, y - 6, 60, 10, { url: 'tel:+' + phone.tel }); doc.link(W - M - 60, y - 6, 50, 10, { url });
+      const y = H - M - 3;
+      text(phone.text, M, y, 'm5', 11, '#FFFFFF'); text(site, W - M, y, 'm5', 11, '#FFFFFF', { align: 'right' });
+      doc.link(M, y - 6, 50, 10, { url: 'tel:+' + phone.tel }); doc.link(W - M - 40, y - 6, 40, 10, { url });
     }
 
     products.forEach(p => { load(p.img); }); // усі фото вантажаться паралельно
@@ -103,14 +103,14 @@ window.NLpdf = (() => {
       let i = 0, first = true;
       while (i < list.length) {
         doc.addPage();
-        const [c, g] = canvas(GW, HEAD, 260, bg);
-        if (b.id === 'topchyk') { const r = g.createRadialGradient(GW / 2, HEAD / 2, 0, GW / 2, HEAD / 2, GW / 2); r.addColorStop(0, '#fff'); r.addColorStop(.45, '#E2E2E3'); r.addColorStop(1, '#C9C9CA'); g.fillStyle = r; g.fillRect(0, 0, GW, HEAD); }
-        if (logo) { const s = Math.min(46 / logo.width, 16 / logo.height); g.drawImage(logo, 8, (HEAD - logo.height * s) / 2, logo.width * s, logo.height * s); }
-        put(c, M, M, GW, HEAD, .93);
-        if (!logo) text(b.name, M + 8, M + HEAD / 2 + 2.5, 'rk', 18, fg);
-        text(b.cat, W - M - 8, M + HEAD / 2 + 1.4, 'm5', 11, fg, { align: 'right' });
+        const [c, g] = canvas(W, HEAD, 240, bg);
+        if (b.id === 'topchyk') { const r = g.createRadialGradient(W / 2, HEAD / 2, 0, W / 2, HEAD / 2, W / 2); r.addColorStop(0, '#fff'); r.addColorStop(.45, '#E2E2E3'); r.addColorStop(1, '#C9C9CA'); g.fillStyle = r; g.fillRect(0, 0, W, HEAD); }
+        if (logo) { const s = Math.min(46 / logo.width, 14 / logo.height); g.drawImage(logo, M, (HEAD - logo.height * s) / 2, logo.width * s, logo.height * s); }
+        put(c, 0, 0, W, HEAD, .93);
+        if (!logo) text(b.name, M, HEAD / 2 + 2.5, 'rk', 18, fg);
+        text(b.cat, W - M, HEAD / 2 + 1.4, 'm5', 11, fg, { align: 'right' });
         if (first) { const at = doc.getNumberOfPages(); doc.setPage(1); doc.link(...link, { pageNumber: at }); doc.setPage(at); }
-        const y = M + HEAD + GAP;
+        const y = HEAD + GAP;
         const { rows, ch } = pl, cw = GW / pl.cols, size = pl.cols > 2 ? 9 : 11;
         for (let r = 0; r < rows && i < list.length; r++) for (let k = 0; k < pl.cols && i < list.length; k++, i++) {
           const p = list[i], x = M + k * cw, cy = y + r * ch, ih = ch - TXT, im = await load(p.img);
@@ -139,16 +139,16 @@ window.NLpdf = (() => {
     // остання сторінка: як замовити
     {
       doc.addPage();
-      const h = H - 2 * M, [c, g] = sea(h, 170, 5), C = GW / 2;
-      const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 28, 38, 56, 19);
-      put(c, M, M, GW, h, .92);
+      const [c, g] = sea(H, 180, 5), C = W / 2;
+      const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 28, 48, 56, 19);
+      put(c, 0, 0, W, H, .92);
       const l1 = 'Для замовлення телефонуйте', l2 = 'або оформіть заявку на сайті';
       text(l1, W / 2, 125, 'rk', 17, '#FFFFFF', { align: 'center' }); let lw = doc.getTextWidth(l1);
       text(l2, W / 2, 133.5, 'rk', 17, '#FFFFFF', { align: 'center' }); lw = Math.max(lw, doc.getTextWidth(l2));
       doc.setDrawColor('#FFFFFF'); doc.setLineWidth(.25); doc.line(W / 2 - lw / 2, 140.5, W / 2 + lw / 2, 140.5); // риска на ширину напису
       text(phone.text, W / 2, 148.5, 'm5', 12, '#FFFFFF', { align: 'center' }); doc.link(70, 143.5, 70, 6.5, { url: 'tel:+' + phone.tel });
       text(site, W / 2, 154.8, 'm5', 12, '#FFFFFF', { align: 'center' }); doc.link(70, 150.2, 70, 6.5, { url });
-      text('Асортимент станом на ' + day.toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' }), W / 2, H - M - 12, 'm5', 9, '#FFFFFF', { align: 'center' });
+      text('Асортимент станом на ' + day.toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' }), W / 2, H - M - 3, 'm5', 9, '#FFFFFF', { align: 'center' });
     }
     loaded.clear();
     return doc.output('blob');
