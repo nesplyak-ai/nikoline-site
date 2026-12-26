@@ -33,13 +33,13 @@ window.NLpdf = (() => {
     g.drawImage(i, x + (w - dw) / 2, y + (h - dh) * py, dw, dh);
   };
   const jpg = (c, q = .86) => { const d = c.toDataURL('image/jpeg', q); c.width = c.height = 0; return d; };
-  // синє поле обкладинки з м'якими хвилями: кожен гребінь світлий угорі й тане донизу
+  // синє поле обкладинки з хвилями: одна й та сама правильна синусоїда, зсунута на рівний крок, тож гребені не перетинаються
   const sea = (h, y0) => {
-    const [c, g] = canvas(GW, h, 200, BLUE);
-    [[0, 9, .8, .3, .10], [15, 8, .95, 2.5, .10], [29, 7, 1.1, 4.4, .11], [42, 6, 1.25, .9, .08]].forEach(([dy, amp, f, ph, a]) => {
-      const y = y0 + dy, crest = x => y - amp * (Math.sin(x / GW * Math.PI * 2 * f + ph) + .28 * Math.sin(x / GW * Math.PI * 4 * f + ph * 1.7));
+    const [c, g] = canvas(GW, h, 200, BLUE), amp = 8, gap = 15;
+    [.10, .095, .09, .085].forEach((a, n) => {
+      const y = y0 + n * gap, crest = x => y - amp * Math.sin(x / GW * Math.PI * 2 * 1.15 + .5 - n * .8);
       g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= GW; x += .5) g.lineTo(x, crest(x)); g.lineTo(GW, h); g.closePath();
-      const l = g.createLinearGradient(0, y - amp * 1.3, 0, y + 58); l.addColorStop(0, `rgba(255,255,255,${a * 1.7})`); l.addColorStop(1, 'rgba(255,255,255,0)');
+      const l = g.createLinearGradient(0, y - amp, 0, y + 62); l.addColorStop(0, `rgba(255,255,255,${a * 1.7})`); l.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = l; g.fill();
     });
     return [c, g];
@@ -140,11 +140,12 @@ window.NLpdf = (() => {
       const h = H - 2 * M, [c, g] = sea(h, 176), C = GW / 2;
       const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 35, 34, 70, 24);
       put(c, M, M, GW, h, .92);
-      text('Замовлення', W / 2, 108, 'rk', 20, '#FFFFFF', { align: 'center' });
-      text('Телефонуйте або оформіть заявку на сайті', W / 2, 117, 'm5', 11, '#FFFFFF', { align: 'center' });
-      doc.setDrawColor('#FFFFFF'); doc.setLineWidth(.25); doc.line(W / 2 - 10, 126, W / 2 + 10, 126);
-      text(phone.text, W / 2, 139, 'm8', 16, '#FFFFFF', { align: 'center' }); doc.link(60, 131, 90, 11, { url: 'tel:+' + phone.tel });
-      text(site, W / 2, 148.5, 'm5', 13, '#FFFFFF', { align: 'center' }); doc.link(60, 142, 90, 9, { url });
+      const l1 = 'Для замовлення телефонуйте', l2 = 'або оформіть заявку на сайті';
+      text(l1, W / 2, 106, 'rk', 17, '#FFFFFF', { align: 'center' }); let lw = doc.getTextWidth(l1);
+      text(l2, W / 2, 114.5, 'rk', 17, '#FFFFFF', { align: 'center' }); lw = Math.max(lw, doc.getTextWidth(l2));
+      doc.setDrawColor('#FFFFFF'); doc.setLineWidth(.25); doc.line(W / 2 - lw / 2, 122, W / 2 + lw / 2, 122); // риска на ширину напису
+      text(phone.text, W / 2, 134, 'rk', 17, '#FFFFFF', { align: 'center' }); doc.link(60, 126, 90, 11, { url: 'tel:+' + phone.tel });
+      text(site, W / 2, 142.5, 'rk', 17, '#FFFFFF', { align: 'center' }); doc.link(60, 137, 90, 9, { url });
       text('Асортимент станом на ' + day.toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' }), W / 2, H - M - 12, 'm5', 9, '#FFFFFF', { align: 'center' });
     }
     loaded.clear();
