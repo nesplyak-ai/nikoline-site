@@ -6,9 +6,11 @@ window.NL = {
     { id: 'topchyk', btn: 'radial-gradient(circle at 50% 30%,#F8F8F8,#CBCBCB)', btnFg: '#2E2E2E', name: 'Топчик', cat: 'Сухарики та грінки', tag: 'Хрусткі сухарики з яскравими смаками', bg: '#CBCBCB', fg: '#0B1530', logo: 'img/l/topchyk.svg', pack: 's-topchyk', page: 'topchyk.html' },
     { id: 'mel', btn: '#E4000F', btnFg: '#FFFFFF', name: 'Добрий Мельник', cat: 'Макарони та борошно', tag: 'Макарони й борошно вищого ґатунку', bg: '#E4000F', fg: '#7A1A12', logo: 'img/l/dobryi-melnyk.svg', pack: 's-mel', page: 'dobryi-melnyk.html' },
     { id: 'nikolini', btn: '#008D3F', btnFg: '#FFFFFF', name: 'Nikolini', cat: 'Макарони', tag: 'Європейська якість за українською ціною', bg: '#008D3F', fg: '#FFFFFF', logo: 'img/l/nikolini.svg', pack: 's-nikolini', page: 'nikolini.html' },
-    { id: 'torhlib', btn: '#703C00', btnFg: '#E3C27A', name: 'Торговицький хліб', cat: 'Хліб', tag: 'Хліб і хлібобулочні вироби', bg: '#703C00', fg: '#FFF3DC', logo: 'img/l/torhlib.webp', ls: 160, page: 'torhlib.html' }
+    { id: 'torhlib', btn: '#703C00', btnFg: '#E3C27A', name: 'Торговицький хліб', cat: 'Хліб', tag: 'Хліб і хлібобулочні вироби', bg: '#703C00', fg: '#FFF3DC', logo: 'img/l/torhlib.webp', ls: 160, page: 'torhlib.html' },
+    // extra: розділ каталогу, а не бренд. Без логотипа, слайда на головній і власної сторінки
+    { id: 'suputni', extra: true, name: 'Супутні товари', cat: 'Власне виробництво', tag: '', bg: '#4A6CB0', fg: '#FFFFFF' }
   ],
-  cats: { seeds: 'Насіння', snacks: 'Сухарики та грінки', pasta: 'Макарони', flour: 'Борошно', bread: 'Хліб' },
+  cats: { seeds: 'Насіння', snacks: 'Сухарики та грінки', pasta: 'Макарони', flour: 'Борошно', bread: 'Хліб', paper: 'Папір' },
   // [brand, cat, name, weight, units per block, image, on home page]
   rows: [
     ['vip','seeds','Насіння соняшника','110 г',20,'hq-vip-nasinnia'],
@@ -117,7 +119,9 @@ window.NL = {
     ['torhlib','bread','Колач','1,5 кг','','hlib-kolach-velykyi'],
     ['torhlib','bread','Бабка','100 г','','hlib-babka'],
     ['torhlib','bread','Бабка','300 г','','hlib-babka'],
-    ['torhlib','bread','Бабка','400 г','','hlib-babka']
+    ['torhlib','bread','Бабка','400 г','','hlib-babka'],
+    ['suputni','paper','Папір туалетний «Сотка»','',48,'papir-sotka'],
+    ['suputni','paper','Папір туалетний «Пустунчик»','',48,'papir-pustunchyk']
   ]
 };
 NL.slug = s => String(s).toLowerCase().replace(/[^a-z0-9а-яіїєґ]+/gi, '-').replace(/^-|-$/g, '');

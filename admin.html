@@ -7,7 +7,7 @@
 <title>NikoLine: панель керування</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="css/f/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/f/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1799560000">
+<link rel="stylesheet" href="css/site.css?v=1799600000">
 <style>
 body{background:#F4F5F8}
 .ah{background:var(--blue);color:#fff}
@@ -99,7 +99,7 @@ body{background:#F4F5F8}
 <body>
 <header class="ah"><div class="wrap"><img src="img/l/nikoline.svg" alt="NikoLine"><b>Панель керування</b><span class="sp"><a href="index.html" target="_blank">Відкрити сайт ↗</a><button type="button" id="out" hidden>Вийти</button></span></div></header>
 <main class="wrap" id="app"><p class="note" style="margin-top:28px">Завантаження…</p></main>
-<script src="js/data.js?v=1799530000"></script>
+<script src="js/data.js?v=1799600000"></script>
 <script src="js/config.js?v=1799410000"></script>
 <script src="js/why.js?v=1799400000"></script>
 <script src="js/texts.js?v=1799400000" data-lib></script>
@@ -129,7 +129,7 @@ const loginView = msg => {
 };
 
 let S = [], PM = 'pc';
-const brandOpts = sel => NL.brands.map(b => `<option value="${esc(b.name)}"${sel && (sel === b.name || sel === b.id) ? ' selected' : ''}>${esc(b.name)}</option>`).join('');
+const brandOpts = sel => NL.brands.filter(b => !b.extra).map(b => `<option value="${esc(b.name)}"${sel && (sel === b.name || sel === b.id) ? ' selected' : ''}>${esc(b.name)}</option>`).join('');
 // slide look (column «Стиль» in the sheet): logo offset lx/ly (% of slide width), caption size ts and backing tb/tbc/tbo, button colours bbg/bfg and scale bs
 const ST = { lx: 0, ly: 0, ts: 100, tb: false, tbc: '#000000', tbo: 60, bbg: '', bfg: '', bs: 100 };
 // sizes and positions are kept per device: desktop in st / ls, phone in st.m (PM = which one the panel edits now)
@@ -190,7 +190,7 @@ const slidesView = () => {
   <div id="list"><p class="note">Завантажую слайди…</p></div>`;
   api({ action: 'getSlides' }).then(r => {
     if (!r.ok) { toast(r.error || 'Помилка'); return; }
-    S = r.slides.length ? r.slides.map(x => /\/l\/torhlib|undefined\.webp/.test(x.img || '') ? Object.assign(x, { img: '' }) : x) : NL.brands.map(b => ({ brand: b.name, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: b.pack ? 'img/p/' + b.pack + '.webp' : '', link: b.page || 'catalog.html#' + b.id, show: true }));
+    S = r.slides.length ? r.slides.map(x => /\/l\/torhlib|undefined\.webp/.test(x.img || '') ? Object.assign(x, { img: '' }) : x) : NL.brands.filter(b => !b.extra).map(b => ({ brand: b.name, kat: b.cat, tag: b.tag, bg: b.bg, fg: b.fg, img: b.pack ? 'img/p/' + b.pack + '.webp' : '', link: b.page || 'catalog.html#' + b.id, show: true }));
     S.forEach(mInit); draw();
   }).catch(() => toast('Немає зв’язку із сервером'));
   const L = document.getElementById('list');
@@ -310,7 +310,7 @@ const productsView = () => {
   L.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.padd) { const b = NL.brand(t.dataset.padd); let at = -1; P.rows.forEach((r, i) => { if (bOf(r[0]) === b) at = i; });
       const like = at >= 0 ? P.rows[at] : null, r = P.head.map(() => '');
-      r[0] = b.name; r[1] = like ? like[1] : NL.cats[b.id === 'torhlib' ? 'bread' : 'seeds']; r[6] = false; r[7] = true;
+      r[0] = b.name; r[1] = like ? like[1] : NL.cats[{ torhlib: 'bread', suputni: 'paper' }[b.id] || 'seeds']; r[6] = false; r[7] = true;
       P.rows.splice(at >= 0 ? at + 1 : P.rows.length, 0, r); OPEN.add(r); mark(); PF.q = ''; document.getElementById('pq').value = ''; pdraw();
       const el = L.querySelector(`.qpr[data-i="${P.rows.indexOf(r)}"] [data-c="2"]`); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } return; }
     if (!t.closest('.qpr')) return;

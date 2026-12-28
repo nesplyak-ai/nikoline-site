@@ -12,7 +12,7 @@ const draw = () => {
   const ids = Object.keys(cart), box = document.getElementById('cartItems');
   box.innerHTML = ids.length ? ids.map(id => {
     const p = NL.products.find(x => x.id === id); if (!p) return '';
-    return `<div class="ci"><img src="${esc(p.img)}" alt=""><div><b>${esc(NL.brand(p.brand).name)}</b> · ${esc(p.name)}, ${esc(p.w)}<br><span class="note">${p.block ? 'у блоці ' + p.block + ' шт.' : ''}${p.price ? (p.block ? ' · ' : '') + esc(p.price) + ' грн / бл.' : ''}</span><div class="cq"><button type="button" data-cq="-1" data-id="${id}" aria-label="Менше">−</button><input value="${cart[id]}" inputmode="numeric" data-cn="${id}" aria-label="Кількість блоків"><button type="button" data-cq="1" data-id="${id}" aria-label="Більше">+</button><span>бл.</span></div></div><button class="rm" data-rm="${id}">Прибрати</button></div>`;
+    return `<div class="ci"><img src="${esc(p.img)}" alt=""><div><b>${esc(NL.brand(p.brand).name)}</b> · ${esc(p.name)}${p.w ? ', ' + esc(p.w) : ''}<br><span class="note">${p.block ? 'у блоці ' + p.block + ' шт.' : ''}${p.price ? (p.block ? ' · ' : '') + esc(p.price) + ' грн / бл.' : ''}</span><div class="cq"><button type="button" data-cq="-1" data-id="${id}" aria-label="Менше">−</button><input value="${cart[id]}" inputmode="numeric" data-cn="${id}" aria-label="Кількість блоків"><button type="button" data-cq="1" data-id="${id}" aria-label="Більше">+</button><span>бл.</span></div></div><button class="rm" data-rm="${id}">Прибрати</button></div>`;
   }).join('') : '<p class="empty">Поки порожньо. Додайте продукцію з каталогу.</p>';
   const num = v => parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')) || 0;
   const list = ids.map(id => [NL.products.find(x => x.id === id), cart[id]]).filter(x => x[0]), sum = list.reduce((a, [p, n]) => a + num(p.price) * n, 0);
@@ -169,7 +169,7 @@ document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () 
 // product card renderer, shared
 window.NLcard = p => `<article class="card c-${p.cat}${p.cat === "pasta" ? " tall" : ""}"><div class="im"><img src="${esc(p.img)}" alt="${esc(p.name + ' ' + ((NL.brand(p.brand) || {}).name || '') + (p.w ? ', ' + p.w : ''))}" loading="lazy" decoding="async"></div><div class="tx"><span class="br">${esc(NL.brand(p.brand).name)}</span><span class="nm">${esc(p.name)}</span>
 </div>
-<div class="cf"><dl><dt>Вага</dt><dd>${esc(p.w)}</dd>${p.block ? `<dt>У блоці</dt><dd>${p.block} шт.</dd>` : ''}${p.price ? `<dt>Ціна</dt><dd class="pr">${esc(p.price)} грн / бл.</dd>` : ''}</dl>
+<div class="cf"><dl>${p.w ? `<dt>Вага</dt><dd>${esc(p.w)}</dd>` : ''}${p.block ? `<dt>У блоці</dt><dd>${p.block} шт.</dd>` : ''}${p.price ? `<dt>Ціна</dt><dd class="pr">${esc(p.price)} грн / бл.</dd>` : ''}</dl>
 <div class="add"><div class="st"><button type="button" data-d="-1" aria-label="Менше">−</button><input aria-label="Кількість блоків" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="Більше">+</button></div><button class="plus" data-add="${p.id}" title="Додати в замовлення">Додати</button></div></div></article>`;
 // fresh data redraws a list the visitor may be scrolling: unchanged cards keep their nodes, so pictures do not blink
 window.NLfill = (el, html) => {

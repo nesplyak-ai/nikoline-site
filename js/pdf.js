@@ -82,11 +82,11 @@ window.NLpdf = (() => {
       const [c, g] = sea(H, 125, 4), C = W / 2;
       const logo = await load('img/l/nikoline-slogan.svg'); if (logo) contain(g, logo, C - 36, 46, 72, 24);
       // білі логотипи брендів: рядами по 4
-      const bw = 40, rows = Math.ceil(brands.length / 4), top = H - 45 - rows * 27;
-      for (let i = 0; i < brands.length; i++) {
-        const r = Math.floor(i / 4), inRow = Math.min(4, brands.length - r * 4), x = C - inRow * bw / 2 + (i % 4) * bw, y = top + r * 27, id = brands[i].b.id;
+      const marks = brands.filter(x => !x.b.extra), bw = 40, rows = Math.ceil(marks.length / 4), top = H - 45 - rows * 27;
+      for (let i = 0; i < marks.length; i++) {
+        const r = Math.floor(i / 4), inRow = Math.min(4, marks.length - r * 4), x = C - inRow * bw / 2 + (i % 4) * bw, y = top + r * 27, id = marks[i].b.id;
         const im = await load('img/l/w-' + id + '.webp'); if (im) { const [mw, mh] = { torhlib: [30, 18], topchyk: [30, 17], vip: [30, 15] }[id] || [30, 14]; contain(g, im, x + (bw - mw) / 2, y + (20 - mh) / 2, mw, mh); }
-        brands[i].link = [x, y, bw, 20];
+        marks[i].link = [x, y, bw, 20];
       }
       put(c, 0, 0, W, H, .92);
       text('Каталог продукції', W / 2, 98, 'rk', 28, '#FFFFFF', { align: 'center' });
@@ -99,7 +99,7 @@ window.NLpdf = (() => {
     products.forEach(p => { load(p.img); }); // усі фото вантажаться паралельно
     let done = 0;
     for (const { b, list, link } of brands) {
-      const [bg, fg] = STRIP[b.id] || [b.bg, b.fg], pl = plan(list), logo = await load('img/l/gh-' + b.id + '.webp');
+      const [bg, fg] = STRIP[b.id] || [b.bg, b.fg], pl = plan(list), logo = b.extra ? null : await load('img/l/gh-' + b.id + '.webp');
       let i = 0, first = true;
       while (i < list.length) {
         doc.addPage();
@@ -109,7 +109,7 @@ window.NLpdf = (() => {
         put(c, 0, 0, W, HEAD, .93);
         if (!logo) text(b.name, M, HEAD / 2 + 2.5, 'rk', 18, fg);
         text(b.cat, W - M, HEAD / 2 + 1.4, 'm5', 11, fg, { align: 'right' });
-        if (first) { const at = doc.getNumberOfPages(); doc.setPage(1); doc.link(...link, { pageNumber: at }); doc.setPage(at); }
+        if (first && link) { const at = doc.getNumberOfPages(); doc.setPage(1); doc.link(...link, { pageNumber: at }); doc.setPage(at); }
         const y = HEAD + GAP;
         const { rows, ch } = pl, cw = GW / pl.cols, size = pl.cols > 2 ? 9 : 11;
         for (let r = 0; r < rows && i < list.length; r++) for (let k = 0; k < pl.cols && i < list.length; k++, i++) {
@@ -118,13 +118,14 @@ window.NLpdf = (() => {
           if (im) {
             if (p.cat === 'bread') contain(g, im, -cw * .2, -ih * .2, cw * 1.4, ih * 1.4); // хліб сфотографовано з великими полями
             else if (p.cat === 'seeds' || p.cat === 'snacks') { const s = Math.min(cw * (pl.cols > 2 ? .82 : .7) / im.width, (ih - 6) / im.height); g.drawImage(im, (cw - im.width * s) / 2, ih - 1.5 - im.height * s, im.width * s, im.height * s); }
+            else if (p.cat === 'paper') contain(g, im, cw * .19, 4, cw * .62, ih - 8, 1);
             else contain(g, im, 4, 4, cw - 8, ih - 5.5, 1);
           }
           put(c, x, cy, cw, ih, .88);
           text(wrap(p.name, cw - 7, 'm8', size, 2), x + 3.5, cy + ih + 5, 'm8', size, INK, { lineHeightFactor: 1.2 });
           doc.setFillColor(SOFT); doc.rect(x, cy + ch - 9, cw, 9, 'F');
           const by = cy + ch - 3.3, s2 = size - 1;
-          text(p.w, x + 3.5, by, 'm8', s2 + 1, BLUE);
+          if (p.w) text(p.w, x + 3.5, by, 'm8', s2 + 1, BLUE);
           if (p.block) text('У блоці ' + p.block + ' шт.', x + cw - 3.5, by, 'm5', s2, INK, { align: 'right' });
           doc.setDrawColor(LINE); doc.setLineWidth(.2); doc.line(x, cy + ch, x + cw, cy + ch);
           if (k) doc.line(x, cy, x, cy + ch);
